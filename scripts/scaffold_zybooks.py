@@ -20,7 +20,7 @@ from urllib.request import Request, urlopen
 CATALOG = "https://www.zybooks.com/catalog/"
 HOSTS = {"www.zybooks.com", "zybooks.com"}
 ROOT = Path(__file__).resolve().parent.parent
-DESTINATION = ROOT / "books"  # D:/zyBooks/books in the Windows repository
+DESTINATION = ROOT / "zybooks"
 RESERVED = {"con", "prn", "aux", "nul", *(f"com{i}" for i in range(1, 10)),
             *(f"lpt{i}" for i in range(1, 10)), "scripts", "zybook-template"}
 
