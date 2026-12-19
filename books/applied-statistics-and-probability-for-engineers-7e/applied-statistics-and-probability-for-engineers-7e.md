@@ -372,30 +372,3 @@ Select challenge activities have been recommended as optional to provide a more 
 ## Collection Notes
 
 <Collector observations, limitations, discrepancies, or missing information>
-
-# Applied Statistics and Probability for Engineers (7e)
-
-## Table of Contents
-
-<Paste unmodified Table of Contents here>
-
-## About this material
-
-<Paste unmodified About this material text here, including release history>
-
-## Additional Material Information
-
-### <Publisher-provided selection title>
-
-<Paste unmodified text here>
-
-## ToC Mapping Guide
-
-- Previous release: <YYYY-MM>
-- Current release: <YYYY-MM>
-- Local file: <Relative file path>
-- Source URL: <URL>
-
-## Collection Notes
-
-<Collector observations, limitations, discrepancies, or missing information>

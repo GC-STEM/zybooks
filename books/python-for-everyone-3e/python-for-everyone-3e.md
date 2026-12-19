@@ -31,8 +31,6 @@ toc_mapping_guide:
     current_version_id: "<Publisher-assigned version identifier>"
 ---
 
-# Python for Everyone
-
 ## Table of Contents
 
 <Paste unmodified Table of Contents here>
@@ -46,33 +44,6 @@ toc_mapping_guide:
 ### <Publisher-provided selection title>
 
 <Paste unmodified text here>
-
-## Collection Notes
-
-<Collector observations, limitations, discrepancies, or missing information>
-
-# Python for Everyone
-
-## Table of Contents
-
-<Paste unmodified Table of Contents here>
-
-## About this material
-
-<Paste unmodified About this material text here, including release history>
-
-## Additional Material Information
-
-### <Publisher-provided selection title>
-
-<Paste unmodified text here>
-
-## ToC Mapping Guide
-
-- Previous release: <YYYY-MM>
-- Current release: <YYYY-MM>
-- Local file: <Relative file path>
-- Source URL: <URL>
 
 ## Collection Notes
 
