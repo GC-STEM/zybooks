@@ -2,7 +2,7 @@
 """Create local collection folders from public zyBooks catalog links.
 
 Python 3.10+; standard library only. Dry run unless --apply is supplied.
-Place this file in <repository>/scripts/. Books are created in <repository>/books/.
+Place this file in <repository>/scripts/. Books are created in <repository>/zybooks/.
 No existing book is overwritten.
 """
 import argparse

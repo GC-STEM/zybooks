@@ -7,7 +7,7 @@ This document distinguishes the current collection repository from the proposed 
 The repository stores Markdown inventories with YAML front matter and separately retained publisher files. The catalog slug identifies the book directory. The current release resides in the book root; prior releases belong in `previous-releases/YYYY-MM/`. Subject domain is metadata rather than a directory hierarchy. See the [metadata scheme](metadata-scheme.md) and [collection guide](collection-guide.md).
 
 ```text
-books/<book-id>/
+zybooks/<book-id>/
 ├── <current-release-inventory>.md
 ├── <current-release-supporting-files>
 └── previous-releases/YYYY-MM/

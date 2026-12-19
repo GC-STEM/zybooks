@@ -10,10 +10,10 @@ Collect only metadata and supporting material needed for curriculum mapping and 
 
 ## 2. Prepare the book directory
 
-Use the catalog slug as the local book ID and directory name under `books/`. Reuse an existing directory rather than creating a duplicate. Begin with [the collection template](../templates/zybook-title.md) if no inventory exists. The current release inventory and associated source files reside in the book root.
+Use the catalog slug as the local book ID and directory name under `zybooks/`. Reuse an existing directory rather than creating a duplicate. Begin with [the collection template](../templates/zybook-title.md) if no inventory exists. The current release inventory and associated source files reside in the book root.
 
 ```text
-books/<book-id>/
+zybooks/<book-id>/
 ├── <current-release-inventory>.md
 ├── <current-release-supporting-files>
 └── previous-releases/

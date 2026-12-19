@@ -40,7 +40,7 @@ Each zyBook is associated with a subject domain through its metadata. A domain m
 Each book directory contains the current release's content inventory and associated publisher-provided files. Previous releases and their associated files are retained in release-specific subdirectories under `previous-releases/`, using the `YYYY-MM` naming convention.
 
 ```text
-books/
+zybooks/
 └── <book-id>/
     ├── <current-release-inventory>.md
     ├── <current-release-supporting-files>
@@ -101,13 +101,13 @@ Automated and AI-assisted mappings are considered preliminary until appropriatel
 ```text
 zybooks/
 ├── .github/
-├── books/
+├── scripts/
+├── templates/
+├── zybooks/
 │   └── <book-id>/
 │       ├── previous-releases/
 │       ├── <book-id>.md
 │       └── <publisher-provided files>
-├── scripts/
-├── templates/
 ├── AGENTS.md
 └── README.md
 ```
