@@ -1,0 +1,5 @@
+# Apply only to locally authored documentation via the workflow globs.
+# Long tables and prose are intentionally not hard-wrapped in this project.
+MD013: false
+# Tables in existing documents may be compact or aligned for readability.
+MD060: false

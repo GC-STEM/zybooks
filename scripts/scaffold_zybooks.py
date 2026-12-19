@@ -22,7 +22,7 @@ HOSTS = {"www.zybooks.com", "zybooks.com"}
 ROOT = Path(__file__).resolve().parent.parent
 DESTINATION = ROOT / "zybooks"
 RESERVED = {"con", "prn", "aux", "nul", *(f"com{i}" for i in range(1, 10)),
-            *(f"lpt{i}" for i in range(1, 10)), "scripts", "zybook-template"}
+            *(f"lpt{i}" for i in range(1, 10)), "scripts", "zybook-template", "todo"}
 
 
 class PageParser(HTMLParser):
@@ -108,6 +108,7 @@ def create_book(template: Path, target: Path, filename: str, text: str) -> None:
     target.mkdir(exist_ok=False)
     try:
         shutil.copytree(template, target, dirs_exist_ok=True)
+        (target / "previous-releases").mkdir(exist_ok=True)
         source = target / "zybook-title.md"
         dest = target / filename
         if source != dest and dest.exists():
@@ -141,10 +142,10 @@ def main() -> int:
     p.parse_args(namespace=args)
     root = args.root.expanduser().resolve()
     destination = root / DESTINATION.relative_to(ROOT)
-    template = root / "zyBook-Template"
+    template = root / "templates"
     source = template / "zybook-title.md"
-    if not source.is_file() or not (template / "previous-releases").is_dir():
-        p.error(f"Expected {source} and the template's previous-releases directory")
+    if not source.is_file():
+        p.error(f"Expected {source}")
     u = urlsplit(args.catalog_url)
     if u.scheme != "https" or u.hostname not in HOSTS or u.path.rstrip("/") != "/catalog":
         p.error("--catalog-url must be a public zyBooks catalog URL")
@@ -172,6 +173,10 @@ def main() -> int:
         if args.apply:
             destination.mkdir(parents=True, exist_ok=True)
         existing: set[str] = {x.name.casefold() for x in destination.iterdir()} if destination.exists() else set()
+        pending = destination / "todo"
+        if pending.is_dir():
+            existing.update(x.name.casefold() if x.is_dir() else x.stem.casefold()
+                            for x in pending.iterdir() if x.is_dir() or x.suffix.lower() == ".md")
     except OSError as exc:
         p.error(str(exc))
     created = skipped = failures = 0

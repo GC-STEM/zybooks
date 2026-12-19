@@ -1,0 +1,49 @@
+name: Inventory validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  inventory:
+    if: github.repository == 'GC-STEM/zybooks'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Install pinned CI dependencies
+        run: python -m pip install --disable-pip-version-check -r .github/ci/requirements.txt
+      - name: Validate tracked inventory and write report
+        run: python .github/ci/check_inventory.py --report "$RUNNER_TEMP/inventory-audit.md" --json "$RUNNER_TEMP/inventory-audit.json"
+      - name: Publish collection summary
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/inventory-audit.md" ]; then
+            # Only aggregate counts in the job summary; detailed findings remain in logs.
+            sed '/^## Findings/,$d' "$RUNNER_TEMP/inventory-audit.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Retain audit report (private repository only)
+        if: always() && github.event.repository.private == true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: inventory-audit
+          path: |
+            ${{ runner.temp }}/inventory-audit.md
+            ${{ runner.temp }}/inventory-audit.json
+          if-no-files-found: warn
+          retention-days: 14

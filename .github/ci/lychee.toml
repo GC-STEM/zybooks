@@ -1,0 +1,17 @@
+# Lychee v0.24.2. Only authored documentation is selected by check_links.py.
+hidden = true
+include_fragments = "anchor-only"
+include_verbatim = false
+include_mail = false
+no_progress = true
+max_retries = 2
+retry_wait_time = 2
+timeout = 20
+max_concurrency = 8
+host_concurrency = 2
+exclude_all_private = true
+insecure = false
+accept_timeouts = false
+accept = ["200..=299"]
+# Add narrow exceptions only after manual review; none initially.
+exclude = []

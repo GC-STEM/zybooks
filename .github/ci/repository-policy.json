@@ -1,0 +1,19 @@
+{
+  "repository": "GC-STEM/zybooks",
+  "required_files": [
+    "README.md", "AGENTS.md", "NOTICE.md", ".gitignore", ".gitattributes",
+    ".github/CODEOWNERS", ".github/CHANGELOG.md", ".github/copilot-instructions.md",
+    "docs/collection-guide.md", "docs/metadata-scheme.md", "docs/mapping-methodology.md", "docs/data-architecture.md",
+    "templates/zybook-title.md", "scripts/scaffold_zybooks.py",
+    ".github/ci/README.md", ".github/ci/common.py", ".github/ci/check_inventory.py",
+    ".github/ci/check_repository.py", ".github/ci/check_links.py", ".github/ci/check_readme_commands.py",
+    ".github/ci/repository-policy.json", ".github/ci/requirements.txt", ".github/ci/lychee.toml",
+    ".github/ci/test_inventory.py", ".github/ci/test_ci.py", ".github/ci/test_scaffold.py",
+    ".github/ci/build_inventory.py", ".github/ci/check_mappings.py", ".github/ci/catalog_audit.py",
+    ".github/workflows/inventory-validation.yml", ".github/workflows/tests.yml",
+    ".github/workflows/internal-links.yml", ".github/workflows/external-links.yml",
+    ".github/workflows/markdown-lint.yml", ".github/workflows/readme-commands.yml",
+    ".github/workflows/inventory-build.yml", ".github/workflows/catalog-audit.yml",
+    ".github/workflows/mapping-validation.yml", ".github/dependabot.yml", ".markdownlint.yml"
+  ]
+}

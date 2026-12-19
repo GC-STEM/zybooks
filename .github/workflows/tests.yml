@@ -1,0 +1,50 @@
+name: Repository and Python validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  repository:
+    if: github.repository == 'GC-STEM/zybooks'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Install pinned CI dependencies
+        run: python -m pip install --disable-pip-version-check -r .github/ci/requirements.txt
+      - name: Compile Python
+        run: python -m compileall -q scripts .github/ci
+      - name: Lint Python correctness
+        run: python -m ruff check --isolated --select E4,E7,E9,F --output-format github scripts .github/ci
+      - name: Run offline regression tests
+        run: python -m unittest discover -s .github/ci -p 'test_*.py' -v
+      - name: Validate workflow syntax with pinned actionlint
+        env:
+          ACTIONLINT_VERSION: "1.7.12"
+        run: |
+          archive="actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          curl --fail --location --retry 2 --max-time 60 \
+            "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/${archive}" \
+            --output "$RUNNER_TEMP/$archive"
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/$archive" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" -color
+      - name: Validate configuration and workflow policy
+        if: success() || failure()
+        run: python .github/ci/check_repository.py
