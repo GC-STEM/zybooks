@@ -179,3 +179,10 @@ Subsequent development will expand computational processing, curriculum mapping,
 - [zyBooks Catalog](https://www.zybooks.com/catalog/)
 - [zyBooks Platform](https://learn.zybooks.com/)
 - [zyBooks Help Center](https://support.zybooks.com/)
+
+## Contributing
+
+Contributions are governed by the
+[GC-STEM Contribution Guidelines](https://github.com/GC-STEM/.github/blob/main/CONTRIBUTING.md).
+
+Repository-specific collection procedures, metadata specifications, and curriculum mapping methodologies supplement the organization-level guidelines and are maintained within this repository.
