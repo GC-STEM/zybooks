@@ -32,7 +32,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = "https://www.zybooks.com/catalog/"
 HOSTS = {"zybooks.com", "www.zybooks.com"}
-AGENT = "GC-STEM-zyBooks-catalog-collector/1.0"
+AGENT = "zyBooks-catalog-collector/1.0"
 LIMIT = 10 * 1024 * 1024
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]*\Z")
 RESERVED = {
