@@ -7,7 +7,9 @@ Python 3.10+ and PyYAML. No authenticated access or changes to existing records.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
+import itertools
 import json
 import re
 import sys
@@ -377,6 +379,8 @@ class Snapshot:
     issues: list[str] = field(default_factory=list[str])
     toc_issues: list[str] = field(default_factory=list[str])
     html_sha256: str = ""
+    page_description: str = ""
+    page_description_source: str = ""
 
 
 def heading_section(heading: Node) -> str:
@@ -399,6 +403,170 @@ def heading_section(heading: Node) -> str:
         elif clean(child):
             content.append(clean(child))
     return "\n".join(content)
+
+
+DESCRIPTION_HEADINGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
+DESCRIPTION_BOUNDARIES = (
+    "what is a zybook",
+    "what is a zyversion",
+    "what is a zylab",
+    "zybooks utilize",
+    "zybooks benefits",
+    "zybooks benefit",
+    "author",
+    "key contributors",
+    "contributors",
+    "related books",
+    "related zybooks",
+    "check out these related",
+)
+
+
+def escape_markdown(value: str) -> str:
+    """Treat publisher text as text, not Markdown or embedded HTML."""
+    return re.sub(r"([\\`*_[\]<>#])", r"\\\1", value)
+
+
+def markdown_inline(children: list[Node | str], url: str) -> str:
+    fragments: list[str] = []
+    for child in children:
+        if isinstance(child, str):
+            fragments.append(escape_markdown(child))
+        elif child.tag in SKIP or child.tag in {"img", "ul", "ol"}:
+            continue
+        elif child.tag == "br":
+            fragments.append(" ")
+        elif child.tag == "a":
+            label = clean(markdown_inline(child.children, url))
+            href = child.attrs.get("href", "").strip()
+            target = ""
+            if href:
+                try:
+                    resolved = urljoin(url, href)
+                    parts = urlsplit(resolved)
+                    if (
+                        parts.scheme in {"http", "https"}
+                        and parts.hostname
+                        and not parts.username
+                        and not parts.password
+                        and not any(char.isspace() for char in resolved)
+                        and not any(char in resolved for char in "<>\\")
+                    ):
+                        target = resolved.replace("(", "%28").replace(")", "%29")
+                except ValueError:
+                    pass
+            fragments.append(f"[{label}]({target})" if label and target else label)
+        else:
+            fragments.append(markdown_inline(child.children, url))
+    return "".join(fragments)
+
+
+def markdown_list(node: Node, url: str, depth: int = 0) -> list[str]:
+    result: list[str] = []
+    try:
+        index = int(node.attrs.get("start", "1"))
+    except ValueError:
+        index = 1
+    for child in node.children:
+        if not isinstance(child, Node) or child.tag != "li":
+            continue
+        label = clean(markdown_inline(child.children, url))
+        if node.tag == "ol":
+            with contextlib.suppress(ValueError):
+                index = int(child.attrs.get("value", str(index)))
+            marker = f"{index}."
+        else:
+            marker = "-"
+        if label:
+            result.append("    " * depth + f"{marker} {label}")
+        for nested in child.children:
+            if isinstance(nested, Node) and nested.tag in {"ol", "ul"}:
+                result.extend(markdown_list(nested, url, depth + 1))
+        index += 1
+    return result
+
+
+def description_elements(node: Node) -> Iterator[Node]:
+    """Yield structural blocks without processing their inline children twice."""
+    for child in node.children:
+        if (
+            not isinstance(child, Node)
+            or child.tag in SKIP
+            or child.tag in {"aside", "nav", "footer", "form", "button"}
+        ):
+            continue
+        if child.tag in DESCRIPTION_HEADINGS or child.tag in {"p", "ul", "ol"}:
+            yield child
+        else:
+            yield from description_elements(child)
+
+
+def extract_page_description(nodes: list[Node], url: str) -> tuple[str, str]:
+    """Collect book-specific blocks in the catalog page's principal text column.
+
+    Refuse uncertain layouts instead of substituting SEO or site-wide copy.
+    """
+    candidates: list[Node] = []
+    mains = [node for node in nodes if node.tag == "main"]
+    if len(mains) != 1:
+        return "", "Missing or ambiguous main page content; manual review required."
+    for wrapper in mains[0].walk():
+        if not wrapper.has("entry-content-wrapper"):
+            continue
+        columns = [
+            child
+            for child in wrapper.children
+            if isinstance(child, Node) and child.has("flex_column")
+        ]
+        for left, right in itertools.pairwise(columns):
+            if (
+                left.has("av_one_third")
+                and (right.has("av_two_third") or right.has("av_three_fifth"))
+                and any(n.has("avia_textblock") for n in right.walk())
+            ):
+                candidates.append(right)
+    if len(candidates) != 1:
+        return (
+            "",
+            "Missing or ambiguous book-page description column; ",
+            "manual review required.",
+        )
+
+    output: list[str] = []
+    for block in candidates[0].walk():
+        if not block.has("avia_textblock"):
+            continue
+        content: list[str] = []
+        substantive = False
+        boundary = False
+        for element in description_elements(block):
+            if element.tag in DESCRIPTION_HEADINGS:
+                heading = element.text().casefold()
+                if heading.startswith(DESCRIPTION_BOUNDARIES):
+                    boundary = True
+                    break
+                value = clean(markdown_inline(element.children, url))
+                if value:
+                    level = min(6, max(4, int(element.tag[1]) + 2))
+                    content.append("#" * level + " " + value)
+            elif element.tag in {"ol", "ul"}:
+                items = markdown_list(element, url)
+                if items:
+                    content.append("\n".join(items))
+                    substantive = True
+            else:
+                value = clean(markdown_inline(element.children, url))
+                if value:
+                    content.append(value)
+                    substantive = True
+        # Omit standalone promotional headings and empty text blocks.
+        if substantive:
+            output.extend(content)
+        if boundary:
+            break
+    if not output:
+        return "", "No substantive book-page description found; manual review required."
+    return "\n\n".join(output), ""
 
 
 def extract(card: Card, source: str, retrieved: str, sha256: str) -> Snapshot:
@@ -425,17 +593,12 @@ def extract(card: Card, source: str, retrieved: str, sha256: str) -> Snapshot:
     if card.description:
         snap.description, snap.description_source = card.description, CATALOG
     else:
-        desc = list(
-            dict.fromkeys(
-                n.attrs.get("content", "")
-                for n in nodes
-                if n.tag == "meta" and n.attrs.get("name") == "description"
-            )
-        )
-        if len(desc) == 1 and desc[0]:
-            snap.description, snap.description_source = clean(desc[0]), card.url
-        else:
-            snap.issues.append("No unique catalog description found.")
+        snap.issues.append("No catalog-card excerpt found.")
+    snap.page_description, description_issue = extract_page_description(nodes, card.url)
+    if snap.page_description:
+        snap.page_description_source = card.url
+    if description_issue:
+        snap.issues.append(description_issue)
     for label, attr in (
         ("author", "author_text"),
         ("authors", "author_text"),
@@ -597,6 +760,7 @@ def template_fields(source: str) -> dict[str, object]:
         or set(sources) != set(SOURCE_FIELDS)
         or guide is None
         or set(guide) != set(GUIDE_FIELDS)
+        or any(re.match(r"^ {0,3}#\s+", line) for line in body)
         or [m[1] for line in body if (m := HEADING.match(line))] != list(BODY_HEADINGS)
     ):
         raise ValueError(
@@ -657,8 +821,11 @@ def inventory(snap: Snapshot, template: dict[str, object]) -> str:
         f"Public catalog snapshot collected {snap.retrieved}.",
         f"Source HTML SHA-256: {snap.html_sha256}.",
         "Publisher update label: " + (snap.updated or "not available") + ".",
-        "Catalog description source: "
+        "Catalog-card excerpt source: "
         + (snap.description_source or "not available")
+        + ".",
+        "Book-page description source: "
+        + (snap.page_description_source or "not available")
         + ".",
         "Markup and layout whitespace normalized; wording, ordering ",
         "and explicit locators retained.",
@@ -670,10 +837,11 @@ def inventory(snap: Snapshot, template: dict[str, object]) -> str:
     return (
         "---\n"
         + yaml_text
-        + "---\n\n# "
-        + snap.title
-        + "\n\n## Catalog Description\n\n"
-        + (snap.description or "Not collected.")
+        + "---\n\n## Catalog Description\n\n"
+        + "### Catalog-card excerpt\n\n"
+        + (escape_markdown(snap.description) if snap.description else "Not collected.")
+        + "\n\n### Book-page description\n\n"
+        + (snap.page_description or "Not collected.")
         + "\n\n## Table of Contents\n\n"
         + fenced(snap.lines)
         + "\n\n## About this material\n\n"
@@ -823,6 +991,10 @@ class BookResultRequired(TypedDict):
 class BookResult(BookResultRequired, total=False):
     title: str
     updated: str
+    catalog_card_excerpt: str
+    catalog_card_excerpt_source: str
+    page_description: str
+    page_description_source: str
     retrieved: str
     draft: str
     html_sha256: str
@@ -993,7 +1165,9 @@ class Fetcher:
             )
         self.robots.parse(text.splitlines())
         for line in text.splitlines():
-            if m := re.match(r"\s*crawl-delay\s*:\s*(\d+(?:\.\d+)?)", line, re.IGNORECASE):
+            if m := re.match(
+                r"\s*crawl-delay\s*:\s*(\d+(?:\.\d+)?)", line, re.IGNORECASE
+            ):
                 self.delay = max(self.delay, float(m[1]))
 
     def _fetch(self, url: str, html: bool = True) -> tuple[str, str]:
@@ -1064,6 +1238,14 @@ def report_text(report: CollectionReport) -> str:
         ):
             if value:
                 lines.append(f"- {label_name}: {value}")
+        if "catalog_card_excerpt" in book:
+            excerpt_status = (
+                "collected" if book["catalog_card_excerpt"] else "not collected"
+            )
+            lines.append(f"- Catalog-card excerpt: {excerpt_status}")
+        if "page_description" in book:
+            page_status = "collected" if book["page_description"] else "not collected"
+            lines.append(f"- Book-page description: {page_status}")
         if "counts" in book:
             lines.append(
                 "- Occurrences: "
@@ -1189,6 +1371,10 @@ def run(args: Arguments) -> int:
                 status="toc_review_required" if snap.toc_issues else "review_required",
                 title=snap.title,
                 updated=snap.updated,
+                catalog_card_excerpt=snap.description,
+                catalog_card_excerpt_source=snap.description_source,
+                page_description=snap.page_description,
+                page_description_source=snap.page_description_source,
                 draft=relative.as_posix(),
                 retrieved=snap.retrieved,
                 html_sha256=sha256,

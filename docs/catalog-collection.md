@@ -1,7 +1,7 @@
 # Public zyBooks catalog collection
 
 The collector discovers publisher catalog cards, extracts public metadata
-and numbered accordion ToCs, stages inventories using the existing
+and both catalog descriptions and numbered accordion ToCs, stages inventories using the existing
 collection template, and produces reviewable comparisons against the
 local inventory. It complements the scaffold and catalog audit; it does
 not replace the authorized platform collection or archival process.
@@ -9,8 +9,9 @@ not replace the authorized platform collection or archival process.
 ## Installation
 
 Extract the distribution ZIP at the root of the repository checkout.
-The three files are new; no existing inventory, template, script, or
-workflow needs to be replaced. Python 3.10+ and PyYAML are required.
+This update replaces the collector, its offline tests, the inventory
+template and this guide. No existing book inventory or workflow is
+replaced. Python 3.10+ and PyYAML are required.
 The existing CI requirements already include PyYAML.
 
 From the checkout root, install the dependency and run the offline tests.
@@ -28,13 +29,13 @@ In PowerShell on Windows:
 
 ```powershell
 cd D:\zyBooks
-python scripts/collect_zybooks.py --live --only algebra ap-computer-science-principles --output D:\zyBooks-catalog-review
+python scripts/collect_zybooks.py --live --only ai-essentials algebra --output D:\zyBooks-catalog-description-review
 ```
 
 On macOS or Linux, from the checkout root:
 
 ```bash
-python scripts/collect_zybooks.py --live --only algebra ap-computer-science-principles --output ../zybooks-catalog-review
+python scripts/collect_zybooks.py --live --only ai-essentials algebra --output ../zybooks-catalog-description-review
 ```
 
 The output directory must be new and outside the checkout. Choose a different
@@ -54,7 +55,7 @@ stops the run. Do not bypass such restrictions.
 After reviewing a targeted test run:
 
 ```powershell
-python scripts/collect_zybooks.py --live --output D:\zyBooks-catalog-all
+python scripts/collect_zybooks.py --live --output D:\zyBooks-catalog-all-v2
 ```
 
 Discoverable cards are processed in alphabetical slug order.
@@ -104,6 +105,24 @@ zyBooks-catalog-review/
 Each Markdown candidate has the same YAML field set and body headings as
 [the collection template](../templates/zybook-title.md).
 The collector checks the current template shape before making any writes.
+The book title appears only in YAML front matter, not as a level-one
+Markdown heading. The catalog description has two distinct subsections:
+
+- **Catalog-card excerpt:** the brief listing-page excerpt, from the
+  publisher's catalog.
+- **Book-page description:** book-specific headings, paragraphs, lists,
+  and relevant hyperlinks from the individual catalog page.
+
+Headings from the book page are nested at levels four through six
+beneath the level-three book-page description heading. Wording and
+ordering are retained; whitespace and markup are normalized. Generic
+platform promotions, author sections, related-book panels, sidebar
+content, and navigation are excluded from the book-page description.
+Author information remains in its separate section where recognized.
+The extractor recognizes two current publisher column layouts and
+does not depend on a numbered ToC being available. Unrecognized or
+ambiguous layouts and missing excerpts are flagged for manual review;
+SEO metadata is not substituted for either source.
 The slug is the catalog ID. The filename remains undated because the
 catalog is not sufficient evidence of a verified release month.
 
@@ -122,7 +141,7 @@ publisher supporting files, or adoption information are fabricated.
 
 ## Metadata policy
 
-- Exact page title, catalog source, public description, displayed update
+- Exact page title, catalog source, card excerpt, book-page description, displayed update
   label, visible author information (where a recognizable section exists),
   and public ToC wording and numbers are captured. Publisher page HTML is
   used as an input, not embedded in the resulting inventory. Content hashes
@@ -173,7 +192,13 @@ persistent resource identities, or migrate curriculum mappings.
 
 The Markdown and JSON reports include per-book counts, source URL, update
 label, capture date and hash, baseline path/release/configuration/hash,
-old and new locators/titles, and review notes. An exit code of 1 means
+old and new locators/titles, and review notes. The Markdown report
+indicates whether each description was collected. The JSON report
+also includes the separate `catalog_card_excerpt` (plain text) and
+`page_description` (Markdown) values, with
+`catalog_card_excerpt_source` and `page_description_source` URLs.
+Empty description values or ambiguous extraction are review items and
+do not independently count as ToC failures. An exit code of 1 means
 one or more collection/ToC failures or an invalid invocation; successful
 books still have drafts and reports if processing reached the output
 stage. The report marks extraction failures and unattempted titles.
@@ -187,6 +212,13 @@ existing offline regression-test workflow. No scheduled job or new CI
 dependency is required. Keep automated live collection manual until a
 small sample and any necessary collection permissions have been approved.
 Existing CI catalog audit remains unchanged.
+
+The description update was checked against five publicly accessible
+book-page HTML samples (AI Essentials, Algebra, Programming in Python 3,
+Applied Statistics and Probability for Engineers 7e, and Spreadsheets
+Essentials). These include both recognized layouts and a page without a
+numbered ToC. The entire catalog has not been retested with the updated
+description extractor.
 
 The initial implementation was checked against locally retained HTML
 from the publisher's catalog and four book pages, and against representative

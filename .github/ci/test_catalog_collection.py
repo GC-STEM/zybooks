@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -18,6 +19,7 @@ CARD = """<a class="zybook-catalog-link" href="/catalog/example/">
 <div class="slide-entry-excerpt">Short public description.</div></a>"""
 PAGE = """<h1>Example &amp; Test</h1>
 <p class="zybook-eyebrow">Updated March 2025</p>
+<main><div class="entry-content-wrapper"><div class="flex_column av_one_third">
 <div class="toc"><h2>Table of Contents</h2>
 <section><p class="toggler" aria-controls="toggle-id-1">1. First chapter</p>
 <div class="toggle_wrap" id="toggle-id-1"><div class="toggle_content"><p>1.1 Alpha<br>
@@ -25,7 +27,21 @@ PAGE = """<h1>Example &amp; Test</h1>
 <section><p class="toggler" aria-controls="toggle-id-2">2. Next chapter</p>
 <div class="toggle_wrap" id="toggle-id-2"><div class="toggle_content"><p>2.1 Delta</p></div></div></section>
 </div>
+<p>Sidebar text that must not be collected.</p></div>
+<div class="flex_column av_three_fifth">
+<section><div class="avia_textblock">
+<h2>Detailed <span>description</span></h2>
+<h3>Intended audience</h3>
+<ul><li>First benefit</li><li>Second &amp; <span>third</span> benefit</li></ul>
+<p>A substantive paragraph with <a href="/catalog/another/">a related title</a>.</p>
+<h5>Read <a href="https://example.org/more">more</a></h5>
+</div></section>
+<section><div class="avia_textblock"><h2>The book's approach</h2>
+<p>Another book-specific paragraph.</p></div></section>
+<div class="avia_textblock"><h3>Standalone promotional heading</h3></div>
+<div class="avia_textblock"><h2>What is a zyBook?</h2><p>Generic content.</p></div>
 <div class="avia_textblock"><h2>Author</h2><p>Example Author</p></div>
+</div></div></main>
 <div><h2>Related books</h2><p>3.1 unrelated</p>
 <p class="toggler" aria-controls="related">99. Unrelated</p></div>"""
 
@@ -37,7 +53,11 @@ def template() -> str:
                   "toc_mapping_guide:", *(f'  {key}: "<value>"' for key in c.GUIDE_FIELDS),
                   "---"])
     lines.extend(f"\n## {name}\n\n<placeholder>" for name in c.BODY_HEADINGS)
-    return "\n".join(lines) + "\n"
+    return ("\n".join(lines) + "\n").replace(
+        "## Catalog Description\n\n<placeholder>",
+        "## Catalog Description\n\n### Catalog-card excerpt\n\n<placeholder>"
+        "\n\n### Book-page description\n\n<placeholder>",
+    )
 
 
 def snapshot(page: str = PAGE) -> c.Snapshot:
@@ -75,6 +95,69 @@ class CollectionTests(unittest.TestCase):
         self.assertEqual(meta["applicable_courses"], [])
         self.assertIn("Updated March 2025", "\n".join(body))
         self.assertNotIn("Unrelated", "\n".join(body))
+
+    def test_both_descriptions_in_inventory(self) -> None:
+        snap = snapshot()
+        self.assertEqual(snap.description, "Short public description.")
+        self.assertEqual(snap.description_source, c.CATALOG)
+        self.assertEqual(snap.page_description_source, snap.url)
+        expected = (
+            "#### Detailed description\n\n##### Intended audience\n\n"
+            "- First benefit\n- Second & third benefit\n\n"
+            "A substantive paragraph with "
+            "[a related title](https://www.zybooks.com/catalog/another/).\n\n"
+            "###### Read [more](https://example.org/more)\n\n"
+            "#### The book's approach\n\nAnother book-specific paragraph."
+        )
+        self.assertEqual(snap.page_description, expected)
+        meta, body = c.front_matter(c.inventory(snap, c.template_fields(template())))
+        self.assertEqual(meta["title"], "Example & Test")
+        self.assertFalse(any(line.startswith("# ") for line in body))
+        self.assertIn("### Catalog-card excerpt", body)
+        self.assertIn("### Book-page description", body)
+        self.assertIn("Short public description.", body)
+        self.assertIn(expected, "\n".join(body))
+        for excluded in ("Generic content", "Sidebar text", "Example Author",
+                         "Standalone promotional heading"):
+            self.assertNotIn(excluded, snap.page_description)
+
+    def test_description_independent_of_toc_and_missing_sources(self) -> None:
+        page = PAGE.replace("av_three_fifth", "av_two_third").replace(
+            "Table of Contents", "Topics Covered")
+        self.assertTrue(snapshot(page).page_description)
+        self.assertTrue(snapshot(page).toc_issues)
+        page = PAGE.replace("av_three_fifth", "unknown-layout")
+        snap = snapshot(page)
+        self.assertFalse(snap.page_description)
+        self.assertEqual(snap.description, "Short public description.")
+        self.assertTrue(any("description column" in x for x in snap.issues))
+        self.assertFalse(snap.toc_issues)
+        card = c.Card("example", c.CATALOG + "example/")
+        snap = c.extract(card, PAGE + '<meta name="description" content="SEO only">',
+                         DATE, "sha-test")
+        self.assertFalse(snap.description)
+        self.assertTrue(snap.page_description)
+        self.assertTrue(any("catalog-card excerpt" in x for x in snap.issues))
+
+    def test_ambiguous_description_layout(self) -> None:
+        wrapper = PAGE.split("<main>", 1)[1].split("</main>", 1)[0]
+        page = PAGE.replace("</main>", wrapper + "</main>")
+        snap = snapshot(page)
+        self.assertFalse(snap.page_description)
+        self.assertTrue(any("ambiguous book-page description" in x for x in snap.issues))
+
+    def test_links_and_nested_lists(self) -> None:
+        page = PAGE.replace(
+            "<li>First benefit</li>",
+            '<li>First benefit<ol start="3"><li>Nested item</li></ol></li>',
+        ).replace(
+            'href="/catalog/another/"',
+            'href="javascript:alert(1)"',
+        )
+        desc = snapshot(page).page_description
+        self.assertIn("- First benefit\n    3. Nested item", desc)
+        self.assertIn("with a related title.", desc)
+        self.assertNotIn("javascript:", desc)
 
     def test_missing_panel_and_duplicate_number(self) -> None:
         broken = snapshot(PAGE.replace('id="toggle-id-2"', 'id="wrong"'))
@@ -164,11 +247,20 @@ class CollectionTests(unittest.TestCase):
             self.assertTrue((output / "zybooks/todo/example/example.md").is_file())
             self.assertTrue((output / "report.json").is_file())
             self.assertTrue((output / "report.md").is_file())
+            report = json.loads((output / "report.json").read_text(encoding="utf-8"))
+            self.assertEqual(report["books"][0]["catalog_card_excerpt"],
+                             "Short public description.")
+            self.assertIn("#### Detailed description", report["books"][0]["page_description"])
+            self.assertEqual(report["books"][0]["page_description_source"],
+                             c.CATALOG + "example/")
             self.assertFalse((root / "bad").exists())
 
     def test_template_drift_and_strict_yaml(self) -> None:
         with self.assertRaises(ValueError):
             c.template_fields(template().replace("## Collection Notes", "## Other"))
+        with self.assertRaises(ValueError):
+            c.template_fields(template().replace("## Catalog Description",
+                                                 "# Duplicate title\n\n## Catalog Description"))
         with self.assertRaises(ValueError):
             c.front_matter("---\nkey: 1\nkey: 2\n---\n")
 
@@ -187,3 +279,4 @@ class CollectionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

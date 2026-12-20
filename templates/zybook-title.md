@@ -33,7 +33,13 @@ toc_mapping_guide:
 
 ## Catalog Description
 
-<Paste unmodified Catalog Description here>
+### Catalog-card excerpt
+
+<Paste unmodified catalog-card excerpt here>
+
+### Book-page description
+
+<Paste substantive book-page description here; preserve wording, lists, links, and relative heading hierarchy below this heading>
 
 ## Table of Contents
 

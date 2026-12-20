@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "publisher": "zyBooks",
+  "catalog_type": "institution-specific",
+  "institution": {
+    "institution_id": "snhu",
+    "name": "Southern New Hampshire University",
+    "abbreviation": "SNHU"
+  },
+  "retrieved": "2026-12-20",
+  "source_url": null,
+  "books": []
+}
