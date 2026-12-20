@@ -31,6 +31,8 @@ toc_mapping_guide:
     current_version_id: "<Publisher-assigned version identifier>"
 ---
 
+<!-- markdownlint-disable MD033 -->
+
 ## Catalog Description
 
 ### Catalog-card excerpt

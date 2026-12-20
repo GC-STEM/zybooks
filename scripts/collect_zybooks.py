@@ -528,8 +528,7 @@ def extract_page_description(nodes: list[Node], url: str) -> tuple[str, str]:
     if len(candidates) != 1:
         return (
             "",
-            "Missing or ambiguous book-page description column; ",
-            "manual review required.",
+            "Missing or ambiguous book-page description column; review needed."
         )
 
     output: list[str] = []
