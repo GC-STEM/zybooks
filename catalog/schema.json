@@ -1,0 +1,307 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "zyBooks Catalog Schema",
+  "description": "Common schema for standard publisher and institution-specific zyBooks catalogs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "publisher",
+    "catalog_type",
+    "retrieved",
+    "source_url",
+    "books"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "publisher": {
+      "const": "zyBooks"
+    },
+    "catalog_type": {
+      "enum": [
+        "standard",
+        "institution-specific"
+      ]
+    },
+    "institution": {
+      "$ref": "#/$defs/institution"
+    },
+    "retrieved": {
+      "$ref": "#/$defs/date"
+    },
+    "source_url": {
+      "$ref": "#/$defs/nullable_url"
+    },
+    "books": {
+      "type": "array",
+      "uniqueItems": true,
+      "$comment": "Local book IDs must be unique within each catalog. ID uniqueness and cross-catalog references require application-level validation."
+    }
+  },
+  "if": {
+    "properties": {
+      "catalog_type": {
+        "const": "standard"
+      }
+    }
+  },
+  "then": {
+    "not": {
+      "required": [
+        "institution"
+      ]
+    },
+    "properties": {
+      "source_url": {
+        "$ref": "#/$defs/url"
+      },
+      "books": {
+        "items": {
+          "$ref": "#/$defs/standard_book"
+        }
+      }
+    }
+  },
+  "else": {
+    "required": [
+      "institution"
+    ],
+    "properties": {
+      "books": {
+        "items": {
+          "$ref": "#/$defs/institution_specific_book"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "book_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Stable local identifier. Standard zyBooks normally use the publisher catalog URL slug."
+    },
+    "institution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "institution_id",
+        "name"
+      ],
+      "properties": {
+        "institution_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "Stable institutional identifier, such as snhu."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "abbreviation": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "ISO 8601 calendar date in YYYY-MM-DD format."
+    },
+    "release_month": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+      "description": "Verified publisher release month in YYYY-MM format, or null when unknown."
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "nullable_url": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/url"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nullable_string": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "string_array": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "An empty array indicates that no values have been recorded, not necessarily that none exist."
+    },
+    "course": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "course_code",
+        "course_title"
+      ],
+      "properties": {
+        "course_code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "course_title": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "source_zybook": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "book_id",
+        "release",
+        "configuration"
+      ],
+      "description": "Documented relationship to a standard zyBook from which the institution-specific zyBook derives content.",
+      "properties": {
+        "book_id": {
+          "$ref": "#/$defs/book_id"
+        },
+        "release": {
+          "$ref": "#/$defs/release_month"
+        },
+        "configuration": {
+          "$ref": "#/$defs/nullable_string"
+        }
+      }
+    },
+    "book": {
+      "type": "object",
+      "required": [
+        "book_id",
+        "title",
+        "publisher_zybook_code",
+        "description",
+        "subjects",
+        "authors",
+        "edition",
+        "release",
+        "configuration",
+        "publisher_update_label",
+        "source_url",
+        "retrieved"
+      ],
+      "properties": {
+        "book_id": {
+          "$ref": "#/$defs/book_id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Exact publisher-displayed zyBook title."
+        },
+        "publisher_zybook_code": {
+          "$ref": "#/$defs/nullable_string",
+          "description": "Exact publisher-assigned zyBook code, when verified."
+        },
+        "description": {
+          "$ref": "#/$defs/nullable_string",
+          "description": "Publisher-provided book description."
+        },
+        "subjects": {
+          "$ref": "#/$defs/string_array",
+          "description": "Verified publisher-assigned subject categories."
+        },
+        "authors": {
+          "$ref": "#/$defs/string_array",
+          "description": "Explicitly identified zyBook authors."
+        },
+        "edition": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "release": {
+          "$ref": "#/$defs/release_month"
+        },
+        "configuration": {
+          "$ref": "#/$defs/nullable_string"
+        },
+        "publisher_update_label": {
+          "$ref": "#/$defs/nullable_string",
+          "description": "Publisher-displayed update information. This does not necessarily establish the release date."
+        },
+        "source_url": {
+          "$ref": "#/$defs/nullable_url",
+          "description": "Public catalog page or authorized institution-specific source."
+        },
+        "retrieved": {
+          "$ref": "#/$defs/date"
+        },
+        "collection_notes": {
+          "type": "string",
+          "description": "Documented collection limitations, uncertainties, or discrepancies."
+        }
+      }
+    },
+    "standard_book": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/book"
+        },
+        {
+          "properties": {
+            "source_url": {
+              "$ref": "#/$defs/url"
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "institution_specific_book": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/book"
+        },
+        {
+          "required": [
+            "associated_courses",
+            "source_zybooks"
+          ],
+          "properties": {
+            "associated_courses": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/course"
+              },
+              "description": "Documented institutional course associations."
+            },
+            "source_zybooks": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/source_zybook"
+              },
+              "description": "Documented source standard zyBooks. Supports many-to-many relationships between standard and institution-specific zyBooks."
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  }
+}
