@@ -114,7 +114,7 @@ zybooks/
 
 | **Location** | **Purpose** |
 | --- | --- |
-| `books/` | Publisher and course-specific zyBooks content inventories and supporting source files. |
+| `zybooks/` | Publisher and course-specific zyBooks content inventories and supporting source files. |
 | `previous-releases/` | Historical content inventories and associated release-specific files. |
 | `scripts/` | Cross-platform utilities supporting collection, processing, validation, and analysis. |
 | `templates/` | Standardized templates for collecting and documenting zyBooks information. |
