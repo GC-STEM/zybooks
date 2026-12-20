@@ -14,6 +14,7 @@ import json
 import re
 import sys
 import time
+import unicodedata
 from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass, field
@@ -21,13 +22,15 @@ from datetime import date
 from html.parser import HTMLParser
 from http.client import HTTPMessage
 from pathlib import Path
-from typing import IO, Protocol, TypedDict, TypeGuard, cast
+from typing import cast, IO, Protocol, TypedDict, TypeGuard
 from urllib.error import HTTPError
 from urllib.parse import urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from urllib.robotparser import RobotFileParser
 
 import yaml
+
+from toc_locators import parse_locator
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = "https://www.zybooks.com/catalog/"
@@ -47,8 +50,6 @@ RESERVED = {
     *(f"com{i}" for i in range(1, 10)),
     *(f"lpt{i}" for i in range(1, 10)),
 }
-CHAPTER = re.compile(r"^(\d+)\.\s+(.+)$")
-ENTRY = re.compile(r"^(\d+(?:\.\d+)+)\.?\s+(.+)$")
 HEADING = re.compile(r"^ {0,3}##\s+(.+?)\s*$")
 VOID = {
     "area",
@@ -123,6 +124,15 @@ BODY_HEADINGS = (
 
 def clean(text: str) -> str:
     return " ".join(text.split())
+
+
+def title_key(title: str) -> str:
+    """Compare book-title typography only; never rewrite the recorded title."""
+    punctuation = str.maketrans({
+        "\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-", "\u2014": "-",
+        "\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"',
+    })
+    return clean(unicodedata.normalize("NFC", title).translate(punctuation))
 
 
 def valid_slug(slug: str) -> bool:
@@ -350,15 +360,21 @@ def discover(source: str) -> tuple[dict[str, Card], list[str]]:
     by_excerpt: dict[str, list[str]] = {}
     for slug, card in result.items():
         values = candidates[slug]
+        title_keys = {title_key(title) for title in values["title"]}
         for label, attr in (("title", "title"), ("excerpt", "description")):
             texts = values[label]
             if len(texts) == 1:
                 setattr(card, attr, next(iter(texts)))
+            elif label == "title" and len(title_keys) == 1:
+                card.title = min(texts)
+                card.issues.append(
+                    "Catalog-card title typography varies: " + " | ".join(sorted(texts))
+                )
             elif len(texts) > 1:
                 card.issues.append(
                     f"Conflicting catalog-card {label} candidates; field not collected."
                 )
-        if len(values["title"]) > 1 and card.description:
+        if len(title_keys) > 1 and card.description:
             card.description = ""
             card.issues.append("Catalog-card excerpt withheld because card titles conflict.")
         elif not card.title and card.description:
@@ -396,20 +412,8 @@ class Occurrence:
 
 
 def occurrence(line: str) -> Occurrence | None:
-    if m := CHAPTER.fullmatch(line.strip()):
-        return Occurrence(m[1], m[2], "chapter")
-    if m := ENTRY.fullmatch(line.strip()):
-        title = m[2]
-        kind = (
-            "subsection"
-            if m[1].count(".") > 1
-            else "lab"
-            if re.match(r"LAB\s*:", title, re.IGNORECASE)
-            else "practice_problem"
-            if re.match(r"PRACTICE\s*:", title, re.IGNORECASE)
-            else "section"
-        )
-        return Occurrence(m[1], title, kind)
+    if parsed := parse_locator(line):
+        return Occurrence(parsed.locator, parsed.title, parsed.kind)
     return None
 
 
@@ -428,10 +432,13 @@ def inspect_lines(lines: list[str]) -> tuple[list[Occurrence], list[str]]:
         if re.fullmatch(r"<[^<>]+>", line):
             issues.append("Placeholder in ToC.")
             continue
-        item = occurrence(line)
-        if item is None:
+        parsed = parse_locator(line)
+        if parsed is None:
             issues.append(f"Unrecognized ToC line: {line}")
             continue
+        item = Occurrence(parsed.locator, parsed.title, parsed.kind)
+        if parsed.review:
+            issues.append(parsed.review)
         if item.kind == "chapter":
             chapter = item.locator
         elif chapter != item.locator.split(".")[0]:
@@ -681,9 +688,14 @@ def extract(card: Card, source: str, retrieved: str, sha256: str) -> Snapshot:
         raise ValueError("Cannot identify a unique page H1; no inventory generated.")
     snap = Snapshot(card.slug, titles[0], card.url, retrieved, html_sha256=sha256)
     snap.issues.extend(card.issues)
-    if card.title and card.title != snap.title:
+    title_conflict = bool(card.title and title_key(card.title) != title_key(snap.title))
+    if title_conflict:
         snap.issues.append(
             f"Catalog card and page titles differ: {card.title!r} vs {snap.title!r}."
+        )
+    elif card.title and card.title != snap.title:
+        snap.issues.append(
+            f"Catalog card and page titles differ only typographically: {card.title!r} vs {snap.title!r}."
         )
     updates = list(
         dict.fromkeys(n.text() for n in nodes if n.has("zybook-eyebrow") and n.text())
@@ -696,7 +708,7 @@ def extract(card: Card, source: str, retrieved: str, sha256: str) -> Snapshot:
         )
     else:
         snap.issues.append("No explicit public update label found.")
-    if card.description and card.title and card.title != snap.title:
+    if card.description and title_conflict:
         snap.issues.append("Catalog-card excerpt withheld because card and page titles differ.")
     elif card.description:
         snap.description, snap.description_source = card.description, CATALOG
@@ -748,16 +760,24 @@ def extract(card: Card, source: str, retrieved: str, sha256: str) -> Snapshot:
             for node in scope.walk():
                 if node.attrs.get("id"):
                     id_nodes.setdefault(node.attrs["id"], []).append(node)
+            panel_references = Counter(t.attrs.get("aria-controls", "") for t in toggles)
             for toggle in toggles:
                 title = toggle.text()
                 panel_id = toggle.attrs.get("aria-controls", "")
                 panels = id_nodes.get(panel_id, [])
-                if not CHAPTER.fullmatch(title):
+                parsed_title = parse_locator(title)
+                if parsed_title is None or parsed_title.kind != "chapter":
                     snap.toc_issues.append(
                         f"Unnumbered or unsupported toggle: {title!r}."
                     )
                 if title:
                     snap.lines.append(title)
+                if panel_id and panel_references[panel_id] > 1:
+                    snap.toc_issues.append(
+                        f"ToC panel {panel_id!r} referenced by multiple toggles; "
+                        "ambiguous panel contents omitted."
+                    )
+                    continue
                 if len(panels) != 1 or not panels[0].has("toggle_wrap"):
                     snap.toc_issues.append(
                         f"Missing/ambiguous ToC panel for {title!r}."
@@ -776,13 +796,13 @@ def extract(card: Card, source: str, retrieved: str, sha256: str) -> Snapshot:
     snap.toc_issues = list(dict.fromkeys(snap.toc_issues))
     snap.issues.extend(
         [
-            "Publisher release and intended adoption are unverified; ",
+            "Publisher release and intended adoption are unverified; "
             "catalog update is not a release date.",
-            "Public catalog configuration is a local snapshot label; ",
+            "Public catalog configuration is a local snapshot label; "
             "actual zyBook configuration unknown.",
-            "Local subject domain and course/custom-book associations ",
+            "Local subject domain and course/custom-book associations "
             "are not inferred.",
-            "Public catalog may omit labs, practice problems, objectives, ",
+            "Public catalog may omit labs, practice problems, objectives, "
             "and other resources.",
         ]
     )
@@ -935,7 +955,7 @@ def inventory(snap: Snapshot, template: dict[str, object]) -> str:
         "Book-page description source: "
         + (snap.page_description_source or "not available")
         + ".",
-        "Markup and layout whitespace normalized; wording, ordering ",
+        "Markup and layout whitespace normalized; wording, ordering "
         "and explicit locators retained.",
         "No course associations or authorized source files copied into this draft.",
     ]
@@ -1106,6 +1126,7 @@ class BookResult(BookResultRequired, total=False):
     retrieved: str
     draft: str
     html_sha256: str
+    html_path: str
     counts: dict[str, int]
     comparisons: list[ComparisonReport]
 
@@ -1113,6 +1134,7 @@ class BookResult(BookResultRequired, total=False):
 class CollectionReport(TypedDict):
     retrieved: str
     catalog_sha256: str
+    catalog_html_path: str
     discovered: int
     selected: int
     notes: list[str]
@@ -1140,7 +1162,10 @@ def compare(old: Baseline, new: Snapshot) -> ComparisonReport:
     }
     changes = report["changes"]
     if old.title and old.title != new.title:
-        report["issues"].append(f"Book title differs: {old.title!r} vs {new.title!r}.")
+        qualifier = " only typographically" if title_key(old.title) == title_key(new.title) else ""
+        report["issues"].append(
+            f"Book title differs{qualifier}: {old.title!r} vs {new.title!r}."
+        )
     if old.configuration != "public-catalog":
         report["issues"].append(
             "Configuration differs or is unverified; "
@@ -1256,6 +1281,51 @@ class RedirectPolicy(HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
+@dataclass(frozen=True)
+class Capture:
+    data: bytes
+    encoding: str
+    retrieved: str
+
+    @property
+    def text(self) -> str:
+        try:
+            return self.data.decode(self.encoding)
+        except LookupError as exc:
+            raise ValueError("Unknown source HTML encoding.") from exc
+
+    @property
+    def sha256(self) -> str:
+        return digest(self.data)
+
+
+class CaptureMetadata(TypedDict):
+    url: str
+    sha256: str
+    encoding: str
+    retrieved: str
+
+
+class CaptureManifest(TypedDict):
+    format: str
+    files: dict[str, CaptureMetadata]
+
+
+def retain_html(folder: Path, filename: str, capture: Capture, url: str,
+                manifest: CaptureManifest) -> None:
+    """Retain exact response bytes, even if subsequent parsing fails."""
+    with (folder / filename).open("xb") as stream:
+        stream.write(capture.data)
+    manifest["files"][filename] = {
+        "url": url, "sha256": capture.sha256, "encoding": capture.encoding,
+        "retrieved": capture.retrieved,
+    }
+    (folder / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8", newline="\n",
+    )
+
+
 class Fetcher:
     def __init__(self, delay: float) -> None:
         self.delay = max(10.0, delay)
@@ -1264,7 +1334,7 @@ class Fetcher:
         self.robots = RobotFileParser()
         url = "https://www.zybooks.com/robots.txt"
         try:
-            text, _ = self._fetch(url, html=False)
+            text = self._fetch(url, html=False).text
         except (OSError, ValueError) as exc:
             raise StopCollection(f"Unable to verify robots.txt: {exc}") from exc
         if not re.search(r"(?im)^\s*user-agent\s*:", text):
@@ -1278,7 +1348,7 @@ class Fetcher:
             ):
                 self.delay = max(self.delay, float(m[1]))
 
-    def _fetch(self, url: str, html: bool = True) -> tuple[str, str]:
+    def _fetch(self, url: str, html: bool = True) -> Capture:
         if self.last is not None:
             time.sleep(max(0, self.delay - (time.monotonic() - self.last)))
         try:
@@ -1290,9 +1360,8 @@ class Fetcher:
                 data = response.read(LIMIT + 1)
                 if len(data) > LIMIT:
                     raise ValueError("Response exceeds size limit.")
-                return data.decode(
-                    response.headers.get_content_charset() or "utf-8"
-                ), digest(data)
+                return Capture(data, response.headers.get_content_charset() or "utf-8",
+                               date.today().isoformat())
         except HTTPError as exc:
             if exc.code in (401, 403, 429, 503):
                 raise StopCollection(
@@ -1303,31 +1372,53 @@ class Fetcher:
         finally:
             self.last = time.monotonic()
 
-    def get(self, url: str) -> tuple[str, str]:
+    def get(self, url: str) -> Capture:
         if not self.robots.can_fetch(AGENT, url):
             raise StopCollection("robots.txt disallows collection; stopped.")
         return self._fetch(url)
 
 
-def offline(path: Path) -> tuple[str, str]:
+def offline(path: Path, retrieved: str, url: str) -> Capture:
     if not path.is_file() or path.is_symlink() or path.stat().st_size > LIMIT:
         raise ValueError(f"Missing, unsafe or oversized HTML fixture: {path}")
     data = path.read_bytes()
-    return data.decode("utf-8-sig"), digest(data)
+    metadata_path = path.parent / "manifest.json"
+    if not metadata_path.exists():
+        return Capture(data, "utf-8-sig", retrieved)
+    if (metadata_path.is_symlink() or not metadata_path.is_file()
+            or metadata_path.stat().st_size > LIMIT):
+        raise ValueError("Unsafe or oversized HTML capture manifest.")
+    manifest = json.loads(metadata_path.read_text(encoding="utf-8"))
+    try:
+        if manifest["format"] != "zybooks-html-capture-v1":
+            raise ValueError("Unsupported HTML capture manifest format.")
+        meta = manifest["files"][path.name]
+        if meta["url"] != url or meta["sha256"] != digest(data):
+            raise ValueError(f"HTML source URL or hash differs from manifest: {path.name}")
+        if not isinstance(meta["encoding"], str) or not isinstance(meta["retrieved"], str):
+            raise TypeError(f"Invalid HTML capture metadata: {path.name}")
+        recorded = date.fromisoformat(meta["retrieved"]).isoformat()
+        if path.name == "catalog.html" and recorded != retrieved:
+            raise ValueError("--retrieved differs from the saved catalog capture date.")
+        return Capture(data, meta["encoding"], recorded)
+    except (KeyError, TypeError) as exc:
+        raise ValueError(f"Invalid or incomplete HTML capture manifest: {path.name}") from exc
 
 
 def report_text(report: CollectionReport) -> str:
     lines = [
         "# Public zyBooks catalog collection report",
         "",
-        "Drafts are pending catalog observations, ",
+        "Drafts are pending catalog observations, "
         "not confirmed releases or content changes.",
-        "Existing source files were not modified. Historical inventories ",
+        "Existing source files were not modified. Historical inventories "
         "were not used as current baselines.",
         "",
         f"- Retrieval date: {report['retrieved']}",
         f"- Catalog cards: {report['discovered']}; selected: {report['selected']}",
         f"- Catalog HTML SHA-256: {report['catalog_sha256']}",
+        *([f"- Saved catalog HTML: {report['catalog_html_path']}"]
+          if report.get("catalog_html_path") else []),
         "",
         "## Discovery and review notes",
         "",
@@ -1343,6 +1434,7 @@ def report_text(report: CollectionReport) -> str:
             ("retrieved", book.get("retrieved")),
             ("draft", book.get("draft")),
             ("html_sha256", book.get("html_sha256")),
+            ("html_path", book.get("html_path")),
         ):
             if value:
                 lines.append(f"- {label_name}: {value}")
@@ -1395,6 +1487,7 @@ class Arguments(argparse.Namespace):
     only: list[str] | None
     delay: float
     output: Path | None
+    save_html: bool
 
 
 def run(args: Arguments) -> int:
@@ -1406,29 +1499,42 @@ def run(args: Arguments) -> int:
     out = args.output.expanduser().resolve() if args.output else None
     if out and (out.exists() or out.is_relative_to(root) or root.is_relative_to(out)):
         raise ValueError("--output must be a new directory outside the repository.")
+    if args.save_html and out is None:
+        raise ValueError("--save-html requires --output; preview mode writes nothing.")
     if args.html_dir:
         if args.retrieved is None:
             raise ValueError("--html-dir requires --retrieved YYYY-MM-DD")
         retrieved = date.fromisoformat(args.retrieved).isoformat()
         source = args.html_dir.expanduser().resolve()
 
-        def get_offline(slug: str) -> tuple[str, str]:
-            return offline(source / (slug + ".html"))
+        def get_offline(slug: str) -> Capture:
+            url = CATALOG if slug == "catalog" else CATALOG + slug + "/"
+            return offline(source / (slug + ".html"), retrieved, url)
 
         get = get_offline
-        html, sha = get("catalog")
+        catalog = get("catalog")
     else:
         if args.retrieved:
             raise ValueError("--retrieved is only for saved HTML.")
-        retrieved = date.today().isoformat()
         fetcher = Fetcher(args.delay)
-        html, sha = fetcher.get(CATALOG)
+        catalog = fetcher.get(CATALOG)
+        retrieved = catalog.retrieved
 
-        def get_live(slug: str) -> tuple[str, str]:
+        def get_live(slug: str) -> Capture:
             return fetcher.get(CATALOG + slug + "/")
 
         get = get_live
-    cards, discovery_notes = discover(html)
+    manifest: CaptureManifest = {"format": "zybooks-html-capture-v1", "files": {}}
+    html_folder = out / "html" if args.save_html and out is not None else None
+    if html_folder is not None:
+        # Save before discovery so even unexpected catalog layouts can be diagnosed.
+        assert out is not None
+        out.mkdir(parents=True, exist_ok=False)
+        html_folder.mkdir()
+        retain_html(html_folder, "catalog.html", catalog, CATALOG, manifest)
+        notes.append("Exact public HTML captures retained under html/; "
+                     "manifest.json records source URLs, hashes, encodings and capture dates.")
+    cards, discovery_notes = discover(catalog.text)
     notes += discovery_notes
     selected = sorted(set(args.only or cards))
     if missing := set(selected) - cards.keys():
@@ -1441,13 +1547,14 @@ def run(args: Arguments) -> int:
     )
     report: CollectionReport = {
         "retrieved": retrieved,
-        "catalog_sha256": sha,
+        "catalog_sha256": catalog.sha256,
+        "catalog_html_path": "html/catalog.html" if html_folder is not None else "",
         "discovered": len(cards),
         "selected": len(selected),
         "notes": notes,
         "books": [],
     }
-    if out:
+    if out and html_folder is None:
         out.mkdir(parents=True, exist_ok=False)
     errors = 0
     stopped = False
@@ -1467,12 +1574,17 @@ def run(args: Arguments) -> int:
             )
             continue
         try:
-            page, sha256 = get(slug)
+            page = get(slug)
+            row.update(html_sha256=page.sha256, retrieved=page.retrieved)
+            if html_folder is not None:
+                filename = slug + ".html"
+                retain_html(html_folder, filename, page, card.url, manifest)
+                row["html_path"] = f"html/{filename}"
             snap = extract(
                 card,
-                page,
-                retrieved if args.html_dir else date.today().isoformat(),
-                sha256,
+                page.text,
+                page.retrieved,
+                page.sha256,
             )
             relative = Path("zybooks") / "todo" / slug / f"{slug}.md"
             row.update(
@@ -1485,7 +1597,7 @@ def run(args: Arguments) -> int:
                 page_description_source=snap.page_description_source,
                 draft=relative.as_posix(),
                 retrieved=snap.retrieved,
-                html_sha256=sha256,
+                html_sha256=page.sha256,
                 counts=dict(sorted(Counter(x.kind for x in snap.entries).items())),
                 issues=snap.issues + snap.toc_issues,
             )
@@ -1568,7 +1680,13 @@ def main() -> int:
         type=Path,
         help="New output directory outside checkout; default preview",
     )
+    parser.add_argument(
+        "--save-html", action="store_true",
+        help="Retain exact public HTML and capture manifest under OUTPUT/html (requires --output)",
+    )
     args = parser.parse_args(namespace=Arguments())
+    if args.save_html and args.output is None:
+        parser.error("--save-html requires --output")
     if args.html_dir and (
         not args.retrieved or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.retrieved)
     ):

@@ -75,6 +75,21 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(a.inventories[0].toc_status, "collected")
         self.assertEqual(a.inventories[0].entries[0].line, BASE.splitlines().index("1. Chapter One") + 1)
 
+    def test_alternate_locators_match_collector_and_preserve_titles(self):
+        s = (BASE.replace("1. Chapter One", "Chapter 1. Chapter One")
+             .replace("1.1 Section", "1.1Section")
+             .replace("1.2 LAB: Example", "“1.2 LAB: Example")
+             .replace("## About this material", "2 Appendix: Reference\n   2.1 Table\n\n## About this material"))
+        self.put("zybooks/todo/example/example.md", s)
+        a = audit_repository(self.root)
+        self.assertFalse(a.failed())
+        self.assertEqual([e.locator for e in a.inventories[0].entries],
+                         ["1", "1.1", "1.2", "1.3", "2", "2.1"])
+        self.assertEqual(a.inventories[0].entries[0].title, "Chapter One")
+        self.assertEqual(a.inventories[0].entries[1].title, "Section")
+        self.assertEqual(a.inventories[0].entries[4].title, "Appendix: Reference")
+        self.assertEqual(sum(f.code == "locator-format" for f in a.findings), 2)
+
     def test_pending_placeholder_and_duplicate_headings(self):
         s = BASE.replace('release: "2026-09"', 'release: "<YYYY-MM>"').replace('1. Chapter One\n   1.1 Section\n   1.2 LAB: Example\n   1.3 PRACTICE: Example', '<Paste unmodified Table of Contents here>')
         self.put("zybooks/todo/example/example.md", s + "\n## Table of Contents\n\n<Paste unmodified Table of Contents here>\n")

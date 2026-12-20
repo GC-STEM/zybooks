@@ -17,6 +17,9 @@ from urllib.parse import urlsplit
 import yaml
 from common import ROOT, load_yaml, report_path, safe_file, tracked_files
 
+sys.path.insert(0, str(ROOT / "scripts"))
+from toc_locators import parse_locator  # noqa: E402
+
 FIELDS = ("publisher", "domain", "title", "book_id", "configuration", "release",
           "intended_adoption", "retrieved")
 NESTED = {
@@ -28,8 +31,6 @@ NESTED = {
                               "zybook_code", "source_release", "url"),
 }
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]*\Z")
-CHAPTER = re.compile(r"^\s*(\d+)\.\s+(.+?)\s*$")
-ENTRY = re.compile(r"^\s*(\d+(?:\.\d+)+)\.?\s+(.+?)\s*$")
 PLACEHOLDER = re.compile(r"^<[^<>\n]+>$")
 HEADING = re.compile(r"^ {0,3}##\s+(.+?)\s*$")
 
@@ -167,35 +168,27 @@ def inspect_toc(lines: list[str], offset: int, path: Path, inv: Inventory,
         s = raw.strip()
         if not s or PLACEHOLDER.fullmatch(s) or re.fullmatch(r"(?:`{3,}|~{3,})\w*", s):
             continue
-        m = CHAPTER.fullmatch(raw)
-        if m:
-            locator, title = m.groups()
+        parsed = parse_locator(raw)
+        if parsed is None:
+            unparsed += 1
+            audit.add("WARNING", path, line, "unparsed-toc", "Unrecognized ToC line; not classified.")
+            continue
+        locator, title, kind = parsed.locator, parsed.title, parsed.kind
+        if parsed.review:
+            audit.add("WARNING", path, line, "locator-format", parsed.review)
+        if kind == "chapter":
             chapter = locator
-            kind = "chapter"
             if int(locator) < last_chapter:
                 audit.add("WARNING", path, line, "chapter-order", f"Chapter {locator} is out of numerical order; verify publisher ordering.")
             last_chapter = int(locator)
             last_entry = None
-        elif (m := ENTRY.fullmatch(raw)):
-            locator, title = m.groups()
+        else:
             if chapter != locator.split(".")[0]:
                 audit.add("ERROR", path, line, "orphan-entry", f"Entry {locator} has no matching preceding chapter.")
             numeric = tuple(int(n) for n in locator.split("."))
             if last_entry is not None and numeric < last_entry:
                 audit.add("WARNING", path, line, "entry-order", f"Entry {locator} is out of numerical order; verify publisher ordering.")
             last_entry = numeric
-            if locator.count(".") > 1:
-                kind = "subsection"
-            elif re.match(r"LAB\s*:", title, re.I):
-                kind = "lab"
-            elif re.match(r"PRACTICE\s*:", title, re.I):
-                kind = "practice_problem"
-            else:
-                kind = "section"
-        else:
-            unparsed += 1
-            audit.add("WARNING", path, line, "unparsed-toc", "Unrecognized ToC line; not classified.")
-            continue
         if locator in seen:
             audit.add("ERROR", path, line, "duplicate-locator", f"Repeated locator {locator}.")
         else:

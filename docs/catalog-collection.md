@@ -50,6 +50,24 @@ or by `--delay`). It does not download instructional text or authenticate.
 A refusal, authentication challenge, throttling response, or disallowed path
 stops the run. Do not bypass such restrictions.
 
+### Retain HTML for review
+
+Use `--save-html` with a new `--output` directory to retain the exact
+public HTML response bytes for the catalog and each fetched book page.
+For example, a targeted PowerShell run is:
+
+```powershell
+python scripts/collect_zybooks.py --live --only powerbi-introduction cod-arm --save-html --output D:\zyBooks-catalog-toc-review
+```
+
+The `html/` subdirectory contains `catalog.html`, `<catalog-slug>.html`,
+and `manifest.json`, which records source URLs, SHA-256 hashes, encodings,
+and capture dates. Captures are retained before parsing, including pages
+whose extraction fails. This option also works with offline input, but
+requires an output directory; preview mode still writes nothing.
+Retain captures only when authorized, outside the repository. Do not
+commit the raw HTML or copy it into the inventory tree.
+
 ## All catalog titles
 
 After reviewing a targeted test run:
@@ -83,6 +101,13 @@ python scripts/collect_zybooks.py --html-dir D:\catalog-html --retrieved 2026-12
 
 Use a single capture date for the offline input batch; run separate batches
 for HTML captured on different dates.
+
+The saved `html/` subdirectory can be used directly as `--html-dir`.
+When its capture manifest is present, the collector verifies each file's
+URL and hash and uses its original encoding and capture date. Supply the
+catalog capture date for `--retrieved`; individual captured page dates are
+preserved if a live run crossed midnight. Unmanifested fixtures are read
+as UTF-8 and use the supplied date.
 
 ## Generated folder and filename conventions
 
@@ -120,6 +145,8 @@ cards and ambiguous wrapper content are excluded from that association.
 Conflicting title or excerpt candidates are withheld and reported
 rather than choosing the first occurrence. A card/page title mismatch
 also prevents the excerpt from being assigned to the book-page record.
+Title matching tolerates Unicode typographical dash and quote variants
+and whitespace, but does not change the original recorded page title.
 Identical excerpts explicitly associated with different slugs are
 retained as collected and flagged on every affected record for review;
 repetition alone does not establish a publisher or parser error.
@@ -173,6 +200,16 @@ publisher supporting files, or adoption information are fabricated.
   numbers, or publisher identifiers are treated as book metadata.
 
 ## Comparison and review
+
+The collector and inventory validator share a conservative locator parser.
+Besides conventional numbered chapters and sections, it recognizes
+explicit `Chapter 1. Title` headings and numbered `Appendix` headings.
+Complete compact section numbers and numbers preceded by an opening
+curly quote are parsed with a review warning, leaving the displayed source
+line intact. Missing digits, unnumbered future content, duplicate locators,
+and orphaned entries remain review findings; numbers are not invented or
+renumbered. A panel shared by multiple accordion toggles is ambiguous and
+its contents are not assigned to an arbitrary chapter.
 
 The collector reads current local active and pending inventories, including
 legacy flat pending files and untracked Markdown files. It ignores release

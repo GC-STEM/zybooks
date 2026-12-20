@@ -157,6 +157,20 @@ class CollectionTests(unittest.TestCase):
         self.assertTrue(snap.page_description)
         self.assertTrue(any("excerpt withheld" in i for i in snap.issues))
 
+    def test_typographic_title_variants_preserve_excerpt_and_exact_page_title(self) -> None:
+        card_html = CARD.replace("Example &amp; Test", "Example - Test")
+        variant = card_html.replace("Example - Test", "Example – Test")
+        cards, _ = c.discover(card_html + variant)
+        page = PAGE.replace("Example &amp; Test", "Example – Test")
+        snap = c.extract(cards["example"], page, DATE, "sha-test")
+        self.assertEqual(snap.title, "Example – Test")
+        self.assertEqual(snap.description, "Short public description.")
+        self.assertTrue(any("typograph" in i for i in snap.issues))
+        old = c.Baseline("old.md", "active", title="Example - Test", entries=snap.entries)
+        self.assertTrue(any("only typographically" in i for i in c.compare(old, snap)["issues"]))
+        self.assertNotEqual(c.title_key("Example C++"), c.title_key("Example C#"))
+        self.assertEqual(c.title_key("O’Reilly – Example"), c.title_key("O'Reilly - Example"))
+
     def test_shared_excerpt_is_preserved_and_flagged_for_each_book(self) -> None:
         other = CARD.replace('/catalog/example/', '/catalog/other/').replace(
             'Example &amp; Test', 'Other')
@@ -263,6 +277,43 @@ class CollectionTests(unittest.TestCase):
         self.assertFalse(missing.entries)
         self.assertTrue(missing.toc_issues)
 
+    def test_alternate_toc_formats_preserve_original_lines(self) -> None:
+        page = (PAGE.replace("1. First chapter", "Chapter 1. First chapter")
+                .replace("1.1 Alpha", "1.1Alpha")
+                .replace("1.2 LAB: Beta", "“1.2 LAB: Beta")
+                .replace("2. Next chapter", "2 Appendix: Next chapter"))
+        snap = snapshot(page)
+        self.assertEqual([e.locator for e in snap.entries],
+                         ["1", "1.1", "1.2", "1.3", "1.4", "2", "2.1"])
+        self.assertEqual(snap.entries[0].title, "First chapter")
+        self.assertEqual(snap.entries[1].title, "Alpha")
+        self.assertEqual(snap.entries[2].kind, "lab")
+        self.assertEqual(snap.entries[5].title, "Appendix: Next chapter")
+        self.assertIn("Chapter 1. First chapter", snap.lines)
+        self.assertIn("   1.1Alpha", snap.lines)
+        self.assertIn("   “1.2 LAB: Beta", snap.lines)
+        self.assertIn("2 Appendix: Next chapter", snap.lines)
+        self.assertTrue(any("Compact ToC locator" in i for i in snap.toc_issues))
+        self.assertTrue(any("leading opening quote" in i for i in snap.toc_issues))
+        self.assertFalse(any("Orphan entry" in i for i in snap.toc_issues))
+
+    def test_missing_number_not_inferred_and_duplicate_retained(self) -> None:
+        entries, issues = c.inspect_lines(["Chapter 1. Example", ".1 Alpha", "1.2 Beta", "1.2 Gamma"])
+        self.assertEqual([e.locator for e in entries], ["1", "1.2", "1.2"])
+        self.assertIn("Unrecognized ToC line: .1 Alpha", issues)
+        self.assertIn("Duplicate locator 1.2.", issues)
+
+    def test_shared_toc_panel_is_not_counted_twice(self) -> None:
+        page = PAGE.replace('aria-controls="toggle-id-2"', 'aria-controls="toggle-id-1"')
+        snap = snapshot(page)
+        self.assertEqual([e.locator for e in snap.entries], ["1", "2"])
+        self.assertTrue(any("referenced by multiple toggles" in i for i in snap.toc_issues))
+
+    def test_placeholder_text_retained_and_flagged(self) -> None:
+        snap = snapshot(PAGE.replace("2. Next chapter", "Chapter 2. Next chapter Toggle Title"))
+        self.assertIn("Chapter 2. Next chapter Toggle Title", snap.lines)
+        self.assertTrue(any("possible placeholder text" in i for i in snap.toc_issues))
+
     def test_title_renumbering_addition_removal(self) -> None:
         chapter = c.Occurrence("1", "Example", "chapter")
         old = c.Baseline("old.md", "active", entries=[
@@ -347,6 +398,89 @@ class CollectionTests(unittest.TestCase):
             self.assertEqual(report["books"][0]["page_description_source"],
                              c.CATALOG + "example/")
             self.assertFalse((root / "bad").exists())
+
+    def test_capture_exact_bytes_and_replay_manifest(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            root = base / "repo"
+            (root / "templates").mkdir(parents=True)
+            (root / "templates/zybook-title.md").write_text(template(), encoding="utf-8")
+            (root / "zybooks").mkdir()
+            card = CARD.replace("Example &amp; Test", "Example – Test").encode("cp1252")
+            page = PAGE.replace("Example &amp; Test", "Example – Test").encode("cp1252")
+            live_output = base / "live"
+            args = ["collector", "--root", str(root), "--live", "--save-html",
+                    "--output", str(live_output)]
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                with patch.object(c, "Fetcher") as fetcher, patch.object(sys, "argv", args):
+                    fetcher.return_value.get.side_effect = [c.Capture(card, "cp1252", DATE),
+                                                           c.Capture(page, "cp1252", "2026-12-21")]
+                    self.assertEqual(c.main(), 0)
+                    self.assertEqual(fetcher.return_value.get.call_count, 2)
+            html = live_output / "html"
+            self.assertEqual((html / "catalog.html").read_bytes(), card)
+            self.assertEqual((html / "example.html").read_bytes(), page)
+            manifest = json.loads((html / "manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["files"]["example.html"], {
+                "url": c.CATALOG + "example/", "sha256": c.digest(page),
+                "encoding": "cp1252", "retrieved": "2026-12-21"})
+            report = json.loads((live_output / "report.json").read_text(encoding="utf-8"))
+            self.assertEqual(report["catalog_html_path"], "html/catalog.html")
+            self.assertEqual(report["books"][0]["html_path"], "html/example.html")
+            replay = base / "replay"
+            offline = ["collector", "--root", str(root), "--html-dir", str(html),
+                       "--retrieved", DATE, "--output", str(replay)]
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                with patch.object(c, "Fetcher") as fetcher, patch.object(sys, "argv", offline):
+                    self.assertEqual(c.main(), 0)
+                    fetcher.assert_not_called()
+            replay_report = json.loads((replay / "report.json").read_text(encoding="utf-8"))
+            self.assertEqual(replay_report["catalog_sha256"], report["catalog_sha256"])
+            self.assertEqual(replay_report["books"][0]["html_sha256"], c.digest(page))
+            self.assertEqual(replay_report["books"][0]["title"], "Example – Test")
+            self.assertEqual(replay_report["books"][0]["retrieved"], "2026-12-21")
+            (html / "example.html").write_bytes(page + b"changed")
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                with patch.object(sys, "argv", offline[:-1] + [str(base / "tampered")]):
+                    self.assertEqual(c.main(), 1)
+            bad = json.loads((base / "tampered/report.json").read_text(encoding="utf-8"))
+            self.assertEqual(bad["books"][0]["status"], "error")
+            self.assertIn("hash differs", bad["books"][0]["issues"][0])
+
+    def test_capture_preserved_on_parse_failure_and_preview_guard(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            root = base / "repo"
+            (root / "templates").mkdir(parents=True)
+            (root / "templates/zybook-title.md").write_text(template(), encoding="utf-8")
+            (root / "zybooks").mkdir()
+            html = base / "fixtures"
+            html.mkdir()
+            (html / "catalog.html").write_bytes(CARD.encode("utf-8"))
+            broken = b"<p>No page title</p>"
+            (html / "example.html").write_bytes(broken)
+            output = base / "out"
+            args = ["collector", "--root", str(root), "--html-dir", str(html),
+                    "--retrieved", DATE, "--save-html"]
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                with patch.object(sys, "argv", args):
+                    with self.assertRaises(SystemExit):
+                        c.main()
+                with patch.object(sys, "argv", args + ["--output", str(output)]):
+                    self.assertEqual(c.main(), 1)
+            self.assertEqual((output / "html/example.html").read_bytes(), broken)
+            report = json.loads((output / "report.json").read_text(encoding="utf-8"))
+            self.assertEqual(report["books"][0]["status"], "error")
+            self.assertEqual(report["books"][0]["html_sha256"], c.digest(broken))
+            self.assertEqual(report["books"][0]["html_path"], "html/example.html")
+            # Even initial catalog discovery failures retain the raw source.
+            (html / "catalog.html").write_bytes(b"<p>Unrecognized catalog layout</p>")
+            catalog_failure = base / "catalog-failure"
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                with patch.object(sys, "argv", args + ["--output", str(catalog_failure)]):
+                    self.assertEqual(c.main(), 1)
+            self.assertEqual((catalog_failure / "html/catalog.html").read_bytes(),
+                             b"<p>Unrecognized catalog layout</p>")
 
     def test_template_drift_and_strict_yaml(self) -> None:
         with self.assertRaises(ValueError):
