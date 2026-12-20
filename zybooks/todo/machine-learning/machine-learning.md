@@ -154,19 +154,14 @@ Senior Manager, Content Development, Data Science, Mathematics and Statistics / 
 ## Collection Notes
 
 - Public catalog snapshot collected 2026-12-20.
-- Source HTML SHA-256: 03c3674a30cb3234a9987a69f654f4605ceb58eb0af0e40754497df557c3ec7e.
+- Source HTML SHA-256: ba8547608d9200abdd36ce6fab2eb0519eaedaa7493281274ba23e4ae5071d8d.
 - Publisher update label: Updated September 2025.
 - Catalog-card excerpt source: https://www.zybooks.com/catalog/.
 - Book-page description source: https://www.zybooks.com/catalog/machine-learning/.
-- Markup and layout whitespace normalized; wording, ordering 
-- and explicit locators retained.
+- Markup and layout whitespace normalized; wording, ordering and explicit locators retained.
 - No course associations or authorized source files copied into this draft.
-- Publisher release and intended adoption are unverified; 
-- catalog update is not a release date.
-- Public catalog configuration is a local snapshot label; 
-- actual zyBook configuration unknown.
-- Local subject domain and course/custom-book associations 
-- are not inferred.
-- Public catalog may omit labs, practice problems, objectives, 
-- and other resources.
+- Publisher release and intended adoption are unverified; catalog update is not a release date.
+- Public catalog configuration is a local snapshot label; actual zyBook configuration unknown.
+- Local subject domain and course/custom-book associations are not inferred.
+- Public catalog may omit labs, practice problems, objectives, and other resources.
 - Authorized About this material/release history not collected.

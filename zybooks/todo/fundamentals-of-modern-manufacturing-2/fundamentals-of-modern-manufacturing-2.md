@@ -461,19 +461,14 @@ Mikell P. Groover / Lehigh University
 ## Collection Notes
 
 - Public catalog snapshot collected 2026-12-20.
-- Source HTML SHA-256: e2011d48745e5b645881e3c12c6c844e8022ad4abe901db741886a68bf111aef.
+- Source HTML SHA-256: 07e2fe6d8adb0a2558f9b0b21d8f5f0a7cfba3634345ce29f6bc4fd5cb86e279.
 - Publisher update label: Published September 2025.
 - Catalog-card excerpt source: https://www.zybooks.com/catalog/.
 - Book-page description source: https://www.zybooks.com/catalog/fundamentals-of-modern-manufacturing-2/.
-- Markup and layout whitespace normalized; wording, ordering 
-- and explicit locators retained.
+- Markup and layout whitespace normalized; wording, ordering and explicit locators retained.
 - No course associations or authorized source files copied into this draft.
-- Publisher release and intended adoption are unverified; 
-- catalog update is not a release date.
-- Public catalog configuration is a local snapshot label; 
-- actual zyBook configuration unknown.
-- Local subject domain and course/custom-book associations 
-- are not inferred.
-- Public catalog may omit labs, practice problems, objectives, 
-- and other resources.
+- Publisher release and intended adoption are unverified; catalog update is not a release date.
+- Public catalog configuration is a local snapshot label; actual zyBook configuration unknown.
+- Local subject domain and course/custom-book associations are not inferred.
+- Public catalog may omit labs, practice problems, objectives, and other resources.
 - Authorized About this material/release history not collected.

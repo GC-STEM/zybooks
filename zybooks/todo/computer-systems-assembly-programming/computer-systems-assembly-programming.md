@@ -152,19 +152,14 @@ Professor Emeritus of Electrical and Computer Engineering, Univ. of Arizona
 ## Collection Notes
 
 - Public catalog snapshot collected 2026-12-20.
-- Source HTML SHA-256: 519fd64a08b21a67dcaa1120c223d373cef6d2387d04977655e0d4cf7202546f.
+- Source HTML SHA-256: d192244c0789ad44ffde9f31cb65a933f8aaccac89e286ca9131257980080684.
 - Publisher update label: Updated March 2022.
 - Catalog-card excerpt source: https://www.zybooks.com/catalog/.
 - Book-page description source: https://www.zybooks.com/catalog/computer-systems-assembly-programming/.
-- Markup and layout whitespace normalized; wording, ordering 
-- and explicit locators retained.
+- Markup and layout whitespace normalized; wording, ordering and explicit locators retained.
 - No course associations or authorized source files copied into this draft.
-- Publisher release and intended adoption are unverified; 
-- catalog update is not a release date.
-- Public catalog configuration is a local snapshot label; 
-- actual zyBook configuration unknown.
-- Local subject domain and course/custom-book associations 
-- are not inferred.
-- Public catalog may omit labs, practice problems, objectives, 
-- and other resources.
+- Publisher release and intended adoption are unverified; catalog update is not a release date.
+- Public catalog configuration is a local snapshot label; actual zyBook configuration unknown.
+- Local subject domain and course/custom-book associations are not inferred.
+- Public catalog may omit labs, practice problems, objectives, and other resources.
 - Authorized About this material/release history not collected.

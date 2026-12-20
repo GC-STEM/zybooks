@@ -449,20 +449,16 @@ Associate Professor of Computer Science, Randolph-Macon College
 ## Collection Notes
 
 - Public catalog snapshot collected 2026-12-20.
-- Source HTML SHA-256: dd5abd653a7e290e646e1370571c1d1a332daad3c3651f7db7479046e88d3c70.
+- Source HTML SHA-256: 4afda6fcf455d95f3b319781dbda42377e613b125964878db9cd47a9e3dc34de.
 - Publisher update label: Updated September 2026.
 - Catalog-card excerpt source: https://www.zybooks.com/catalog/.
 - Book-page description source: https://www.zybooks.com/catalog/python-for-everyone-3e/.
-- Markup and layout whitespace normalized; wording, ordering 
-- and explicit locators retained.
+- Markup and layout whitespace normalized; wording, ordering and explicit locators retained.
 - No course associations or authorized source files copied into this draft.
-- Publisher release and intended adoption are unverified; 
-- catalog update is not a release date.
-- Public catalog configuration is a local snapshot label; 
-- actual zyBook configuration unknown.
-- Local subject domain and course/custom-book associations 
-- are not inferred.
-- Public catalog may omit labs, practice problems, objectives, 
-- and other resources.
+- Identical catalog-card excerpt also associated with applied-statistics-and-probability-for-engineers-7e; verify publisher association before use.
+- Publisher release and intended adoption are unverified; catalog update is not a release date.
+- Public catalog configuration is a local snapshot label; actual zyBook configuration unknown.
+- Local subject domain and course/custom-book associations are not inferred.
+- Public catalog may omit labs, practice problems, objectives, and other resources.
 - Authorized About this material/release history not collected.
 - Integration review: The catalog-card excerpt is identical to one or more other titles; verify its association against the publisher before use. Original excerpt retained as collected.

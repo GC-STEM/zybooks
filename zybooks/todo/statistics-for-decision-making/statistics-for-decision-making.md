@@ -157,20 +157,15 @@ Not collected.
 ## Collection Notes
 
 - Public catalog snapshot collected 2026-12-20.
-- Source HTML SHA-256: abe40e6d2b25183b93083babd2ce48ea725fa54c69f52d9f3dbb0e2cf91ad097.
+- Source HTML SHA-256: e2bacd9cd028995a6195401d23f33264771cd34cd1cefacb3aa1aa169bebe058.
 - Publisher update label: Published March 2024.
 - Catalog-card excerpt source: https://www.zybooks.com/catalog/.
 - Book-page description source: https://www.zybooks.com/catalog/statistics-for-decision-making/.
-- Markup and layout whitespace normalized; wording, ordering 
-- and explicit locators retained.
+- Markup and layout whitespace normalized; wording, ordering and explicit locators retained.
 - No course associations or authorized source files copied into this draft.
-- Publisher release and intended adoption are unverified; 
-- catalog update is not a release date.
-- Public catalog configuration is a local snapshot label; 
-- actual zyBook configuration unknown.
-- Local subject domain and course/custom-book associations 
-- are not inferred.
-- Public catalog may omit labs, practice problems, objectives, 
-- and other resources.
+- Publisher release and intended adoption are unverified; catalog update is not a release date.
+- Public catalog configuration is a local snapshot label; actual zyBook configuration unknown.
+- Local subject domain and course/custom-book associations are not inferred.
+- Public catalog may omit labs, practice problems, objectives, and other resources.
 - Authorized About this material/release history not collected.
 - No explicit visible author section collected; CMS author metadata ignored.

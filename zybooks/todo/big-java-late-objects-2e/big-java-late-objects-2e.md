@@ -606,22 +606,17 @@ Professor of Computer Science, San Jose State University
 ## Collection Notes
 
 - Public catalog snapshot collected 2026-12-20.
-- Source HTML SHA-256: 877a0cb23a912d977e775b126d124e85d81a9adcd749a8cc4ad63acaa071f669.
+- Source HTML SHA-256: 53f146fdf40325ad98ff5184aa80556706d808ecc893b11271ed94c57e7f2b6d.
 - Publisher update label: Updated March 2026.
 - Catalog-card excerpt source: https://www.zybooks.com/catalog/.
 - Book-page description source: https://www.zybooks.com/catalog/big-java-late-objects-2e/.
-- Markup and layout whitespace normalized; wording, ordering 
-- and explicit locators retained.
+- Markup and layout whitespace normalized; wording, ordering and explicit locators retained.
 - No course associations or authorized source files copied into this draft.
-- Publisher release and intended adoption are unverified; 
-- catalog update is not a release date.
-- Public catalog configuration is a local snapshot label; 
-- actual zyBook configuration unknown.
-- Local subject domain and course/custom-book associations 
-- are not inferred.
-- Public catalog may omit labs, practice problems, objectives, 
-- and other resources.
+- Identical catalog-card excerpt also associated with big-c-late-objects-3e-cay-horstmann; verify publisher association before use.
+- Publisher release and intended adoption are unverified; catalog update is not a release date.
+- Public catalog configuration is a local snapshot label; actual zyBook configuration unknown.
+- Local subject domain and course/custom-book associations are not inferred.
+- Public catalog may omit labs, practice problems, objectives, and other resources.
 - Authorized About this material/release history not collected.
-- Unrecognized ToC line: 4.31Review Exercises
-- Numbering gap before 4.32; verify displayed sequence.
+- Compact ToC locator 4.31 lacks a separating space; verify source.
 - Integration review: The catalog-card excerpt is identical to one or more other titles; verify its association against the publisher before use. Original excerpt retained as collected.

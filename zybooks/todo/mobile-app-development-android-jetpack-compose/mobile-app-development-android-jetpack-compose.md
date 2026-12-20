@@ -167,20 +167,15 @@ Professor of Computer Science, Harding University
 ## Collection Notes
 
 - Public catalog snapshot collected 2026-12-20.
-- Source HTML SHA-256: af5670acc9099ef19c9f2339d2ec41b850c2b30f326149de7f9f1d0acf27deb0.
+- Source HTML SHA-256: 65ad19b56a86040c50114be42d37fa350a581edf911a914ccdc013b89b436249.
 - Publisher update label: Updated September 2025.
 - Catalog-card excerpt source: not available.
 - Book-page description source: https://www.zybooks.com/catalog/mobile-app-development-android-jetpack-compose/.
-- Markup and layout whitespace normalized; wording, ordering 
-- and explicit locators retained.
+- Markup and layout whitespace normalized; wording, ordering and explicit locators retained.
 - No course associations or authorized source files copied into this draft.
 - No catalog-card excerpt found.
-- Publisher release and intended adoption are unverified; 
-- catalog update is not a release date.
-- Public catalog configuration is a local snapshot label; 
-- actual zyBook configuration unknown.
-- Local subject domain and course/custom-book associations 
-- are not inferred.
-- Public catalog may omit labs, practice problems, objectives, 
-- and other resources.
+- Publisher release and intended adoption are unverified; catalog update is not a release date.
+- Public catalog configuration is a local snapshot label; actual zyBook configuration unknown.
+- Local subject domain and course/custom-book associations are not inferred.
+- Public catalog may omit labs, practice problems, objectives, and other resources.
 - Authorized About this material/release history not collected.

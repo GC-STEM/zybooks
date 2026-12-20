@@ -278,20 +278,16 @@ Information Technology Content Lead / MSc Software and Systems Security – Univ
 ## Collection Notes
 
 - Public catalog snapshot collected 2026-12-20.
-- Source HTML SHA-256: 7c4580fb2fe989b48f23d372b2924917f1c54e7a564001e8c4270601723999d2.
+- Source HTML SHA-256: 33037b691f7914faf7f3c0877f1330dffdfb082994932d33a4ee8ec1cc63217f.
 - Publisher update label: Updated September 2026.
 - Catalog-card excerpt source: https://www.zybooks.com/catalog/.
 - Book-page description source: https://www.zybooks.com/catalog/introduction-to-security-with-comptia-security-zylabs-version/.
-- Markup and layout whitespace normalized; wording, ordering 
-- and explicit locators retained.
+- Markup and layout whitespace normalized; wording, ordering and explicit locators retained.
 - No course associations or authorized source files copied into this draft.
-- Publisher release and intended adoption are unverified; 
-- catalog update is not a release date.
-- Public catalog configuration is a local snapshot label; 
-- actual zyBook configuration unknown.
-- Local subject domain and course/custom-book associations 
-- are not inferred.
-- Public catalog may omit labs, practice problems, objectives, 
-- and other resources.
+- Identical catalog-card excerpt also associated with introduction-to-technology-fundamentals-with-comptia-tech-zylabs; verify publisher association before use.
+- Publisher release and intended adoption are unverified; catalog update is not a release date.
+- Public catalog configuration is a local snapshot label; actual zyBook configuration unknown.
+- Local subject domain and course/custom-book associations are not inferred.
+- Public catalog may omit labs, practice problems, objectives, and other resources.
 - Authorized About this material/release history not collected.
 - Integration review: The catalog-card excerpt is identical to one or more other titles; verify its association against the publisher before use. Original excerpt retained as collected.

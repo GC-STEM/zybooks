@@ -259,25 +259,19 @@ Not collected.
 ## Collection Notes
 
 - Public catalog snapshot collected 2026-12-20.
-- Source HTML SHA-256: 4f8e3130435ee7fee2b3705ffac8ac683b1c3fc1381f67341b9b44f76f18d0ad.
+- Source HTML SHA-256: 5258aef3ae9e0170788e80a5b730887e14575c93112af7d3fb71b273f2e4dfae.
 - Publisher update label: Updated March 2026.
 - Catalog-card excerpt source: not available.
 - Book-page description source: https://www.zybooks.com/catalog/engineering-signals-systems-2e/.
-- Markup and layout whitespace normalized; wording, ordering 
-- and explicit locators retained.
+- Markup and layout whitespace normalized; wording, ordering and explicit locators retained.
 - No course associations or authorized source files copied into this draft.
 - No catalog-card excerpt found.
-- Publisher release and intended adoption are unverified; 
-- catalog update is not a release date.
-- Public catalog configuration is a local snapshot label; 
-- actual zyBook configuration unknown.
-- Local subject domain and course/custom-book associations 
-- are not inferred.
-- Public catalog may omit labs, practice problems, objectives, 
-- and other resources.
+- Publisher release and intended adoption are unverified; catalog update is not a release date.
+- Public catalog configuration is a local snapshot label; actual zyBook configuration unknown.
+- Local subject domain and course/custom-book associations are not inferred.
+- Public catalog may omit labs, practice problems, objectives, and other resources.
 - Authorized About this material/release history not collected.
 - No explicit visible author section collected; CMS author metadata ignored.
 - Unrecognized ToC line: .1 Linear time-invariant systems
 - Numbering gap before 2.2; verify displayed sequence.
-- Unrecognized ToC line: “12.21 Image inpainting and image reconstruction
-- Numbering gap before 12.22; verify displayed sequence.
+- ToC locator 12.21 has a leading opening quote; verify source.

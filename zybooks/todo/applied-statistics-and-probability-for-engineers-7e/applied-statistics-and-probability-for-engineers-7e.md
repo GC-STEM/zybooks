@@ -358,23 +358,18 @@ Professor. School of Engineering, Arizona State University
 ## Collection Notes
 
 - Public catalog snapshot collected 2026-12-20.
-- Source HTML SHA-256: ad403fcd42ea3a6ca528e86cdfa0120c886b0855f9fb394ca384b6b7bae7e776.
+- Source HTML SHA-256: 94e94a540f05d79bfe9d66271e13692a92a4a4cb052e9310481111947bbd89a7.
 - Publisher update label: Updated March 2026.
 - Catalog-card excerpt source: https://www.zybooks.com/catalog/.
 - Book-page description source: https://www.zybooks.com/catalog/applied-statistics-and-probability-for-engineers-7e/.
-- Markup and layout whitespace normalized; wording, ordering 
-- and explicit locators retained.
+- Markup and layout whitespace normalized; wording, ordering and explicit locators retained.
 - No course associations or authorized source files copied into this draft.
-- Publisher release and intended adoption are unverified; 
-- catalog update is not a release date.
-- Public catalog configuration is a local snapshot label; 
-- actual zyBook configuration unknown.
-- Local subject domain and course/custom-book associations 
-- are not inferred.
-- Public catalog may omit labs, practice problems, objectives, 
-- and other resources.
+- Identical catalog-card excerpt also associated with python-for-everyone-3e; verify publisher association before use.
+- Publisher release and intended adoption are unverified; catalog update is not a release date.
+- Public catalog configuration is a local snapshot label; actual zyBook configuration unknown.
+- Local subject domain and course/custom-book associations are not inferred.
+- Public catalog may omit labs, practice problems, objectives, and other resources.
 - Authorized About this material/release history not collected.
-- Unnumbered or unsupported toggle: '18 Appendix: Summary of Confidence Intervals and Hypothesis Testing Equations for One and Two Sample Applications'.
 - Numbering gap before 2.2; verify displayed sequence.
 - Unrecognized ToC line: Normal Distribution Calculator
 - Unrecognized ToC line: t-Distribution Calculator
@@ -392,6 +387,6 @@ Professor. School of Engineering, Arizona State University
 - Unrecognized ToC line: Critical Values for the Wilcoxon Rank-Sum Test
 - Unrecognized ToC line: Factors for Constructing Variables Control Charts
 - Unrecognized ToC line: Factors for Tolerance Intervals
-- Unrecognized ToC line: 18 Appendix: Summary of Confidence Intervals and Hypothesis Testing Equations for One and Two Sample Applications
 - Chapter 17 has no numbered entries; coverage may be incomplete.
+- Chapter 18 has no numbered entries; coverage may be incomplete.
 - Integration review: The catalog-card excerpt is identical to one or more other titles; verify its association against the publisher before use. Original excerpt retained as collected.

@@ -267,20 +267,16 @@ Professor Emeritus of Plant Ecology, Imperial College London
 ## Collection Notes
 
 - Public catalog snapshot collected 2026-12-20.
-- Source HTML SHA-256: 7a7da6a622c7f0aac9b1cdeeb742bb01bb307c78312412d2db8c07cac0af6de1.
+- Source HTML SHA-256: 4e163e0ba4e5ba59955012d8178aedad0fe0ec3777e5e2fe84f7b4a4288e77e9.
 - Publisher update label: Published March 2025.
 - Catalog-card excerpt source: https://www.zybooks.com/catalog/.
 - Book-page description source: https://www.zybooks.com/catalog/the-r-book/.
-- Markup and layout whitespace normalized; wording, ordering 
-- and explicit locators retained.
+- Markup and layout whitespace normalized; wording, ordering and explicit locators retained.
 - No course associations or authorized source files copied into this draft.
-- Publisher release and intended adoption are unverified; 
-- catalog update is not a release date.
-- Public catalog configuration is a local snapshot label; 
-- actual zyBook configuration unknown.
-- Local subject domain and course/custom-book associations 
-- are not inferred.
-- Public catalog may omit labs, practice problems, objectives, 
-- and other resources.
+- Identical catalog-card excerpt also associated with data-structures-in-python, programming-in-python-3; verify publisher association before use.
+- Publisher release and intended adoption are unverified; catalog update is not a release date.
+- Public catalog configuration is a local snapshot label; actual zyBook configuration unknown.
+- Local subject domain and course/custom-book associations are not inferred.
+- Public catalog may omit labs, practice problems, objectives, and other resources.
 - Authorized About this material/release history not collected.
 - Integration review: The catalog-card excerpt is identical to one or more other titles; verify its association against the publisher before use. Original excerpt retained as collected.

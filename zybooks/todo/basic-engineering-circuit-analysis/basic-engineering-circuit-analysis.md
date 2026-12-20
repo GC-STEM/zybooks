@@ -232,21 +232,16 @@ Not collected.
 ## Collection Notes
 
 - Public catalog snapshot collected 2026-12-20.
-- Source HTML SHA-256: 9dc6d5bae759b03e27d7c1ec7d6775e9687ed3130e0a572c4ac4ed4aa81e9cb9.
+- Source HTML SHA-256: 7b2b5b7107e491b568aa0a13cf2ac6aaeab2e94d4daa3f87bd6bd7663f75bd7b.
 - Publisher update label: Updated March 2024.
 - Catalog-card excerpt source: not available.
 - Book-page description source: https://www.zybooks.com/catalog/basic-engineering-circuit-analysis/.
-- Markup and layout whitespace normalized; wording, ordering 
-- and explicit locators retained.
+- Markup and layout whitespace normalized; wording, ordering and explicit locators retained.
 - No course associations or authorized source files copied into this draft.
 - No catalog-card excerpt found.
-- Publisher release and intended adoption are unverified; 
-- catalog update is not a release date.
-- Public catalog configuration is a local snapshot label; 
-- actual zyBook configuration unknown.
-- Local subject domain and course/custom-book associations 
-- are not inferred.
-- Public catalog may omit labs, practice problems, objectives, 
-- and other resources.
+- Publisher release and intended adoption are unverified; catalog update is not a release date.
+- Public catalog configuration is a local snapshot label; actual zyBook configuration unknown.
+- Local subject domain and course/custom-book associations are not inferred.
+- Public catalog may omit labs, practice problems, objectives, and other resources.
 - Authorized About this material/release history not collected.
 - No explicit visible author section collected; CMS author metadata ignored.

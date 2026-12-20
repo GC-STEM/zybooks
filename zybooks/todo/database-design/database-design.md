@@ -154,20 +154,15 @@ Professor of Computer Science, Berkeley City College
 ## Collection Notes
 
 - Public catalog snapshot collected 2026-12-20.
-- Source HTML SHA-256: 1cbbd71113296fd9f3a6c340a322d65abe993875b0d9691f70d6957ee5395581.
+- Source HTML SHA-256: b03d28d64226f5c5485c9e8894ae851a47e6715c2e7195eb5a5c69d263409a98.
 - Publisher update label: Published March 2026.
 - Catalog-card excerpt source: not available.
 - Book-page description source: https://www.zybooks.com/catalog/database-design/.
-- Markup and layout whitespace normalized; wording, ordering 
-- and explicit locators retained.
+- Markup and layout whitespace normalized; wording, ordering and explicit locators retained.
 - No course associations or authorized source files copied into this draft.
 - No catalog-card excerpt found.
-- Publisher release and intended adoption are unverified; 
-- catalog update is not a release date.
-- Public catalog configuration is a local snapshot label; 
-- actual zyBook configuration unknown.
-- Local subject domain and course/custom-book associations 
-- are not inferred.
-- Public catalog may omit labs, practice problems, objectives, 
-- and other resources.
+- Publisher release and intended adoption are unverified; catalog update is not a release date.
+- Public catalog configuration is a local snapshot label; actual zyBook configuration unknown.
+- Local subject domain and course/custom-book associations are not inferred.
+- Public catalog may omit labs, practice problems, objectives, and other resources.
 - Authorized About this material/release history not collected.

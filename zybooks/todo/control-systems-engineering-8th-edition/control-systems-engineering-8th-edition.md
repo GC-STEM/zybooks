@@ -409,20 +409,15 @@ California State Polytechnic University, Pomona
 ## Collection Notes
 
 - Public catalog snapshot collected 2026-12-20.
-- Source HTML SHA-256: ba117aa4c5b2d681fe1f6a2d6116e63a0fee88127b902f88ee5e16d4c2b2161d.
+- Source HTML SHA-256: 91803db2d6e8584252f99f3ca43f02ccdf3fb49dd7bc6d802ac85891abdef623.
 - Publisher update label: Updated March 2026.
 - Catalog-card excerpt source: not available.
 - Book-page description source: https://www.zybooks.com/catalog/control-systems-engineering-8th-edition/.
-- Markup and layout whitespace normalized; wording, ordering 
-- and explicit locators retained.
+- Markup and layout whitespace normalized; wording, ordering and explicit locators retained.
 - No course associations or authorized source files copied into this draft.
 - No catalog-card excerpt found.
-- Publisher release and intended adoption are unverified; 
-- catalog update is not a release date.
-- Public catalog configuration is a local snapshot label; 
-- actual zyBook configuration unknown.
-- Local subject domain and course/custom-book associations 
-- are not inferred.
-- Public catalog may omit labs, practice problems, objectives, 
-- and other resources.
+- Publisher release and intended adoption are unverified; catalog update is not a release date.
+- Public catalog configuration is a local snapshot label; actual zyBook configuration unknown.
+- Local subject domain and course/custom-book associations are not inferred.
+- Public catalog may omit labs, practice problems, objectives, and other resources.
 - Authorized About this material/release history not collected.

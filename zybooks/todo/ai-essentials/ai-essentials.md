@@ -136,26 +136,20 @@ Not collected.
 ## Collection Notes
 
 - Public catalog snapshot collected 2026-12-20.
-- Source HTML SHA-256: 00397ffc3df31b11648005ab46876be0595462052330176c7674cbc94525b169.
+- Source HTML SHA-256: 29ade7cd3241c7c0bf7a172eb34312a87ae834ccd3ae345fbdd6e4fc49d589d6.
 - Publisher update label: Published November 2026.
 - Catalog-card excerpt source: https://www.zybooks.com/catalog/.
 - Book-page description source: https://www.zybooks.com/catalog/ai-essentials/.
-- Markup and layout whitespace normalized; wording, ordering 
-- and explicit locators retained.
+- Markup and layout whitespace normalized; wording, ordering and explicit locators retained.
 - No course associations or authorized source files copied into this draft.
-- Publisher release and intended adoption are unverified; 
-- catalog update is not a release date.
-- Public catalog configuration is a local snapshot label; 
-- actual zyBook configuration unknown.
-- Local subject domain and course/custom-book associations 
-- are not inferred.
-- Public catalog may omit labs, practice problems, objectives, 
-- and other resources.
+- Publisher release and intended adoption are unverified; catalog update is not a release date.
+- Public catalog configuration is a local snapshot label; actual zyBook configuration unknown.
+- Local subject domain and course/custom-book associations are not inferred.
+- Public catalog may omit labs, practice problems, objectives, and other resources.
 - Authorized About this material/release history not collected.
 - No explicit visible author section collected; CMS author metadata ignored.
 - Unnumbered or unsupported toggle: 'More content and updates coming March 2027!'.
-- Unrecognized ToC line: 7.1Everyday applications
-- Numbering gap before 7.2; verify displayed sequence.
+- Compact ToC locator 7.1 lacks a separating space; verify source.
 - Unrecognized ToC line: More content and updates coming March 2027!
 - Unrecognized ToC line: Generative AI
 - Unrecognized ToC line: Regulations and frameworks

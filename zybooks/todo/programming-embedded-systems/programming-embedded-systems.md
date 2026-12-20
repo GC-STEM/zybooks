@@ -176,20 +176,15 @@ Computer Science PhD, Univ. of California, Riverside
 ## Collection Notes
 
 - Public catalog snapshot collected 2026-12-20.
-- Source HTML SHA-256: 2283f92f12cd94f91749848d9c61a6aab31afa70dc2b397c9ee8607715479f82.
+- Source HTML SHA-256: 3b55574f66b9f461ace0101802321f590abfff024ca551b512f98175c465d1b9.
 - Publisher update label: Updated March 2016.
 - Catalog-card excerpt source: not available.
 - Book-page description source: https://www.zybooks.com/catalog/programming-embedded-systems/.
-- Markup and layout whitespace normalized; wording, ordering 
-- and explicit locators retained.
+- Markup and layout whitespace normalized; wording, ordering and explicit locators retained.
 - No course associations or authorized source files copied into this draft.
 - No catalog-card excerpt found.
-- Publisher release and intended adoption are unverified; 
-- catalog update is not a release date.
-- Public catalog configuration is a local snapshot label; 
-- actual zyBook configuration unknown.
-- Local subject domain and course/custom-book associations 
-- are not inferred.
-- Public catalog may omit labs, practice problems, objectives, 
-- and other resources.
+- Publisher release and intended adoption are unverified; catalog update is not a release date.
+- Public catalog configuration is a local snapshot label; actual zyBook configuration unknown.
+- Local subject domain and course/custom-book associations are not inferred.
+- Public catalog may omit labs, practice problems, objectives, and other resources.
 - Authorized About this material/release history not collected.

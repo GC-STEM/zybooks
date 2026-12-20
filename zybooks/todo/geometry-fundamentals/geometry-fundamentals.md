@@ -127,20 +127,15 @@ Senior Content Developer, zyBooks
 ## Collection Notes
 
 - Public catalog snapshot collected 2026-12-20.
-- Source HTML SHA-256: 6391e50ca0b75f0a658a52118bc58971a0e4515d2d01fdcee7ba67ab582b4be2.
+- Source HTML SHA-256: 9c353d033e2a867e7bb61bde2686d7ec37757449b12931138d8ba73e208d5d85.
 - Publisher update label: Updated 2025.
 - Catalog-card excerpt source: not available.
 - Book-page description source: https://www.zybooks.com/catalog/geometry-fundamentals/.
-- Markup and layout whitespace normalized; wording, ordering 
-- and explicit locators retained.
+- Markup and layout whitespace normalized; wording, ordering and explicit locators retained.
 - No course associations or authorized source files copied into this draft.
 - No catalog-card excerpt found.
-- Publisher release and intended adoption are unverified; 
-- catalog update is not a release date.
-- Public catalog configuration is a local snapshot label; 
-- actual zyBook configuration unknown.
-- Local subject domain and course/custom-book associations 
-- are not inferred.
-- Public catalog may omit labs, practice problems, objectives, 
-- and other resources.
+- Publisher release and intended adoption are unverified; catalog update is not a release date.
+- Public catalog configuration is a local snapshot label; actual zyBook configuration unknown.
+- Local subject domain and course/custom-book associations are not inferred.
+- Public catalog may omit labs, practice problems, objectives, and other resources.
 - Authorized About this material/release history not collected.

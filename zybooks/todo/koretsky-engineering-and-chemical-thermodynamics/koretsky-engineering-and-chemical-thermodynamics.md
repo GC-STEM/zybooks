@@ -231,20 +231,15 @@ Professor and Department Chair of Chemical Engineering, Trine University
 ## Collection Notes
 
 - Public catalog snapshot collected 2026-12-20.
-- Source HTML SHA-256: 80382bb3d8b7b28bfdbf023d7a8fb8bf2fd3e7ad0c7a139e801b0b09ffed438f.
+- Source HTML SHA-256: 09a39663086176404464d7c9cd3399ab08d41454e16ccd769a28606cb8d57cba.
 - Publisher update label: Updated September 2024.
 - Catalog-card excerpt source: not available.
 - Book-page description source: https://www.zybooks.com/catalog/koretsky-engineering-and-chemical-thermodynamics/.
-- Markup and layout whitespace normalized; wording, ordering 
-- and explicit locators retained.
+- Markup and layout whitespace normalized; wording, ordering and explicit locators retained.
 - No course associations or authorized source files copied into this draft.
 - No catalog-card excerpt found.
-- Publisher release and intended adoption are unverified; 
-- catalog update is not a release date.
-- Public catalog configuration is a local snapshot label; 
-- actual zyBook configuration unknown.
-- Local subject domain and course/custom-book associations 
-- are not inferred.
-- Public catalog may omit labs, practice problems, objectives, 
-- and other resources.
+- Publisher release and intended adoption are unverified; catalog update is not a release date.
+- Public catalog configuration is a local snapshot label; actual zyBook configuration unknown.
+- Local subject domain and course/custom-book associations are not inferred.
+- Public catalog may omit labs, practice problems, objectives, and other resources.
 - Authorized About this material/release history not collected.

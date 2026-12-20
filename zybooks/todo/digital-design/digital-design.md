@@ -200,20 +200,15 @@ Professor Emeritus of Electrical and Computer Engineering, Univ. of Arizona
 ## Collection Notes
 
 - Public catalog snapshot collected 2026-12-20.
-- Source HTML SHA-256: 4799de02f3220d982ad8609e6cca318adb267261ccdd9d2e551d85a787221947.
+- Source HTML SHA-256: 6d6cd0da68fc0e78d0d2f01900c9f4258cce605d75ee9dd7ee8fc8c6254b1bab.
 - Publisher update label: Updated September 2026.
 - Catalog-card excerpt source: not available.
 - Book-page description source: https://www.zybooks.com/catalog/digital-design/.
-- Markup and layout whitespace normalized; wording, ordering 
-- and explicit locators retained.
+- Markup and layout whitespace normalized; wording, ordering and explicit locators retained.
 - No course associations or authorized source files copied into this draft.
 - No catalog-card excerpt found.
-- Publisher release and intended adoption are unverified; 
-- catalog update is not a release date.
-- Public catalog configuration is a local snapshot label; 
-- actual zyBook configuration unknown.
-- Local subject domain and course/custom-book associations 
-- are not inferred.
-- Public catalog may omit labs, practice problems, objectives, 
-- and other resources.
+- Publisher release and intended adoption are unverified; catalog update is not a release date.
+- Public catalog configuration is a local snapshot label; actual zyBook configuration unknown.
+- Local subject domain and course/custom-book associations are not inferred.
+- Public catalog may omit labs, practice problems, objectives, and other resources.
 - Authorized About this material/release history not collected.

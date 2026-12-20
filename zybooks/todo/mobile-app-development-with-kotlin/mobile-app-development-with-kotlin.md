@@ -176,20 +176,15 @@ Professor of Computer Science, Harding University
 ## Collection Notes
 
 - Public catalog snapshot collected 2026-12-20.
-- Source HTML SHA-256: 5bf274cdbd263f6c8a734b220c81c273ce9ae5c862e54f3287b11ebb40bbbad0.
+- Source HTML SHA-256: 6a979b48d70d444bf64881d90b793e2aa2af6fa52a202d4f0313f4689dda78b4.
 - Publisher update label: Updated September 2025.
 - Catalog-card excerpt source: not available.
 - Book-page description source: https://www.zybooks.com/catalog/mobile-app-development-with-kotlin/.
-- Markup and layout whitespace normalized; wording, ordering 
-- and explicit locators retained.
+- Markup and layout whitespace normalized; wording, ordering and explicit locators retained.
 - No course associations or authorized source files copied into this draft.
 - No catalog-card excerpt found.
-- Publisher release and intended adoption are unverified; 
-- catalog update is not a release date.
-- Public catalog configuration is a local snapshot label; 
-- actual zyBook configuration unknown.
-- Local subject domain and course/custom-book associations 
-- are not inferred.
-- Public catalog may omit labs, practice problems, objectives, 
-- and other resources.
+- Publisher release and intended adoption are unverified; catalog update is not a release date.
+- Public catalog configuration is a local snapshot label; actual zyBook configuration unknown.
+- Local subject domain and course/custom-book associations are not inferred.
+- Public catalog may omit labs, practice problems, objectives, and other resources.
 - Authorized About this material/release history not collected.
