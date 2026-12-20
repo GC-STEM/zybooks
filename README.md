@@ -139,6 +139,26 @@ Markdown with YAML front matter serves as the primary collection format. Publish
 
 Collected source files may be transformed into computational formats, including JSON, relational databases, and search indexes, to support curriculum mapping and analysis.
 
+### BibTeX bibliographies
+
+The [BibTeX generator](scripts/generate_bibtex.py) uses the local Markdown inventories to create `zybooks/<book-id>/<book-id>.bib` for each active book. It requires Python 3.10 or later and PyYAML (included in the CI requirements).
+
+From the repository root, preview the output paths and metadata warnings:
+
+```bash
+python scripts/generate_bibtex.py
+```
+
+Create missing bibliographies after reviewing the preview:
+
+```bash
+python scripts/generate_bibtex.py --apply
+```
+
+The script excludes `todo/` and `previous-releases/`, does not access the network, and does not overwrite existing files. Multiple current configurations of a book receive separate entries in the same bibliography. Citation keys include the local book ID, release and configuration.
+
+Entries use the recorded title, publisher, explicitly identified authors, release year and month, and public catalog URL when available. The release date describes the collected zyBook version, not necessarily the original print publication. Contributors are not inferred to be authors. Missing fields are omitted, and incomplete citations are flagged for review before use. The catalog URL may describe the base title rather than the exact evaluation configuration; refer to the source inventory for the version-specific evidence.
+
 ## Version Management
 
 zyBooks content changes over time. Chapters, sections, and labs may be added, removed, renamed, renumbered, relocated, modified, split, or combined.
