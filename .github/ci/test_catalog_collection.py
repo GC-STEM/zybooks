@@ -76,6 +76,99 @@ class CollectionTests(unittest.TestCase):
         self.assertIsNone(c.catalog_slug("https://www.zybooks.com:bad/catalog/example/"))
         self.assertIsNone(c.catalog_slug("/catalog/con/"))
 
+    def test_nested_card_does_not_supply_outer_card_metadata(self) -> None:
+        # HTMLParser can nest links when publisher markup has a missing end tag.
+        html = ('<a class="zybook-catalog-link" href="/catalog/outer/">'
+                + CARD + '</a>')
+        cards, _ = c.discover(html)
+        self.assertEqual(cards["outer"].title, "")
+        self.assertEqual(cards["outer"].description, "")
+        self.assertEqual(cards["example"].description, "Short public description.")
+        self.assertTrue(any("nested" in i.lower() for i in cards["outer"].issues))
+
+    def test_excerpt_containing_nested_card_is_not_concatenated(self) -> None:
+        html = ('<a class="zybook-catalog-link" href="/catalog/outer/">'
+                '<div class="slide-entry-excerpt">Outer excerpt.'
+                + CARD + '</div></a>')
+        cards, _ = c.discover(html)
+        self.assertEqual(cards["outer"].description, "")
+        self.assertTrue(any("candidate omitted" in i for i in cards["outer"].issues))
+        self.assertEqual(cards["example"].description, "Short public description.")
+
+    def test_excerpt_in_explicit_single_book_card_wrapper(self) -> None:
+        html = ('<article class="slide-entry">'
+                '<a class="zybook-catalog-link" href="/catalog/first/">View</a>'
+                '<h3 class="slide-entry-title">First</h3>'
+                '<div class="slide-entry-excerpt">First excerpt.</div></article>'
+                '<article class="slide-entry">'
+                '<a class="zybook-catalog-link" href="/catalog/second/">View</a>'
+                '<h3 class="slide-entry-title">Second</h3>'
+                '<div class="slide-entry-excerpt">Second excerpt.</div></article>')
+        cards, _ = c.discover(html)
+        self.assertEqual(cards["first"].title, "First")
+        self.assertEqual(cards["first"].description, "First excerpt.")
+        self.assertEqual(cards["second"].description, "Second excerpt.")
+
+    def test_ambiguous_wrapper_does_not_supply_sibling_excerpt(self) -> None:
+        html = ('<article class="slide-entry">'
+                '<a class="zybook-catalog-link" href="/catalog/outer/">View</a>'
+                '<div class="slide-entry-excerpt">Ambiguous excerpt.</div>'
+                + CARD + '</article>')
+        cards, _ = c.discover(html)
+        self.assertEqual(cards["outer"].description, "")
+        self.assertEqual(cards["example"].description, "Short public description.")
+
+    def test_no_arbitrary_parent_fallback_or_template_card(self) -> None:
+        html = ('<div><a class="zybook-catalog-link" href="/catalog/outer/">View</a>'
+                '<div class="slide-entry-excerpt">Not explicitly associated.</div></div>'
+                '<template>' + CARD + '</template>')
+        cards, _ = c.discover(html)
+        self.assertEqual(set(cards), {"outer"})
+        self.assertEqual(cards["outer"].description, "")
+
+    def test_conflicting_excerpts_are_not_resolved_by_card_order(self) -> None:
+        conflicting = CARD.replace("Short public description.", "Different excerpt.")
+        for html in (CARD + conflicting, conflicting + CARD):
+            cards, warnings = c.discover(html)
+            self.assertEqual(cards["example"].description, "")
+            self.assertTrue(any("conflicting" in w.lower() for w in warnings))
+            snap = c.extract(cards["example"], PAGE, DATE, "sha-test")
+            self.assertTrue(any("conflicting" in i.lower() for i in snap.issues))
+            self.assertEqual(snap.description_source, "")
+            self.assertTrue(snap.page_description)
+
+    def test_conflicting_excerpts_within_one_anchor(self) -> None:
+        html = CARD.replace('</a>', '<div class="slide-entry-excerpt">Other.</div></a>')
+        cards, _ = c.discover(html)
+        self.assertEqual(cards["example"].description, "")
+
+    def test_conflicting_card_titles_withhold_excerpt(self) -> None:
+        cards, _ = c.discover(CARD + CARD.replace("Example &amp; Test", "Other title"))
+        self.assertEqual(cards["example"].title, "")
+        self.assertEqual(cards["example"].description, "")
+        self.assertTrue(any("card titles conflict" in i for i in cards["example"].issues))
+
+    def test_card_page_title_disagreement_withholds_excerpt(self) -> None:
+        card = c.discover(CARD.replace("Example &amp; Test", "Other title"))[0]["example"]
+        snap = c.extract(card, PAGE, DATE, "sha-test")
+        self.assertEqual(snap.title, "Example & Test")
+        self.assertEqual(snap.description, "")
+        self.assertEqual(snap.description_source, "")
+        self.assertTrue(snap.page_description)
+        self.assertTrue(any("excerpt withheld" in i for i in snap.issues))
+
+    def test_shared_excerpt_is_preserved_and_flagged_for_each_book(self) -> None:
+        other = CARD.replace('/catalog/example/', '/catalog/other/').replace(
+            'Example &amp; Test', 'Other')
+        cards, warnings = c.discover(CARD + other)
+        for slug in ("example", "other"):
+            self.assertEqual(cards[slug].description, "Short public description.")
+            self.assertTrue(any("identical" in i.lower() for i in cards[slug].issues))
+        self.assertTrue(any("identical" in w.lower() for w in warnings))
+        snap = c.extract(cards["example"], PAGE, DATE, "sha-test")
+        self.assertTrue(any("identical" in i.lower() for i in snap.issues))
+        self.assertIn("Identical catalog-card excerpt", c.inventory(snap, c.template_fields(template())))
+
     def test_scoped_expanded_toc_and_metadata(self) -> None:
         snap = snapshot()
         self.assertEqual([i.locator for i in snap.entries], ["1", "1.1", "1.2", "1.3", "1.4", "2", "2.1"])

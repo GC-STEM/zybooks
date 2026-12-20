@@ -113,6 +113,17 @@ Markdown heading. The catalog description has two distinct subsections:
 - **Book-page description:** book-specific headings, paragraphs, lists,
   and relevant hyperlinks from the individual catalog page.
 
+The catalog-card extractor associates text with the catalog URL slug,
+not the card's position. It considers metadata inside the marked link
+or an explicit card wrapper that identifies only that book. Nested
+cards and ambiguous wrapper content are excluded from that association.
+Conflicting title or excerpt candidates are withheld and reported
+rather than choosing the first occurrence. A card/page title mismatch
+also prevents the excerpt from being assigned to the book-page record.
+Identical excerpts explicitly associated with different slugs are
+retained as collected and flagged on every affected record for review;
+repetition alone does not establish a publisher or parser error.
+
 Headings from the book page are nested at levels four through six
 beneath the level-three book-page description heading. Wording and
 ordering are retained; whitespace and markup are normalized. Generic
@@ -212,6 +223,13 @@ existing offline regression-test workflow. No scheduled job or new CI
 dependency is required. Keep automated live collection manual until a
 small sample and any necessary collection permissions have been approved.
 Existing CI catalog audit remains unchanged.
+
+Offline card-association regression fixtures cover separate card wrappers,
+malformed nested links, ambiguous wrappers, conflicting duplicates,
+card/page title disagreements, and shared excerpts across different titles.
+These fixtures check parser behavior; validating the actual publisher
+markup and resolving suspect published excerpts requires a fresh authorized
+capture or retained source HTML.
 
 The description update was checked against five publicly accessible
 book-page HTML samples (AI Essentials, Algebra, Programming in Python 3,

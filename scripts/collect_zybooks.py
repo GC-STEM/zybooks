@@ -223,6 +223,7 @@ class Card:
     url: str
     title: str = ""
     description: str = ""
+    issues: list[str] = field(default_factory=list[str])
 
 
 def catalog_slug(url: str) -> str | None:
@@ -244,35 +245,140 @@ def catalog_slug(url: str) -> str | None:
     return m[1] if valid_slug(m[1]) else None
 
 
+def catalog_link(node: Node) -> bool:
+    return node.tag == "a" and node.has("zybook-catalog-link")
+
+
+def card_wrapper(node: Node) -> bool:
+    return node.has("slide-entry") or node.has("zybook-catalog-card")
+
+
+def catalog_nodes(root: Node) -> Iterator[Node]:
+    """Walk content markup, excluding scripts, templates and other non-content nodes."""
+    for child in root.children:
+        if isinstance(child, Node) and child.tag not in SKIP:
+            yield child
+            yield from catalog_nodes(child)
+
+
+def card_fields(anchor: Node, slug: str) -> tuple[dict[str, set[str]], list[str]]:
+    """Collect candidates within the link or an unambiguous explicit card wrapper."""
+    scope = anchor
+    issues: list[str] = []
+    parent = anchor.parent
+    while parent is not None and not card_wrapper(parent):
+        parent = parent.parent
+    if parent is not None:
+        # A known card wrapper may contain the title/excerpt beside the link.
+        # Never enlarge the scope to an arbitrary parent or a multi-book wrapper.
+        links = [
+            n for n in catalog_nodes(parent)
+            if n.tag == "a" and (
+                catalog_link(n) or catalog_slug(n.attrs.get("href", "")) is not None
+            )
+        ]
+        if all(catalog_slug(n.attrs.get("href", "")) == slug for n in links):
+            scope = parent
+        else:
+            issues.append("Ambiguous catalog-card wrapper; only link-owned metadata considered.")
+    if any(catalog_link(n) for n in catalog_nodes(anchor)):
+        issues.append("Nested catalog-card link detected; verify card boundaries.")
+
+    def owned(node: Node) -> Iterator[Node]:
+        for child in node.children:
+            if not isinstance(child, Node) or child.tag in SKIP:
+                continue
+            if card_wrapper(child) and any(
+                catalog_link(n) for n in catalog_nodes(child)
+            ):
+                continue
+            if catalog_link(child) and (
+                scope is anchor or catalog_slug(child.attrs.get("href", "")) != slug
+            ):
+                # HTMLParser does not repair malformed nested anchors as a browser
+                # would. A nested catalog link must not supply the outer book's text.
+                continue
+            yield child
+            yield from owned(child)
+
+    nodes = list(owned(scope))
+    owned_ids = {id(n) for n in nodes}
+    fields: dict[str, set[str]] = {"title": set(), "excerpt": set()}
+    for label, css_class in (
+        ("title", "slide-entry-title"), ("excerpt", "slide-entry-excerpt")
+    ):
+        for node in nodes:
+            if not node.has(css_class):
+                continue
+            # Even a field in the right scope is unsafe if its text encloses an
+            # excluded card/link subtree. Do not concatenate unrelated text.
+            if any(
+                id(n) not in owned_ids and (catalog_link(n) or card_wrapper(n))
+                for n in catalog_nodes(node)
+            ):
+                issues.append(f"Catalog-card {label} contains another card; candidate omitted.")
+                continue
+            if value := node.text():
+                fields[label].add(value)
+    return fields, issues
+
+
 def discover(source: str) -> tuple[dict[str, Card], list[str]]:
-    nodes = list(DOM(source).root.walk())
-    anchors = [n for n in nodes if n.tag == "a" and n.has("zybook-catalog-link")]
+    nodes = list(catalog_nodes(DOM(source).root))
+    anchors = [n for n in nodes if catalog_link(n)]
     warnings: list[str] = []
     if not anchors:
         raise ValueError(
             "No recognized catalog cards. Catalog layout may have changed."
         )
     result: dict[str, Card] = {}
+    candidates: dict[str, dict[str, set[str]]] = {}
     for anchor in anchors:
         slug = catalog_slug(anchor.attrs.get("href", ""))
         if not slug:
             warnings.append("An invalid or external catalog card URL was excluded.")
             continue
-        title = next(
-            (n.text() for n in anchor.walk() if n.has("slide-entry-title")), ""
-        )
-        description = next(
-            (n.text() for n in anchor.walk() if n.has("slide-entry-excerpt")), ""
-        )
-        card = Card(slug, CATALOG + slug + "/", title, description)
-        if slug in result and result[slug] != card:
-            warnings.append(
-                f"Conflicting catalog cards for {slug}; first retained for review."
-            )
-        else:
-            result[slug] = card
+        card = result.setdefault(slug, Card(slug, CATALOG + slug + "/"))
+        fields, issues = card_fields(anchor, slug)
+        values = candidates.setdefault(slug, {"title": set(), "excerpt": set()})
+        for label, texts in fields.items():
+            values[label].update(texts)
+        card.issues.extend(issues)
     if not result:
         raise ValueError("No valid catalog book URLs.")
+
+    by_excerpt: dict[str, list[str]] = {}
+    for slug, card in result.items():
+        values = candidates[slug]
+        for label, attr in (("title", "title"), ("excerpt", "description")):
+            texts = values[label]
+            if len(texts) == 1:
+                setattr(card, attr, next(iter(texts)))
+            elif len(texts) > 1:
+                card.issues.append(
+                    f"Conflicting catalog-card {label} candidates; field not collected."
+                )
+        if len(values["title"]) > 1 and card.description:
+            card.description = ""
+            card.issues.append("Catalog-card excerpt withheld because card titles conflict.")
+        elif not card.title and card.description:
+            card.issues.append("No catalog-card title found; verify excerpt association.")
+        if card.description:
+            by_excerpt.setdefault(card.description, []).append(slug)
+
+    for slugs in by_excerpt.values():
+        if len(slugs) > 1:
+            # Explicitly associated identical text may be publisher reuse, not
+            # a parser error. Keep the wording but flag every affected record.
+            for slug in slugs:
+                others = ", ".join(sorted(s for s in slugs if s != slug))
+                result[slug].issues.append(
+                    f"Identical catalog-card excerpt also associated with {others}; "
+                    "verify publisher association before use."
+                )
+    for slug, card in result.items():
+        card.issues = list(dict.fromkeys(card.issues))
+        warnings.extend(f"{slug}: {issue}" for issue in card.issues)
     if any(n.attrs.get("rel") == "next" or n.has("facetwp-load-more") for n in nodes):
         warnings.append("Pagination/load-more detected; discovery may be incomplete.")
     warnings.append(
@@ -574,6 +680,7 @@ def extract(card: Card, source: str, retrieved: str, sha256: str) -> Snapshot:
     if len(titles) != 1:
         raise ValueError("Cannot identify a unique page H1; no inventory generated.")
     snap = Snapshot(card.slug, titles[0], card.url, retrieved, html_sha256=sha256)
+    snap.issues.extend(card.issues)
     if card.title and card.title != snap.title:
         snap.issues.append(
             f"Catalog card and page titles differ: {card.title!r} vs {snap.title!r}."
@@ -589,7 +696,9 @@ def extract(card: Card, source: str, retrieved: str, sha256: str) -> Snapshot:
         )
     else:
         snap.issues.append("No explicit public update label found.")
-    if card.description:
+    if card.description and card.title and card.title != snap.title:
+        snap.issues.append("Catalog-card excerpt withheld because card and page titles differ.")
+    elif card.description:
         snap.description, snap.description_source = card.description, CATALOG
     else:
         snap.issues.append("No catalog-card excerpt found.")
