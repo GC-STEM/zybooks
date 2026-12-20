@@ -1,0 +1,3 @@
+[lint.isort]
+known-first-party = ["toc_locators", "common"]
+known-local-folder = []
