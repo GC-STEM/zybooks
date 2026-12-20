@@ -31,7 +31,9 @@ toc_mapping_guide:
     current_version_id: "<Publisher-assigned version identifier>"
 ---
 
-# <Exact zyBook title>
+## Catalog Description
+
+<Paste unmodified Catalog Description here>
 
 ## Table of Contents
 
