@@ -90,6 +90,15 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(a.inventories[0].entries[4].title, "Appendix: Reference")
         self.assertEqual(sum(f.code == "locator-format" for f in a.findings), 2)
 
+    def test_starred_lab_marker_is_preserved(self):
+        source = BASE.replace("1.2 LAB: Example", "1.2 LAB*: Example")
+        self.put("zybooks/example/example.md", source)
+        audit = audit_repository(self.root)
+        self.assertFalse(audit.failed())
+        entry = audit.inventories[0].entries[2]
+        self.assertEqual((entry.locator, entry.title, entry.kind),
+                         ("1.2", "LAB*: Example", "lab"))
+
     def test_pending_placeholder_and_duplicate_headings(self):
         s = BASE.replace('release: "2026-09"', 'release: "<YYYY-MM>"').replace('1. Chapter One\n   1.1 Section\n   1.2 LAB: Example\n   1.3 PRACTICE: Example', '<Paste unmodified Table of Contents here>')
         self.put("zybooks/todo/example/example.md", s + "\n## Table of Contents\n\n<Paste unmodified Table of Contents here>\n")

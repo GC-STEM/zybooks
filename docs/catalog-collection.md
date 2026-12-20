@@ -194,8 +194,9 @@ publisher supporting files, or adoption information are fabricated.
   prove absence or replace any associations in the existing inventory.
 - About this material is collected only from a recognizable public section;
   it does not establish the authenticated book's release history.
-- Explicit lab and practice markers are preserved; absent markers do not
-  prove that the corresponding resource types are absent.
+- Explicit lab and practice markers are preserved; both `LAB:` and
+  `LAB*:` are classified as labs without removing the publisher's asterisk.
+  Absent markers do not prove that the corresponding resource types are absent.
 - No CMS author fields, page modification timestamps, inferred chapter
   numbers, or publisher identifiers are treated as book metadata.
 

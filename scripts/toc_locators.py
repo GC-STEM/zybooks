@@ -50,7 +50,7 @@ def parse_locator(raw: str) -> ParsedLocator | None:
     locator, title = entry.groups()
     if locator.count(".") > 1:
         kind = "subsection"
-    elif re.match(r"LAB\s*:", title, re.IGNORECASE):
+    elif re.match(r"LAB\*?\s*:", title, re.IGNORECASE):
         kind = "lab"
     elif re.match(r"PRACTICE\s*:", title, re.IGNORECASE):
         kind = "practice_problem"

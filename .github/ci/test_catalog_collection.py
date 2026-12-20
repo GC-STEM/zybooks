@@ -336,6 +336,12 @@ class CollectionTests(unittest.TestCase):
         self.assertIn("Unrecognized ToC line: .1 Alpha", issues)
         self.assertIn("Duplicate locator 1.2.", issues)
 
+    def test_starred_lab_marker_is_preserved(self) -> None:
+        snap = snapshot(PAGE.replace("1.2 LAB: Beta", "1.2 LAB*: Beta"))
+        self.assertFalse(snap.toc_issues)
+        self.assertEqual(snap.entries[2], c.Occurrence("1.2", "LAB*: Beta", "lab"))
+        self.assertIn("   1.2 LAB*: Beta", snap.lines)
+
     def test_shared_toc_panel_is_not_counted_twice(self) -> None:
         page = PAGE.replace('aria-controls="toggle-id-2"', 'aria-controls="toggle-id-1"')
         snap = snapshot(page)
