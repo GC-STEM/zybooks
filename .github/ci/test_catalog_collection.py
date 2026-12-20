@@ -277,6 +277,39 @@ class CollectionTests(unittest.TestCase):
         self.assertFalse(missing.entries)
         self.assertTrue(missing.toc_issues)
 
+    def test_redundant_leading_chapter_heading_is_normalized_and_documented(self) -> None:
+        page = PAGE.replace("1.1 Alpha", "1. First chapter<br>1.1 Alpha")
+        snap = snapshot(page)
+        original = snapshot()
+        self.assertEqual(snap.lines, original.lines)
+        self.assertEqual(snap.entries, original.entries)
+        self.assertFalse(snap.toc_issues)
+        note = ("ToC normalization: omitted redundant chapter heading "
+                "'1. First chapter' repeated at the start of its own accordion panel.")
+        self.assertIn(note, snap.issues)
+        draft = c.inventory(snap, c.template_fields(template()))
+        self.assertIn(note, draft.split("## Collection Notes\n", 1)[1])
+
+    def test_distinct_or_nonleading_chapter_headings_are_not_suppressed(self) -> None:
+        for panel in (
+            "1. Other chapter<br>1.1 Alpha",
+            "1. first chapter<br>1.1 Alpha",
+            "Chapter 1. First chapter<br>1.1 Alpha",
+            "1.1 Alpha<br>1. First chapter",
+        ):
+            with self.subTest(panel=panel):
+                snap = snapshot(PAGE.replace("1.1 Alpha", panel))
+                self.assertIn("Duplicate locator 1.", snap.toc_issues)
+                self.assertFalse(any("ToC normalization:" in i for i in snap.issues))
+
+    def test_equal_headings_in_separate_accordions_remain_duplicates(self) -> None:
+        page = PAGE.replace("2. Next chapter", "1. First chapter").replace(
+            "2.1 Delta", "1.1 Delta")
+        snap = snapshot(page)
+        self.assertIn("Duplicate locator 1.", snap.toc_issues)
+        self.assertIn("Duplicate locator 1.1.", snap.toc_issues)
+        self.assertFalse(any("ToC normalization:" in i for i in snap.issues))
+
     def test_alternate_toc_formats_preserve_original_lines(self) -> None:
         page = (PAGE.replace("1. First chapter", "Chapter 1. First chapter")
                 .replace("1.1 Alpha", "1.1Alpha")

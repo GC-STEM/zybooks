@@ -22,7 +22,7 @@ from datetime import date
 from html.parser import HTMLParser
 from http.client import HTTPMessage
 from pathlib import Path
-from typing import cast, IO, Protocol, TypedDict, TypeGuard
+from typing import IO, Protocol, TypedDict, TypeGuard, cast
 from urllib.error import HTTPError
 from urllib.parse import urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -119,6 +119,25 @@ BODY_HEADINGS = (
     "About this material",
     "Additional Material Information",
     "Collection Notes",
+)
+
+PUBLIC_CATALOG_NOTICES = (
+    (
+        "Publisher release and intended adoption are unverified; "
+        "catalog update is not a release date."
+    ),
+    (
+        "Public catalog configuration is a local snapshot label; "
+        "actual zyBook configuration unknown."
+    ),
+    (
+        "Local subject domain and course/custom-book associations "
+        "are not inferred."
+    ),
+    (
+        "Public catalog may omit labs, practice problems, objectives, "
+        "and other resources."
+    ),
 )
 
 
@@ -789,23 +808,26 @@ def extract(card: Card, source: str, retrieved: str, sha256: str) -> Snapshot:
                         f"Missing/ambiguous panel contents for {title!r}."
                     )
                     continue
-                snap.lines.extend("   " + line for line in contents[0].lines())
+                lines = contents[0].lines()
+                if (
+                    parsed_title is not None
+                    and parsed_title.kind == "chapter"
+                    and lines
+                    and lines[0] == title
+                ):
+                    # The accordion already supplies this exact chapter heading.
+                    # Only omit the leading copy in its own unambiguous panel.
+                    snap.issues.append(
+                        f"ToC normalization: omitted redundant chapter heading {title!r} "
+                        "repeated at the start of its own accordion panel."
+                    )
+                    lines = lines[1:]
+                snap.lines.extend("   " + line for line in lines)
                 snap.lines.append("")
     snap.entries, issues = inspect_lines(snap.lines)
     snap.toc_issues.extend(issues)
     snap.toc_issues = list(dict.fromkeys(snap.toc_issues))
-    snap.issues.extend(
-        [
-            "Publisher release and intended adoption are unverified; "
-            "catalog update is not a release date.",
-            "Public catalog configuration is a local snapshot label; "
-            "actual zyBook configuration unknown.",
-            "Local subject domain and course/custom-book associations "
-            "are not inferred.",
-            "Public catalog may omit labs, practice problems, objectives, "
-            "and other resources.",
-        ]
-    )
+    snap.issues.extend(PUBLIC_CATALOG_NOTICES)
     if not snap.about_text:
         snap.issues.append(
             "Authorized About this material/release history not collected."
@@ -955,8 +977,10 @@ def inventory(snap: Snapshot, template: dict[str, object]) -> str:
         "Book-page description source: "
         + (snap.page_description_source or "not available")
         + ".",
-        "Markup and layout whitespace normalized; wording, ordering "
-        "and explicit locators retained.",
+        (
+            "Markup and layout whitespace normalized; wording, ordering "
+            "and explicit locators retained."
+        ),
         "No course associations or authorized source files copied into this draft.",
     ]
     notes.extend(snap.issues + snap.toc_issues)
@@ -1409,10 +1433,14 @@ def report_text(report: CollectionReport) -> str:
     lines = [
         "# Public zyBooks catalog collection report",
         "",
-        "Drafts are pending catalog observations, "
-        "not confirmed releases or content changes.",
-        "Existing source files were not modified. Historical inventories "
-        "were not used as current baselines.",
+        (
+            "Drafts are pending catalog observations, "
+            "not confirmed releases or content changes."
+        ),
+        (
+            "Existing source files were not modified. Historical inventories "
+            "were not used as current baselines."
+        ),
         "",
         f"- Retrieval date: {report['retrieved']}",
         f"- Catalog cards: {report['discovered']}; selected: {report['selected']}",

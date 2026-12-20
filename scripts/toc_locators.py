@@ -1,9 +1,9 @@
 """Parse explicit zyBooks ToC locators without repairing publisher numbering."""
 
 from __future__ import annotations
+
 import re
 from dataclasses import dataclass
-
 
 CHAPTER = re.compile(r"^(?:Chapter\s+)?(\d+)\.\s+(.+)$", re.IGNORECASE)
 APPENDIX = re.compile(r"^(\d+)\s+(Appendix\b.*)$", re.IGNORECASE)

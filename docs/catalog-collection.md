@@ -210,6 +210,11 @@ line intact. Missing digits, unnumbered future content, duplicate locators,
 and orphaned entries remain review findings; numbers are not invented or
 renumbered. A panel shared by multiple accordion toggles is ambiguous and
 its contents are not assigned to an arbitrary chapter.
+An exact repeat of a recognized chapter heading at the start of its own
+unambiguous accordion panel is omitted as redundant layout text. The
+comparison uses the existing markup/whitespace-normalized text, not fuzzy
+title matching. The omission is recorded in Collection Notes and the
+collection reports; repeated headings elsewhere remain review findings.
 
 The collector reads current local active and pending inventories, including
 legacy flat pending files and untracked Markdown files. It ignores release
