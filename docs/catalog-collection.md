@@ -1,0 +1,202 @@
+# Public zyBooks catalog collection
+
+The collector discovers publisher catalog cards, extracts public metadata
+and numbered accordion ToCs, stages inventories using the existing
+collection template, and produces reviewable comparisons against the
+local inventory. It complements the scaffold and catalog audit; it does
+not replace the authorized platform collection or archival process.
+
+## Installation
+
+Extract the distribution ZIP at the root of the repository checkout.
+The three files are new; no existing inventory, template, script, or
+workflow needs to be replaced. Python 3.10+ and PyYAML are required.
+The existing CI requirements already include PyYAML.
+
+From the checkout root, install the dependency and run the offline tests.
+
+```bash
+python -m pip install PyYAML==6.0.3
+python -m unittest discover -s .github/ci -p test_catalog_collection.py -v
+```
+
+Use the repository's normal virtual environment if available.
+
+## Recommended first run
+
+In PowerShell on Windows:
+
+```powershell
+cd D:\zyBooks
+python scripts/collect_zybooks.py --live --only algebra ap-computer-science-principles --output D:\zyBooks-catalog-review
+```
+
+On macOS or Linux, from the checkout root:
+
+```bash
+python scripts/collect_zybooks.py --live --only algebra ap-computer-science-principles --output ../zybooks-catalog-review
+```
+
+The output directory must be new and outside the checkout. Choose a different
+name for each collection run; the script will not overwrite a prior output.
+If omitted, the script previews the report in the terminal and writes nothing.
+
+Only use live collection if public metadata collection and local retention
+are authorized under applicable publisher terms and institutional agreements.
+The script fetches the public catalog, reads robots.txt, and uses a sequential
+minimum 10-second delay between requests (longer if specified by robots.txt
+or by `--delay`). It does not download instructional text or authenticate.
+A refusal, authentication challenge, throttling response, or disallowed path
+stops the run. Do not bypass such restrictions.
+
+## All catalog titles
+
+After reviewing a targeted test run:
+
+```powershell
+python scripts/collect_zybooks.py --live --output D:\zyBooks-catalog-all
+```
+
+Discoverable cards are processed in alphabetical slug order.
+A 79-title catalog takes at least approximately 14 minutes at the
+default request interval. Actual time depends on server responses, catalog
+size, and any requested longer delay. Discovery covers the returned HTML;
+pagination, dynamic filters, hidden titles and unrecognized structures
+may require separate review. It is not guaranteed to enumerate every
+publisher offering.
+
+Use `--only` with one or more catalog slugs to collect a smaller subset.
+`--root` selects a different checkout. Both live and offline capture
+modes use the checkout's actual template and local inventory.
+
+## Offline mode
+
+Save authorized public HTML as `catalog.html` and one
+`<catalog-slug>.html` per requested title in a separate folder. Supply the
+actual retrieval date of those captures (not the day of processing).
+An offline run never calls the network.
+
+```powershell
+python scripts/collect_zybooks.py --html-dir D:\catalog-html --retrieved 2026-12-20 --only algebra --output D:\zyBooks-offline-review
+```
+
+Use a single capture date for the offline input batch; run separate batches
+for HTML captured on different dates.
+
+## Generated folder and filename conventions
+
+An output for two books has the following layout:
+
+```text
+zyBooks-catalog-review/
+├── report.md
+├── report.json
+└── zybooks/
+    └── todo/
+        ├── algebra/
+        │   ├── algebra.md
+        │   └── previous-releases/
+        └── ap-computer-science-principles/
+            ├── ap-computer-science-principles.md
+            └── previous-releases/
+```
+
+Each Markdown candidate has the same YAML field set and body headings as
+[the collection template](../templates/zybook-title.md).
+The collector checks the current template shape before making any writes.
+The slug is the catalog ID. The filename remains undated because the
+catalog is not sufficient evidence of a verified release month.
+
+All candidates are placed in a parallel pending tree, including
+titles that already have active or pending records. The staged tree is
+an output for review, not a drop-in replacement of source files. Existing
+pending files may have the same names as draft files. **Do not copy the
+entire output tree over the checkout.** Review and selectively merge
+verified information into the correct existing book directory. For a
+new title, copy its reviewed pending directory to the checkout's
+`zybooks/todo/` only after confirming that the title is not already present.
+The historical folder is empty; Git does not track empty directories.
+Once a release and actual configuration are verified, use the collection
+guide's active-release and archival conventions. No archival copies,
+publisher supporting files, or adoption information are fabricated.
+
+## Metadata policy
+
+- Exact page title, catalog source, public description, displayed update
+  label, visible author information (where a recognizable section exists),
+  and public ToC wording and numbers are captured. Publisher page HTML is
+  used as an input, not embedded in the resulting inventory. Content hashes
+  support provenance when source captures are retained separately.
+- The local configuration label `public-catalog` distinguishes this
+  draft from an authenticated or customized book. It does not assert a
+  publisher configuration.
+- The displayed update label goes into collection notes; it does not
+  populate the release field. Release, intended adoption, local domain,
+  unverified source URLs, and unknown guide fields remain empty strings.
+- Applicable courses and custom zyBooks remain empty lists. They do not
+  prove absence or replace any associations in the existing inventory.
+- About this material is collected only from a recognizable public section;
+  it does not establish the authenticated book's release history.
+- Explicit lab and practice markers are preserved; absent markers do not
+  prove that the corresponding resource types are absent.
+- No CMS author fields, page modification timestamps, inferred chapter
+  numbers, or publisher identifiers are treated as book metadata.
+
+## Comparison and review
+
+The collector reads current local active and pending inventories, including
+legacy flat pending files and untracked Markdown files. It ignores release
+archives for current comparison. Multiple existing inventories are
+compared separately; none is selected as the authoritative configuration.
+Template placeholders and empty ToCs are not treated as content.
+Repeated ToC headings are flagged; only a single populated or identical
+repeated ToC is used, otherwise comparison is withheld.
+
+Each comparison is a candidate catalog-to-local comparison, not a validated
+release comparison:
+
+| Result | Interpretation |
+| --- | --- |
+| Same locator, title, type | Same displayed label only, not proof of unchanged instructional content. |
+| Possible renumbering | Unique exact title and type found at a different locator. |
+| Possible title change or replacement | Remaining same-locator, same-type pair has different wording. |
+| Possible addition | A numbered occurrence is not matched in the baseline. |
+| Possible removal | A numbered baseline occurrence is not matched in the public catalog; not proof it was removed from the actual book. |
+| Not seen in catalog/baseline | A partial or ambiguous ToC prevents even a provisional removal/addition interpretation. |
+
+Repeated titles, type changes, unrecognized lines, missing panels,
+numbering gaps, duplicate locators, conflicting titles, missing dates,
+and configuration differences are flagged. Duplicate locators or orphan
+entries suppress comparison. The collector does not automatically
+associate renamed or moved content, determine splits/merges, establish
+persistent resource identities, or migrate curriculum mappings.
+
+The Markdown and JSON reports include per-book counts, source URL, update
+label, capture date and hash, baseline path/release/configuration/hash,
+old and new locators/titles, and review notes. An exit code of 1 means
+one or more collection/ToC failures or an invalid invocation; successful
+books still have drafts and reports if processing reached the output
+stage. The report marks extraction failures and unattempted titles.
+A draft with ToC issues must not be committed before resolution; the
+existing inventory validator may reject it.
+
+## CI and maintenance
+
+The added `.github/ci/test_catalog_collection.py` is discovered by the
+existing offline regression-test workflow. No scheduled job or new CI
+dependency is required. Keep automated live collection manual until a
+small sample and any necessary collection permissions have been approved.
+Existing CI catalog audit remains unchanged.
+
+The initial implementation was checked against locally retained HTML
+from the publisher's catalog and four book pages, and against representative
+active and pending source records. The actual catalog HTML contained
+79 cards. The three structurally clean page extractions passed the existing
+inventory validator at pending placement (with expected incomplete-metadata
+information). The Python catalog page had a duplicate locator and was
+flagged without modifying it. Not all book pages or hosted runner
+environments have been tested. HTML layout changes can require parser
+maintenance.
+
+See [collection procedures](collection-guide.md),
+[metadata conventions](metadata-scheme.md) and [repository notices](../NOTICE.md).
