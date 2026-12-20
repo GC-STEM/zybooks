@@ -3,20 +3,23 @@
 
 Python 3.10+ and PyYAML. No authenticated access or changes to existing records.
 """
+
 from __future__ import annotations
 
 import argparse
-from collections import Counter
-from dataclasses import asdict, dataclass, field
-from datetime import date
 import hashlib
-from html.parser import HTMLParser
 import json
-from pathlib import Path
 import re
 import sys
 import time
-from typing import Any, Iterator
+from collections import Counter
+from collections.abc import Iterator
+from dataclasses import dataclass, field
+from datetime import date
+from html.parser import HTMLParser
+from http.client import HTTPMessage
+from pathlib import Path
+from typing import IO, Protocol, TypedDict, TypeGuard, cast
 from urllib.error import HTTPError
 from urllib.parse import urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -30,21 +33,90 @@ HOSTS = {"zybooks.com", "www.zybooks.com"}
 AGENT = "GC-STEM-zyBooks-catalog-collector/1.0"
 LIMIT = 10 * 1024 * 1024
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]*\Z")
-RESERVED = {"con", "prn", "aux", "nul", "todo", "scripts", "zybook-template", "catalog",
-            *(f"com{i}" for i in range(1, 10)), *(f"lpt{i}" for i in range(1, 10))}
+RESERVED = {
+    "con",
+    "prn",
+    "aux",
+    "nul",
+    "todo",
+    "scripts",
+    "zybook-template",
+    "catalog",
+    *(f"com{i}" for i in range(1, 10)),
+    *(f"lpt{i}" for i in range(1, 10)),
+}
 CHAPTER = re.compile(r"^(\d+)\.\s+(.+)$")
 ENTRY = re.compile(r"^(\d+(?:\.\d+)+)\.?\s+(.+)$")
 HEADING = re.compile(r"^ {0,3}##\s+(.+?)\s*$")
-VOID = set("area base br col embed hr img input link meta param source track wbr".split())
-BLOCK = set("address article aside blockquote div dl dt dd h1 h2 h3 h4 h5 h6 li ol p pre section table td th tr ul".split())
+VOID = {
+    "area",
+    "base",
+    "br",
+    "col",
+    "embed",
+    "hr",
+    "img",
+    "input",
+    "link",
+    "meta",
+    "param",
+    "source",
+    "track",
+    "wbr",
+}
+BLOCK = {
+    "address",
+    "article",
+    "aside",
+    "blockquote",
+    "div",
+    "dl",
+    "dt",
+    "dd",
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "h6",
+    "li",
+    "ol",
+    "p",
+    "pre",
+    "section",
+    "table",
+    "td",
+    "th",
+    "tr",
+    "ul",
+}
 SKIP = {"script", "style", "noscript", "svg", "template"}
-TOP = ("publisher", "domain", "title", "book_id", "configuration", "release",
-       "intended_adoption", "retrieved")
+TOP = (
+    "publisher",
+    "domain",
+    "title",
+    "book_id",
+    "configuration",
+    "release",
+    "intended_adoption",
+    "retrieved",
+)
 SOURCE_FIELDS = ("catalog", "toc", "about", "toc_mapping_guide")
-GUIDE_FIELDS = ("url", "file", "previous_release", "current_release",
-                "previous_version_id", "current_version_id")
-BODY_HEADINGS = ("Catalog Description", "Table of Contents", "About this material",
-                 "Additional Material Information", "Collection Notes")
+GUIDE_FIELDS = (
+    "url",
+    "file",
+    "previous_release",
+    "current_release",
+    "previous_version_id",
+    "current_version_id",
+)
+BODY_HEADINGS = (
+    "Catalog Description",
+    "Table of Contents",
+    "About this material",
+    "Additional Material Information",
+    "Collection Notes",
+)
 
 
 def clean(text: str) -> str:
@@ -55,16 +127,24 @@ def valid_slug(slug: str) -> bool:
     return bool(SLUG.fullmatch(slug) and slug not in RESERVED)
 
 
-def known(value: Any) -> bool:
-    return isinstance(value, str) and bool(value.strip()) and not re.fullmatch(r"<[^<>]+>", value.strip())
+def known(value: object) -> TypeGuard[str]:
+    return (
+        isinstance(value, str)
+        and bool(value.strip())
+        and not re.fullmatch(r"<[^<>]+>", value.strip())
+    )
+
+
+def node_children() -> list[Node | str]:
+    return []
 
 
 @dataclass
 class Node:
     tag: str
-    attrs: dict[str, str] = field(default_factory=dict)
+    attrs: dict[str, str] = field(default_factory=dict[str, str])
     parent: Node | None = field(default=None, repr=False)
-    children: list[Node | str] = field(default_factory=list, repr=False)
+    children: list[Node | str] = field(default_factory=node_children, repr=False)
 
     def walk(self) -> Iterator[Node]:
         for child in self.children:
@@ -80,9 +160,12 @@ class Node:
             return ""
         if self.tag == "br":
             return "\n"
-        result = "".join(child.raw_text() if isinstance(child, Node) else
-                         (child if self.tag == "pre" else re.sub(r"[\t\r\n]+", " ", child))
-                         for child in self.children)
+        result = "".join(
+            child.raw_text()
+            if isinstance(child, Node)
+            else (child if self.tag == "pre" else re.sub(r"[\t\r\n]+", " ", child))
+            for child in self.children
+        )
         return "\n" + result + "\n" if self.tag in BLOCK else result
 
     def text(self) -> str:
@@ -94,6 +177,7 @@ class Node:
 
 class DOM(HTMLParser):
     """Minimal DOM for the server-rendered HTML, including hidden accordions."""
+
     def __init__(self, source: str) -> None:
         super().__init__(convert_charrefs=True)
         self.root = Node("document")
@@ -102,8 +186,9 @@ class DOM(HTMLParser):
         self.close()
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if self.stack[-1].tag in {"p", "li"} and (tag == self.stack[-1].tag or
-                                                    self.stack[-1].tag == "p" and tag in BLOCK):
+        if self.stack[-1].tag in {"p", "li"} and (
+            tag == self.stack[-1].tag or (self.stack[-1].tag == "p" and tag in BLOCK)
+        ):
             self.stack.pop()
         node = Node(tag, {k: v or "" for k, v in attrs}, self.stack[-1])
         self.stack[-1].children.append(node)
@@ -145,8 +230,14 @@ def catalog_slug(url: str) -> str | None:
     except ValueError:
         return None
     m = re.fullmatch(r"/catalog/([a-z0-9][a-z0-9-]*)/?", parts.path)
-    if (parts.scheme != "https" or parts.hostname not in HOSTS or parts.username
-            or parts.password or port not in (None, 443) or not m):
+    if (
+        parts.scheme != "https"
+        or parts.hostname not in HOSTS
+        or parts.username
+        or parts.password
+        or port not in (None, 443)
+        or not m
+    ):
         return None
     return m[1] if valid_slug(m[1]) else None
 
@@ -156,25 +247,36 @@ def discover(source: str) -> tuple[dict[str, Card], list[str]]:
     anchors = [n for n in nodes if n.tag == "a" and n.has("zybook-catalog-link")]
     warnings: list[str] = []
     if not anchors:
-        raise ValueError("No recognized catalog cards. Catalog layout may have changed.")
+        raise ValueError(
+            "No recognized catalog cards. Catalog layout may have changed."
+        )
     result: dict[str, Card] = {}
     for anchor in anchors:
         slug = catalog_slug(anchor.attrs.get("href", ""))
         if not slug:
             warnings.append("An invalid or external catalog card URL was excluded.")
             continue
-        title = next((n.text() for n in anchor.walk() if n.has("slide-entry-title")), "")
-        description = next((n.text() for n in anchor.walk() if n.has("slide-entry-excerpt")), "")
+        title = next(
+            (n.text() for n in anchor.walk() if n.has("slide-entry-title")), ""
+        )
+        description = next(
+            (n.text() for n in anchor.walk() if n.has("slide-entry-excerpt")), ""
+        )
         card = Card(slug, CATALOG + slug + "/", title, description)
         if slug in result and result[slug] != card:
-            warnings.append(f"Conflicting catalog cards for {slug}; first retained for review.")
+            warnings.append(
+                f"Conflicting catalog cards for {slug}; first retained for review."
+            )
         else:
             result[slug] = card
     if not result:
         raise ValueError("No valid catalog book URLs.")
     if any(n.attrs.get("rel") == "next" or n.has("facetwp-load-more") for n in nodes):
         warnings.append("Pagination/load-more detected; discovery may be incomplete.")
-    warnings.append("Discovery covers cards returned in this catalog HTML, not proof of an exhaustive publisher list.")
+    warnings.append(
+        "Discovery covers cards returned in this catalog HTML, "
+        "not proof of an exhaustive publisher list."
+    )
     return result, warnings
 
 
@@ -190,9 +292,15 @@ def occurrence(line: str) -> Occurrence | None:
         return Occurrence(m[1], m[2], "chapter")
     if m := ENTRY.fullmatch(line.strip()):
         title = m[2]
-        kind = ("subsection" if m[1].count(".") > 1 else
-                "lab" if re.match(r"LAB\s*:", title, re.I) else
-                "practice_problem" if re.match(r"PRACTICE\s*:", title, re.I) else "section")
+        kind = (
+            "subsection"
+            if m[1].count(".") > 1
+            else "lab"
+            if re.match(r"LAB\s*:", title, re.IGNORECASE)
+            else "practice_problem"
+            if re.match(r"PRACTICE\s*:", title, re.IGNORECASE)
+            else "section"
+        )
         return Occurrence(m[1], title, kind)
     return None
 
@@ -226,12 +334,17 @@ def inspect_lines(lines: list[str]) -> tuple[list[Occurrence], list[str]]:
         numeric = tuple(int(n) for n in item.locator.split("."))
         if item.kind == "chapter":
             if numeric[0] != previous_chapter + 1:
-                issues.append(f"Nonconsecutive chapter locator {item.locator}; verify displayed sequence.")
+                issues.append(
+                    f"Nonconsecutive chapter locator {item.locator}; "
+                    "verify displayed sequence."
+                )
             previous_chapter = numeric[0]
         else:
             last = previous_by_parent.get(numeric[:-1], 0)
             if numeric[-1] > last + 1:
-                issues.append(f"Numbering gap before {item.locator}; verify displayed sequence.")
+                issues.append(
+                    f"Numbering gap before {item.locator}; verify displayed sequence."
+                )
             previous_by_parent[numeric[:-1]] = numeric[-1]
         if numeric < previous:
             issues.append(f"Out-of-order locator {item.locator}.")
@@ -241,8 +354,10 @@ def inspect_lines(lines: list[str]) -> tuple[list[Occurrence], list[str]]:
         issues.append("No numbered ToC entries.")
     chapters = {item.locator for item in result if item.kind == "chapter"}
     parents = {item.locator.split(".")[0] for item in result if item.kind != "chapter"}
-    for empty in sorted(chapters - parents):
-        issues.append(f"Chapter {empty} has no numbered entries; coverage may be incomplete.")
+    issues.extend(
+        f"Chapter {empty} has no numbered entries; coverage may be incomplete."
+        for empty in sorted(chapters - parents)
+    )
     return result, list(dict.fromkeys(issues))
 
 
@@ -257,10 +372,10 @@ class Snapshot:
     updated: str = ""
     author_text: str = ""
     about_text: str = ""
-    lines: list[str] = field(default_factory=list)
-    entries: list[Occurrence] = field(default_factory=list)
-    issues: list[str] = field(default_factory=list)
-    toc_issues: list[str] = field(default_factory=list)
+    lines: list[str] = field(default_factory=list[str])
+    entries: list[Occurrence] = field(default_factory=list[Occurrence])
+    issues: list[str] = field(default_factory=list[str])
+    toc_issues: list[str] = field(default_factory=list[str])
     html_sha256: str = ""
 
 
@@ -293,44 +408,70 @@ def extract(card: Card, source: str, retrieved: str, sha256: str) -> Snapshot:
         raise ValueError("Cannot identify a unique page H1; no inventory generated.")
     snap = Snapshot(card.slug, titles[0], card.url, retrieved, html_sha256=sha256)
     if card.title and card.title != snap.title:
-        snap.issues.append(f"Catalog card and page titles differ: {card.title!r} vs {snap.title!r}.")
-    updates = list(dict.fromkeys(n.text() for n in nodes if n.has("zybook-eyebrow") and n.text()))
+        snap.issues.append(
+            f"Catalog card and page titles differ: {card.title!r} vs {snap.title!r}."
+        )
+    updates = list(
+        dict.fromkeys(n.text() for n in nodes if n.has("zybook-eyebrow") and n.text())
+    )
     if len(updates) == 1:
         snap.updated = updates[0]
     elif len(updates) > 1:
-        snap.issues.append("Conflicting publisher update labels: " + " | ".join(updates))
+        snap.issues.append(
+            "Conflicting publisher update labels: " + " | ".join(updates)
+        )
     else:
         snap.issues.append("No explicit public update label found.")
     if card.description:
         snap.description, snap.description_source = card.description, CATALOG
     else:
-        desc = list(dict.fromkeys(n.attrs.get("content", "") for n in nodes
-                                  if n.tag == "meta" and n.attrs.get("name") == "description"))
+        desc = list(
+            dict.fromkeys(
+                n.attrs.get("content", "")
+                for n in nodes
+                if n.tag == "meta" and n.attrs.get("name") == "description"
+            )
+        )
         if len(desc) == 1 and desc[0]:
             snap.description, snap.description_source = clean(desc[0]), card.url
         else:
             snap.issues.append("No unique catalog description found.")
-    for label, attr in (("author", "author_text"), ("authors", "author_text"),
-                        ("about this material", "about_text")):
-        matches = [n for n in nodes if n.tag in {"h2", "h3"} and n.text().casefold() == label]
+    for label, attr in (
+        ("author", "author_text"),
+        ("authors", "author_text"),
+        ("about this material", "about_text"),
+    ):
+        matches = [
+            n for n in nodes if n.tag in {"h2", "h3"} and n.text().casefold() == label
+        ]
         if len(matches) == 1:
             setattr(snap, attr, heading_section(matches[0]))
         elif len(matches) > 1:
             snap.issues.append(f"Multiple {label} headings; not collected.")
-    headings = [n for n in nodes if n.tag in {"h2", "h3"} and
-                n.text().casefold() == "table of contents"]
+    headings = [
+        n
+        for n in nodes
+        if n.tag in {"h2", "h3"} and n.text().casefold() == "table of contents"
+    ]
     if len(headings) != 1:
         snap.toc_issues.append("Missing or multiple Table of Contents headings.")
     else:
         scope = headings[0].parent
         toggles: list[Node] = []
-        while scope is not None and scope.tag not in {"main", "body", "html", "document"}:
+        while scope is not None and scope.tag not in {
+            "main",
+            "body",
+            "html",
+            "document",
+        }:
             toggles = [n for n in scope.walk() if n.has("toggler")]
             if toggles:
                 break
             scope = scope.parent
         if not toggles or scope is None:
-            snap.toc_issues.append("Unrecognized ToC structure; manual collection required.")
+            snap.toc_issues.append(
+                "Unrecognized ToC structure; manual collection required."
+            )
         else:
             id_nodes: dict[str, list[Node]] = {}
             for node in scope.walk():
@@ -341,33 +482,51 @@ def extract(card: Card, source: str, retrieved: str, sha256: str) -> Snapshot:
                 panel_id = toggle.attrs.get("aria-controls", "")
                 panels = id_nodes.get(panel_id, [])
                 if not CHAPTER.fullmatch(title):
-                    snap.toc_issues.append(f"Unnumbered or unsupported toggle: {title!r}.")
+                    snap.toc_issues.append(
+                        f"Unnumbered or unsupported toggle: {title!r}."
+                    )
                 if title:
                     snap.lines.append(title)
                 if len(panels) != 1 or not panels[0].has("toggle_wrap"):
-                    snap.toc_issues.append(f"Missing/ambiguous ToC panel for {title!r}.")
+                    snap.toc_issues.append(
+                        f"Missing/ambiguous ToC panel for {title!r}."
+                    )
                     continue
                 contents = [n for n in panels[0].walk() if n.has("toggle_content")]
                 if len(contents) != 1:
-                    snap.toc_issues.append(f"Missing/ambiguous panel contents for {title!r}.")
+                    snap.toc_issues.append(
+                        f"Missing/ambiguous panel contents for {title!r}."
+                    )
                     continue
                 snap.lines.extend("   " + line for line in contents[0].lines())
                 snap.lines.append("")
     snap.entries, issues = inspect_lines(snap.lines)
     snap.toc_issues.extend(issues)
     snap.toc_issues = list(dict.fromkeys(snap.toc_issues))
-    snap.issues.extend([
-        "Publisher release and intended adoption are unverified; catalog update is not a release date.",
-        "Public catalog configuration is a local snapshot label; actual zyBook configuration unknown.",
-        "Local subject domain and course/custom-book associations are not inferred.",
-        "Public catalog may omit labs, practice problems, objectives, and other resources.",
-    ])
+    snap.issues.extend(
+        [
+            "Publisher release and intended adoption are unverified; ",
+            "catalog update is not a release date.",
+            "Public catalog configuration is a local snapshot label; ",
+            "actual zyBook configuration unknown.",
+            "Local subject domain and course/custom-book associations ",
+            "are not inferred.",
+            "Public catalog may omit labs, practice problems, objectives, ",
+            "and other resources.",
+        ]
+    )
     if not snap.about_text:
-        snap.issues.append("Authorized About this material/release history not collected.")
+        snap.issues.append(
+            "Authorized About this material/release history not collected."
+        )
     else:
-        snap.issues.append("Public About this material text is not a verified platform release record.")
+        snap.issues.append(
+            "Public About this material text is not a verified platform release record."
+        )
     if not snap.author_text:
-        snap.issues.append("No explicit visible author section collected; CMS author metadata ignored.")
+        snap.issues.append(
+            "No explicit visible author section collected; CMS author metadata ignored."
+        )
     return snap
 
 
@@ -375,39 +534,74 @@ class UniqueLoader(yaml.SafeLoader):
     pass
 
 
-def unique_mapping(loader: UniqueLoader, node: yaml.MappingNode) -> dict[Any, Any]:
-    result: dict[Any, Any] = {}
-    for k, v in node.value:
-        key = loader.construct_object(k)
+class YamlConstructor(Protocol):
+    def construct_object(self, node: yaml.Node, deep: bool = False) -> object: ...
+
+
+def unique_mapping(loader: UniqueLoader, node: yaml.MappingNode) -> dict[str, object]:
+    result: dict[str, object] = {}
+    # PyYAML's stubs leave the node parameter and constructed value unspecified.
+    construct = cast(YamlConstructor, loader).construct_object
+    for k, v in cast(list[tuple[yaml.Node, yaml.Node]], node.value):
+        key = construct(k)
         if not isinstance(key, str) or key in result:
             raise ValueError(f"Non-string or duplicate YAML key: {key!r}")
-        result[key] = loader.construct_object(v)
+        result[key] = construct(v)
     return result
 
 
-UniqueLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, unique_mapping)
+UniqueLoader.add_constructor(
+    yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, unique_mapping
+)
 
 
-def front_matter(source: str) -> tuple[dict[str, Any], list[str]]:
+def front_matter(source: str) -> tuple[dict[str, object], list[str]]:
     lines = source.splitlines()
     if not lines or lines[0].strip() != "---":
         raise ValueError("Missing opening YAML front matter.")
     end = next((i for i in range(1, len(lines)) if lines[i].strip() == "---"), None)
     if end is None:
         raise ValueError("Missing closing YAML front matter.")
-    meta = yaml.load("\n".join(lines[1:end]), Loader=UniqueLoader)
-    if not isinstance(meta, dict):
-        raise ValueError("YAML front matter must be a mapping.")
-    return meta, lines[end + 1:]
+    raw: object = yaml.load("\n".join(lines[1:end]), Loader=UniqueLoader)
+    meta = string_key_mapping(raw)
+    if meta is None:
+        raise ValueError("YAML front matter must be a mapping with string keys.")
+    return meta, lines[end + 1 :]
 
 
-def template_fields(source: str) -> dict[str, Any]:
+def string_key_mapping(value: object) -> dict[str, object] | None:
+    if not isinstance(value, dict):
+        return None
+    result: dict[str, object] = {}
+    for key, item in cast(dict[object, object], value).items():
+        if not isinstance(key, str):
+            return None
+        result[key] = item
+    return result
+
+
+def template_fields(source: str) -> dict[str, object]:
     meta, body = front_matter(source)
-    if (set(meta) != set(TOP) | {"sources", "applicable_courses", "custom_course_zybooks", "toc_mapping_guide"}
-            or not isinstance(meta["sources"], dict) or set(meta["sources"]) != set(SOURCE_FIELDS)
-            or not isinstance(meta["toc_mapping_guide"], dict) or set(meta["toc_mapping_guide"]) != set(GUIDE_FIELDS)
-            or [m[1] for line in body if (m := HEADING.match(line))] != list(BODY_HEADINGS)):
-        raise ValueError("Repository template has changed; review collector compatibility.")
+    sources = string_key_mapping(meta.get("sources"))
+    guide = string_key_mapping(meta.get("toc_mapping_guide"))
+    if (
+        set(meta)
+        != set(TOP)
+        | {
+            "sources",
+            "applicable_courses",
+            "custom_course_zybooks",
+            "toc_mapping_guide",
+        }
+        or sources is None
+        or set(sources) != set(SOURCE_FIELDS)
+        or guide is None
+        or set(guide) != set(GUIDE_FIELDS)
+        or [m[1] for line in body if (m := HEADING.match(line))] != list(BODY_HEADINGS)
+    ):
+        raise ValueError(
+            "Repository template has changed; review collector compatibility."
+        )
     return meta
 
 
@@ -415,8 +609,16 @@ class QuotedDumper(yaml.SafeDumper):
     pass
 
 
+class YamlRepresenter(Protocol):
+    def represent_scalar(
+        self, tag: str, value: str, style: str | None = None
+    ) -> yaml.ScalarNode: ...
+
+
 def quote_string(dumper: QuotedDumper, value: str) -> yaml.ScalarNode:
-    return dumper.represent_scalar("tag:yaml.org,2002:str", value, style='"')
+    # The value parameter in PyYAML's represent_scalar stub is untyped.
+    represent = cast(YamlRepresenter, dumper).represent_scalar
+    return represent("tag:yaml.org,2002:str", value, '"')
 
 
 QuotedDumper.add_representer(str, quote_string)
@@ -429,32 +631,63 @@ def fenced(lines: list[str]) -> str:
     return f"{mark}text\n{text}\n{mark}" if text else ""
 
 
-def inventory(snap: Snapshot, template: dict[str, Any]) -> str:
-    fields = dict.fromkeys(template, "")
-    fields.update(publisher="zyBooks", title=snap.title, book_id=snap.slug,
-                  configuration="public-catalog", retrieved=snap.retrieved,
-                  sources=dict.fromkeys(SOURCE_FIELDS, ""), applicable_courses=[],
-                  custom_course_zybooks=[], toc_mapping_guide=dict.fromkeys(GUIDE_FIELDS, ""))
-    fields["sources"]["catalog"] = snap.url
-    fields["sources"]["toc"] = snap.url if snap.lines else ""
-    fields["sources"]["about"] = snap.url if snap.about_text else ""
-    yaml_text = yaml.dump(fields, Dumper=QuotedDumper, sort_keys=False, allow_unicode=True, width=10000)
-    notes = [f"Public catalog snapshot collected {snap.retrieved}.",
-             f"Source HTML SHA-256: {snap.html_sha256}.",
-             "Publisher update label: " + (snap.updated or "not available") + ".",
-             "Catalog description source: " + (snap.description_source or "not available") + ".",
-             "Markup and layout whitespace normalized; wording, ordering and explicit locators retained.",
-             "No course associations or authorized source files copied into this draft."]
+def inventory(snap: Snapshot, template: dict[str, object]) -> str:
+    fields: dict[str, object] = dict.fromkeys(template, "")
+    sources: dict[str, str] = dict.fromkeys(SOURCE_FIELDS, "")
+    sources["catalog"] = snap.url
+    sources["toc"] = snap.url if snap.lines else ""
+    sources["about"] = snap.url if snap.about_text else ""
+    applicable_courses: list[dict[str, str]] = []
+    custom_course_zybooks: list[dict[str, str]] = []
+    fields.update(
+        publisher="zyBooks",
+        title=snap.title,
+        book_id=snap.slug,
+        configuration="public-catalog",
+        retrieved=snap.retrieved,
+        sources=sources,
+        applicable_courses=applicable_courses,
+        custom_course_zybooks=custom_course_zybooks,
+        toc_mapping_guide=dict.fromkeys(GUIDE_FIELDS, ""),
+    )
+    yaml_text = yaml.dump(
+        fields, Dumper=QuotedDumper, sort_keys=False, allow_unicode=True, width=10000
+    )
+    notes = [
+        f"Public catalog snapshot collected {snap.retrieved}.",
+        f"Source HTML SHA-256: {snap.html_sha256}.",
+        "Publisher update label: " + (snap.updated or "not available") + ".",
+        "Catalog description source: "
+        + (snap.description_source or "not available")
+        + ".",
+        "Markup and layout whitespace normalized; wording, ordering ",
+        "and explicit locators retained.",
+        "No course associations or authorized source files copied into this draft.",
+    ]
     notes.extend(snap.issues + snap.toc_issues)
     # Quoted strings for values, plain keys for established repository style.
     yaml_text = re.sub(r'(?m)^( *)"([a-z_]+)":', r"\1\2:", yaml_text)
-    return ("---\n" + yaml_text + "---\n\n# " + snap.title +
-            "\n\n## Catalog Description\n\n" + (snap.description or "Not collected.") +
-            "\n\n## Table of Contents\n\n" + fenced(snap.lines) +
-            "\n\n## About this material\n\n" + (snap.about_text or "Not collected from the authorized platform.") +
-            "\n\n## Additional Material Information\n\n" +
-            ("### Publisher-listed author information\n\n" + snap.author_text if snap.author_text else "Not collected.") +
-            "\n\n## Collection Notes\n\n" + "\n".join("- " + note for note in notes) + "\n")
+    return (
+        "---\n"
+        + yaml_text
+        + "---\n\n# "
+        + snap.title
+        + "\n\n## Catalog Description\n\n"
+        + (snap.description or "Not collected.")
+        + "\n\n## Table of Contents\n\n"
+        + fenced(snap.lines)
+        + "\n\n## About this material\n\n"
+        + (snap.about_text or "Not collected from the authorized platform.")
+        + "\n\n## Additional Material Information\n\n"
+        + (
+            "### Publisher-listed author information\n\n" + snap.author_text
+            if snap.author_text
+            else "Not collected."
+        )
+        + "\n\n## Collection Notes\n\n"
+        + "\n".join("- " + note for note in notes)
+        + "\n"
+    )
 
 
 @dataclass
@@ -464,8 +697,8 @@ class Baseline:
     title: str = ""
     release: str = ""
     configuration: str = ""
-    entries: list[Occurrence] = field(default_factory=list)
-    issues: list[str] = field(default_factory=list)
+    entries: list[Occurrence] = field(default_factory=list[Occurrence])
+    issues: list[str] = field(default_factory=list[str])
     sha256: str = ""
 
 
@@ -480,21 +713,29 @@ def read_baseline(root: Path, path: Path, placement: str, slug: str) -> Baseline
         if known(meta.get("book_id")) and meta["book_id"] != slug:
             raise ValueError("Metadata book ID differs from expected slug.")
         if not known(meta.get("book_id")):
-            result.issues.append("Baseline book identity not verified in metadata; directory/filename used.")
+            result.issues.append(
+                "Baseline book identity not verified in metadata; "
+                "directory/filename used."
+            )
         for key in ("title", "release", "configuration"):
-            if known(meta.get(key)):
-                setattr(result, key, meta[key])
-        headings = [(i, m[1]) for i, line in enumerate(body) if (m := HEADING.match(line))]
+            value = meta.get(key)
+            if known(value):
+                setattr(result, key, value)
+        headings = [
+            (i, m[1]) for i, line in enumerate(body) if (m := HEADING.match(line))
+        ]
         starts = [i for i, h in headings if h.casefold() == "table of contents"]
         if len(starts) != 1:
             result.issues.append(f"Expected one ToC heading, found {len(starts)}.")
         candidates: list[tuple[list[Occurrence], list[str]]] = []
         for begin in starts:
             end = next((i for i, _ in headings if i > begin), len(body))
-            entries, issues = inspect_lines(body[begin + 1:end])
+            entries, issues = inspect_lines(body[begin + 1 : end])
             if entries:
                 candidates.append((entries, issues))
-        if len(candidates) == 1 or (candidates and all(c[0] == candidates[0][0] for c in candidates)):
+        if len(candidates) == 1 or (
+            candidates and all(c[0] == candidates[0][0] for c in candidates)
+        ):
             result.entries, issues = candidates[0]
             result.issues.extend(issues)
         elif candidates:
@@ -522,88 +763,213 @@ def records(root: Path) -> tuple[dict[str, list[Baseline]], list[str]]:
                 warnings.append(f"Skipped symlink {item.relative_to(root).as_posix()}.")
                 continue
             if item.is_dir() and valid_slug(item.name):
-                slug, paths = item.name, sorted(p for p in item.iterdir() if p.suffix.lower() == ".md" and p.is_file())
+                slug, paths = (
+                    item.name,
+                    sorted(
+                        p
+                        for p in item.iterdir()
+                        if p.suffix.lower() == ".md" and p.is_file()
+                    ),
+                )
                 result.setdefault(slug, [])
-            elif placement == "pending" and item.is_file() and item.suffix.lower() == ".md" and valid_slug(item.stem):
+            elif (
+                placement == "pending"
+                and item.is_file()
+                and item.suffix.lower() == ".md"
+                and valid_slug(item.stem)
+            ):
                 slug, paths = item.stem, [item]
             else:
                 continue
             for path in paths:
-                result.setdefault(slug, []).append(read_baseline(root, path, placement, slug))
+                result.setdefault(slug, []).append(
+                    read_baseline(root, path, placement, slug)
+                )
     return result, warnings
 
 
-def compare(old: Baseline, new: Snapshot) -> dict[str, Any]:
-    report: dict[str, Any] = {
-        "path": old.path, "placement": old.placement, "baseline_title": old.title,
-        "baseline_release": old.release, "baseline_configuration": old.configuration,
-        "baseline_sha256": old.sha256, "issues": list(old.issues), "changes": [],
-        "counts": {}, "comparable": False,
+class OccurrenceRecord(TypedDict):
+    locator: str
+    title: str
+    kind: str
+
+
+class ChangeRecord(TypedDict):
+    type: str
+    old: OccurrenceRecord | None
+    new: OccurrenceRecord | None
+
+
+class ComparisonReport(TypedDict):
+    path: str
+    placement: str
+    baseline_title: str
+    baseline_release: str
+    baseline_configuration: str
+    baseline_sha256: str
+    issues: list[str]
+    changes: list[ChangeRecord]
+    counts: dict[str, int]
+    comparable: bool
+
+
+class BookResultRequired(TypedDict):
+    slug: str
+    url: str
+    status: str
+    issues: list[str]
+
+
+class BookResult(BookResultRequired, total=False):
+    title: str
+    updated: str
+    retrieved: str
+    draft: str
+    html_sha256: str
+    counts: dict[str, int]
+    comparisons: list[ComparisonReport]
+
+
+class CollectionReport(TypedDict):
+    retrieved: str
+    catalog_sha256: str
+    discovered: int
+    selected: int
+    notes: list[str]
+    books: list[BookResult]
+
+
+def occurrence_record(item: Occurrence | None) -> OccurrenceRecord | None:
+    if item is None:
+        return None
+    return {"locator": item.locator, "title": item.title, "kind": item.kind}
+
+
+def compare(old: Baseline, new: Snapshot) -> ComparisonReport:
+    report: ComparisonReport = {
+        "path": old.path,
+        "placement": old.placement,
+        "baseline_title": old.title,
+        "baseline_release": old.release,
+        "baseline_configuration": old.configuration,
+        "baseline_sha256": old.sha256,
+        "issues": list(old.issues),
+        "changes": [],
+        "counts": {},
+        "comparable": False,
     }
     changes = report["changes"]
     if old.title and old.title != new.title:
         report["issues"].append(f"Book title differs: {old.title!r} vs {new.title!r}.")
     if old.configuration != "public-catalog":
-        report["issues"].append("Configuration differs or is unverified; differences are not confirmed release changes.")
-    report["issues"].append("Catalog absence cannot establish removal from the actual book; exact title matches are not content identities.")
+        report["issues"].append(
+            "Configuration differs or is unverified; "
+            "differences are not confirmed release changes."
+        )
+    report["issues"].append(
+        "Catalog absence cannot establish removal from the actual book; "
+        "exact title matches are not content identities."
+    )
     if not old.entries or not new.entries:
-        report["issues"].append("No usable ToC on one or both sides; no additions/removals inferred.")
+        report["issues"].append(
+            "No usable ToC on one or both sides; no additions/removals inferred."
+        )
         return report
-    if any("Duplicate locator" in x or "Orphan entry" in x for x in old.issues + new.toc_issues):
-        report["issues"].append("Unsafe locators; comparison omitted until manual review.")
+    if any(
+        "Duplicate locator" in x or "Orphan entry" in x
+        for x in old.issues + new.toc_issues
+    ):
+        report["issues"].append(
+            "Unsafe locators; comparison omitted until manual review."
+        )
         return report
     report["comparable"] = True
     left = {e.locator: e for e in old.entries}
     right = {e.locator: e for e in new.entries}
+
     def emit(kind: str, a: Occurrence | None, b: Occurrence | None) -> None:
-        changes.append({"type": kind, "old": asdict(a) if a else None, "new": asdict(b) if b else None})
+        changes.append(
+            {"type": kind, "old": occurrence_record(a), "new": occurrence_record(b)}
+        )
+
     same = 0
     for loc in list(left):
         if loc in right and left[loc] == right[loc]:
             same += 1
             del left[loc], right[loc]
-    # Unique exact title + type in the entire inventory is evidence for a candidate move.
+
+    # Unique exact title + type is evidence for a candidate move.
     def key(item: Occurrence) -> tuple[str, str]:
         return item.kind, item.title
+
     old_counts = Counter(key(e) for e in old.entries)
     new_counts = Counter(key(e) for e in new.entries)
     right_keys = {key(e): loc for loc, e in right.items() if new_counts[key(e)] == 1}
     for loc, item in list(left.items()):
         target = right_keys.get(key(item))
-        if old_counts[key(item)] == 1 and target in right:
+        if old_counts[key(item)] == 1 and target is not None and target in right:
             emit("possible_renumbering", item, right.pop(target))
             del left[loc]
-    ambiguities = set(key(e) for e in left.values()) & set(key(e) for e in right.values())
+    ambiguities = {key(e) for e in left.values()} & {key(e) for e in right.values()}
     if ambiguities:
-        report["issues"].append("Repeated titles prevent unique correspondence; unmatched occurrences need review.")
+        report["issues"].append(
+            "Repeated titles prevent unique correspondence; "
+            "unmatched occurrences need review."
+        )
     for loc in list(left):
         if loc in right:
             a, b = left[loc], right[loc]
-            if a.kind == b.kind and key(a) not in ambiguities and key(b) not in ambiguities:
+            if (
+                a.kind == b.kind
+                and key(a) not in ambiguities
+                and key(b) not in ambiguities
+            ):
                 emit("possible_title_change_or_replacement", a, b)
                 del left[loc], right[loc]
     for item in left.values():
-        emit("not_seen_in_catalog" if new.toc_issues else "possible_removal", item, None)
+        emit(
+            "not_seen_in_catalog" if new.toc_issues else "possible_removal", item, None
+        )
     for item in right.values():
         emit("not_seen_in_baseline" if old.issues else "possible_addition", None, item)
     report["counts"] = dict(sorted(Counter(c["type"] for c in changes).items()))
     report["counts"]["same_locator_title_type"] = same
     if new.toc_issues or old.issues:
-        report["issues"].append("Partial/ambiguous inventory: absence is not evidence of removal or addition.")
+        report["issues"].append(
+            "Partial/ambiguous inventory: absence is not evidence "
+            "of removal or addition."
+        )
     return report
 
 
-class StopCollection(Exception):
+class StopCollectionError(Exception):
     """Publisher refusal or rate limit: do not continue sending requests."""
 
 
+# Backward-compatible name used by the existing tests and callers.
+StopCollection = StopCollectionError
+
+
 class RedirectPolicy(HTTPRedirectHandler):
-    def redirect_request(self, req: Request, fp: Any, code: int, msg: str,
-                         headers: Any, newurl: str) -> Request | None:
+    def redirect_request(
+        self,
+        req: Request,
+        fp: IO[bytes],
+        code: int,
+        msg: str,
+        headers: HTTPMessage,
+        newurl: str,
+    ) -> Request | None:
         # Avoid redirects to login, unrelated pages, and unapproved origins.
         a, b = urlsplit(req.full_url), urlsplit(newurl)
-        if (b.scheme != "https" or b.hostname not in HOSTS or b.username or b.password
-                or b.port not in (None, 443) or a.path.rstrip("/") != b.path.rstrip("/")):
+        if (
+            b.scheme != "https"
+            or b.hostname not in HOSTS
+            or b.username
+            or b.password
+            or b.port not in (None, 443)
+            or a.path.rstrip("/") != b.path.rstrip("/")
+        ):
             raise StopCollection("Unexpected redirect; manual review required.")
         # Every redirect is another request; honor the publisher delay.
         time.sleep(10)
@@ -622,26 +988,35 @@ class Fetcher:
         except (OSError, ValueError) as exc:
             raise StopCollection(f"Unable to verify robots.txt: {exc}") from exc
         if not re.search(r"(?im)^\s*user-agent\s*:", text):
-            raise StopCollection("robots.txt response has no recognizable user-agent directives.")
+            raise StopCollection(
+                "robots.txt response has no recognizable user-agent directives."
+            )
         self.robots.parse(text.splitlines())
         for line in text.splitlines():
-            if m := re.match(r"\s*crawl-delay\s*:\s*(\d+(?:\.\d+)?)", line, re.I):
+            if m := re.match(r"\s*crawl-delay\s*:\s*(\d+(?:\.\d+)?)", line, re.IGNORECASE):
                 self.delay = max(self.delay, float(m[1]))
 
     def _fetch(self, url: str, html: bool = True) -> tuple[str, str]:
         if self.last is not None:
             time.sleep(max(0, self.delay - (time.monotonic() - self.last)))
         try:
-            with self.opener.open(Request(url, headers={"User-Agent": AGENT}), timeout=30) as response:
+            with self.opener.open(
+                Request(url, headers={"User-Agent": AGENT}), timeout=30
+            ) as response:
                 if html and response.headers.get_content_type() != "text/html":
                     raise ValueError("Unexpected content type.")
                 data = response.read(LIMIT + 1)
                 if len(data) > LIMIT:
                     raise ValueError("Response exceeds size limit.")
-                return data.decode(response.headers.get_content_charset() or "utf-8"), digest(data)
+                return data.decode(
+                    response.headers.get_content_charset() or "utf-8"
+                ), digest(data)
         except HTTPError as exc:
             if exc.code in (401, 403, 429, 503):
-                raise StopCollection(f"Publisher returned HTTP {exc.code}; collection stopped without retry.") from exc
+                raise StopCollection(
+                    f"Publisher returned HTTP {exc.code}; "
+                    "collection stopped without retry."
+                ) from exc
             raise
         finally:
             self.last = time.monotonic()
@@ -659,52 +1034,98 @@ def offline(path: Path) -> tuple[str, str]:
     return data.decode("utf-8-sig"), digest(data)
 
 
-def report_text(report: dict[str, Any]) -> str:
-    lines = ["# Public zyBooks catalog collection report", "",
-             "Drafts are pending catalog observations, not confirmed releases or content changes.",
-             "Existing source files were not modified. Historical inventories were not used as current baselines.",
-             "", f"- Retrieval date: {report['retrieved']}",
-             f"- Catalog cards: {report['discovered']}; selected: {report['selected']}",
-             f"- Catalog HTML SHA-256: {report['catalog_sha256']}",
-             "", "## Discovery and review notes", ""]
+def report_text(report: CollectionReport) -> str:
+    lines = [
+        "# Public zyBooks catalog collection report",
+        "",
+        "Drafts are pending catalog observations, ",
+        "not confirmed releases or content changes.",
+        "Existing source files were not modified. Historical inventories ",
+        "were not used as current baselines.",
+        "",
+        f"- Retrieval date: {report['retrieved']}",
+        f"- Catalog cards: {report['discovered']}; selected: {report['selected']}",
+        f"- Catalog HTML SHA-256: {report['catalog_sha256']}",
+        "",
+        "## Discovery and review notes",
+        "",
+    ]
     lines.extend("- " + x for x in report["notes"])
     lines += ["", "## Book results", ""]
     for book in report["books"]:
         lines += [f"### {book['slug']}", "", f"- Status: {book['status']}"]
-        for field in ("url", "title", "updated", "retrieved", "draft", "html_sha256"):
-            if book.get(field):
-                lines.append(f"- {field}: {book[field]}")
+        for label_name, value in (
+            ("url", book["url"]),
+            ("title", book.get("title")),
+            ("updated", book.get("updated")),
+            ("retrieved", book.get("retrieved")),
+            ("draft", book.get("draft")),
+            ("html_sha256", book.get("html_sha256")),
+        ):
+            if value:
+                lines.append(f"- {label_name}: {value}")
         if "counts" in book:
-            lines.append("- Occurrences: " + ", ".join(f"{k}={v}" for k, v in book["counts"].items()))
+            lines.append(
+                "- Occurrences: "
+                + ", ".join(f"{k}={v}" for k, v in book["counts"].items())
+            )
         for issue in book.get("issues", []):
             lines.append("- Review: " + issue)
         for comparison in book.get("comparisons", []):
-            lines += ["", f"Baseline: `{comparison['path']}` ({comparison['placement']}; "
-                      f"release {comparison['baseline_release'] or 'unknown'}; "
-                      f"configuration {comparison['baseline_configuration'] or 'unknown'})", ""]
+            lines += [
+                "",
+                f"Baseline: `{comparison['path']}` ({comparison['placement']}; ",
+                f"release {comparison['baseline_release'] or 'unknown'}; ",
+                f"configuration {comparison['baseline_configuration'] or 'unknown'})",
+                "",
+            ]
             for issue in comparison["issues"]:
                 lines.append("- Review: " + issue)
-            lines.append("- Counts: " + json.dumps(comparison["counts"], ensure_ascii=False))
+            lines.append(
+                "- Counts: " + json.dumps(comparison["counts"], ensure_ascii=False)
+            )
             for change in comparison["changes"]:
-                def label(e: dict[str, str] | None) -> str:
+
+                def label(e: OccurrenceRecord | None) -> str:
                     return f"{e['locator']} {e['title']}" if e else "—"
-                lines.append(f"- {change['type']}: {label(change['old'])} → {label(change['new'])}")
+
+                lines.append(
+                    f"- {change['type']}: {label(change['old'])} "
+                    f"→ {label(change['new'])}"
+                )
         lines.append("")
     return "\n".join(lines) + "\n"
 
 
-def run(args: argparse.Namespace) -> int:
+class Arguments(argparse.Namespace):
+    root: Path
+    live: bool
+    html_dir: Path | None
+    retrieved: str | None
+    only: list[str] | None
+    delay: float
+    output: Path | None
+
+
+def run(args: Arguments) -> int:
     root = args.root.expanduser().resolve()
-    template = template_fields((root / "templates/zybook-title.md").read_text(encoding="utf-8-sig"))
+    template = template_fields(
+        (root / "templates/zybook-title.md").read_text(encoding="utf-8-sig")
+    )
     baseline, notes = records(root)
     out = args.output.expanduser().resolve() if args.output else None
     if out and (out.exists() or out.is_relative_to(root) or root.is_relative_to(out)):
         raise ValueError("--output must be a new directory outside the repository.")
     if args.html_dir:
+        if args.retrieved is None:
+            raise ValueError("--html-dir requires --retrieved YYYY-MM-DD")
         retrieved = date.fromisoformat(args.retrieved).isoformat()
         source = args.html_dir.expanduser().resolve()
-        def get(slug: str) -> tuple[str, str]:
+
+        def get_offline(slug: str) -> tuple[str, str]:
             return offline(source / (slug + ".html"))
+
+        get = get_offline
         html, sha = get("catalog")
     else:
         if args.retrieved:
@@ -712,8 +1133,11 @@ def run(args: argparse.Namespace) -> int:
         retrieved = date.today().isoformat()
         fetcher = Fetcher(args.delay)
         html, sha = fetcher.get(CATALOG)
-        def get(slug: str) -> tuple[str, str]:
+
+        def get_live(slug: str) -> tuple[str, str]:
             return fetcher.get(CATALOG + slug + "/")
+
+        get = get_live
     cards, discovery_notes = discover(html)
     notes += discovery_notes
     selected = sorted(set(args.only or cards))
@@ -721,56 +1145,96 @@ def run(args: argparse.Namespace) -> int:
         raise ValueError("Not found in returned catalog: " + ", ".join(sorted(missing)))
     if args.only:
         notes.append("Filtered run; unselected titles were not fetched or compared.")
-    notes.append("Recorded IDs not in returned catalog (not proof of retirement): " +
-                 (", ".join(sorted(baseline.keys() - cards.keys())) or "none"))
-    report: dict[str, Any] = {"retrieved": retrieved, "catalog_sha256": sha,
-                              "discovered": len(cards), "selected": len(selected),
-                              "notes": notes, "books": []}
+    notes.append(
+        "Recorded IDs not in returned catalog (not proof of retirement): "
+        + (", ".join(sorted(baseline.keys() - cards.keys())) or "none")
+    )
+    report: CollectionReport = {
+        "retrieved": retrieved,
+        "catalog_sha256": sha,
+        "discovered": len(cards),
+        "selected": len(selected),
+        "notes": notes,
+        "books": [],
+    }
     if out:
         out.mkdir(parents=True, exist_ok=False)
     errors = 0
     stopped = False
     for slug in selected:
         card = cards[slug]
-        row: dict[str, Any] = {"slug": slug, "url": card.url, "issues": []}
+        row: BookResult = {
+            "slug": slug,
+            "url": card.url,
+            "issues": [],
+            "status": "not_attempted",
+        }
         report["books"].append(row)
         if stopped:
-            row.update(status="not_attempted", issues=["Collection stopped by publisher response or robots policy."])
+            row.update(
+                status="not_attempted",
+                issues=["Collection stopped by publisher response or robots policy."],
+            )
             continue
         try:
             page, sha256 = get(slug)
-            snap = extract(card, page, retrieved if args.html_dir else date.today().isoformat(), sha256)
+            snap = extract(
+                card,
+                page,
+                retrieved if args.html_dir else date.today().isoformat(),
+                sha256,
+            )
             relative = Path("zybooks") / "todo" / slug / f"{slug}.md"
-            row.update(status="toc_review_required" if snap.toc_issues else "review_required",
-                       title=snap.title, updated=snap.updated,
-                       draft=relative.as_posix(), retrieved=snap.retrieved, html_sha256=sha256,
-                       counts=dict(sorted(Counter(x.kind for x in snap.entries).items())),
-                       issues=snap.issues + snap.toc_issues)
+            row.update(
+                status="toc_review_required" if snap.toc_issues else "review_required",
+                title=snap.title,
+                updated=snap.updated,
+                draft=relative.as_posix(),
+                retrieved=snap.retrieved,
+                html_sha256=sha256,
+                counts=dict(sorted(Counter(x.kind for x in snap.entries).items())),
+                issues=snap.issues + snap.toc_issues,
+            )
             if slug not in baseline:
                 row["issues"].append("New catalog ID, no active or pending baseline.")
             elif not baseline[slug]:
-                row["issues"].append("Book folder exists but no baseline inventory found.")
+                row["issues"].append(
+                    "Book folder exists but no baseline inventory found."
+                )
             if len(baseline.get(slug, [])) > 1:
-                row["issues"].append("Multiple existing inventories; each compared independently.")
+                row["issues"].append(
+                    "Multiple existing inventories; each compared independently."
+                )
             row["comparisons"] = [compare(old, snap) for old in baseline.get(slug, [])]
             if out:
                 dest = out / relative
                 dest.parent.mkdir(parents=True, exist_ok=False)
                 (dest.parent / "previous-releases").mkdir()
-                dest.write_text(inventory(snap, template), encoding="utf-8", newline="\n")
+                dest.write_text(
+                    inventory(snap, template), encoding="utf-8", newline="\n"
+                )
             if snap.toc_issues:
                 errors += 1
-            print(f"{slug}: {len(snap.entries)} numbered occurrences, "
-                  f"{len(row['comparisons'])} baseline(s), "
-                  f"{len(snap.toc_issues)} ToC issue(s)", flush=True)
+            print(
+                f"{slug}: {len(snap.entries)} numbered occurrences, "
+                f"{len(row['comparisons'])} baseline(s), "
+                f"{len(snap.toc_issues)} ToC issue(s)",
+                flush=True,
+            )
         except (OSError, ValueError, UnicodeError, StopCollection) as exc:
             row.update(status="error", issues=[str(exc)])
             errors += 1
             stopped = isinstance(exc, StopCollection)
             print(f"{slug}: {exc}", file=sys.stderr, flush=True)
     if out:
-        (out / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-        (out / "report.md").write_text(report_text(report), encoding="utf-8", newline="\n")
+        (out / "report.json").write_text(
+            json.dumps(report, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        (out / "report.md").write_text(
+            report_text(report), encoding="utf-8", newline="\n"
+        )
         print(f"Review drafts and reports: {out}")
     else:
         print(report_text(report))
@@ -783,14 +1247,37 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT, help="Repository checkout")
     mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--live", action="store_true", help="Explicitly fetch public publisher pages; check authorization first")
-    mode.add_argument("--html-dir", type=Path, help="Offline: catalog.html and <slug>.html in this folder")
-    parser.add_argument("--retrieved", help="Actual capture date YYYY-MM-DD (required offline)")
-    parser.add_argument("--only", nargs="+", metavar="SLUG", help="Restrict to discovered book IDs")
-    parser.add_argument("--delay", type=float, default=10, help="Live minimum seconds between requests; cannot lower below 10")
-    parser.add_argument("--output", type=Path, help="New output directory outside checkout; default preview")
-    args = parser.parse_args()
-    if args.html_dir and (not args.retrieved or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.retrieved)):
+    mode.add_argument(
+        "--live",
+        action="store_true",
+        help="Explicitly fetch public publisher pages; check authorization first",
+    )
+    mode.add_argument(
+        "--html-dir",
+        type=Path,
+        help="Offline: catalog.html and <slug>.html in this folder",
+    )
+    parser.add_argument(
+        "--retrieved", help="Actual capture date YYYY-MM-DD (required offline)"
+    )
+    parser.add_argument(
+        "--only", nargs="+", metavar="SLUG", help="Restrict to discovered book IDs"
+    )
+    parser.add_argument(
+        "--delay",
+        type=float,
+        default=10,
+        help="Live minimum seconds between requests; cannot lower below 10",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        help="New output directory outside checkout; default preview",
+    )
+    args = parser.parse_args(namespace=Arguments())
+    if args.html_dir and (
+        not args.retrieved or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.retrieved)
+    ):
         parser.error("--html-dir requires --retrieved YYYY-MM-DD")
     if args.delay < 10 or not args.delay < float("inf"):
         parser.error("--delay must be finite and at least 10")
