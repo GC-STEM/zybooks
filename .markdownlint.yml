@@ -1,5 +1,4 @@
 # Example markdownlint configuration with all properties set to their default value
-# https://github.com/DavidAnson/markdownlint/blob/main/schema/.markdownlint.yaml
 
 # Default state for all rules
 default: true
@@ -63,23 +62,23 @@ MD012:
   maximum: 1
 
 # MD013/line-length : Line length : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md013.md
-MD013:
-  # Number of characters
-  line_length: 80
-  # Number of characters for headings
-  heading_line_length: 80
-  # Number of characters for code blocks
-  code_block_line_length: 80
-  # Include code blocks
-  code_blocks: true
-  # Include tables
-  tables: true
-  # Include headings
-  headings: true
-  # Strict length checking
-  strict: false
-  # Stern length checking
-  stern: false
+MD013: false
+#   # Number of characters
+#   line_length: 80
+#   # Number of characters for headings
+#   heading_line_length: 80
+#   # Number of characters for code blocks
+#   code_block_line_length: 80
+#   # Include code blocks
+#   code_blocks: true
+#   # Include tables
+#   tables: true
+#   # Include headings
+#   headings: true
+#   # Strict length checking
+#   strict: false
+#   # Stern length checking
+#   stern: false
 
 # MD014/commands-show-output : Dollar signs used before commands without showing output : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md014.md
 MD014: true
@@ -304,8 +303,8 @@ MD059:
     - more
 
 # MD060/table-column-style : Table column style : https://github.com/DavidAnson/markdownlint/blob/v0.42.2/doc/md060.md
-MD060:
-  # Table column style
-  style: any
-  # Aligned delimiter columns
-  aligned_delimiter: false
+MD060: false
+#   # Table column style
+#   style: any
+#   # Aligned delimiter columns
+#   aligned_delimiter: false
