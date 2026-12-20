@@ -1,15 +1,15 @@
 ---
 publisher: "zyBooks"
 domain: ""
-title: "Data Structures in Python"
-book_id: "data-structures-in-python"
+title: "Data Structures in Pseudocode (C++, Java, Python examples)"
+book_id: "data-structures-in-pseudocode"
 configuration: "public-catalog"
 release: ""
 intended_adoption: ""
 retrieved: "2026-12-20"
 sources:
-  catalog: "https://www.zybooks.com/catalog/data-structures-in-python/"
-  toc: "https://www.zybooks.com/catalog/data-structures-in-python/"
+  catalog: "https://www.zybooks.com/catalog/data-structures-in-pseudocode/"
+  toc: "https://www.zybooks.com/catalog/data-structures-in-pseudocode/"
   about: ""
   toc_mapping_guide: ""
 applicable_courses: []
@@ -27,32 +27,36 @@ toc_mapping_guide:
 
 ### Catalog-card excerpt
 
-Teach Python with this hands-on, interactive zyBook, the \#1 textbook for university intro courses, updated with Python for data science.
+This zyBook features highly visual content, bringing the world of data structures to life. Emphasizes essential data structures and algorithms with animations and tools that are an excellent match for teaching data structures. Contains programming language specific code examples for algorithms and sorting, as well as language-independent pseudocode for data structures to ensure mastery of the fundamental concepts.
 
 ### Book-page description
 
-#### Teach Data Structures in Python with this hands-on, interactive zyBook with customizable zyLabs
+#### Teach Data Structures in Pseudocode with this hands-on, interactive zyBook
 
-Data Structures in Python is suitable for a first course in data structures and algorithms, especially common in the first two years of a computing major.
+Data Structures in Pseudocode is suitable for a first course in data structures and algorithms, especially common in the first two years of a computing major.
 
 - Introduces the basics of algorithms and data structures, including sorting, runtime complexity, lists, stacks, queues, hash tables, trees, and graphs
 - Packed with over 1,000 learning questions and animations to help students master the material
-- Python implementations of many data structures and algorithms are available throughout the book
-- Adopters have access to a test bank with questions for every chapter
+- Language-independent pseudocode is used to help learners master fundamental concepts
+- Adopters have access to a test bank with over 400 questions
+
+[Click here for language-specific examples in C++, Java, and Python](https://www.zybooks.com/catalog/data-structures-in-pseudocode/#language-specific)
 
 ## Table of Contents
 
+> **Provisional numbering:** Locators 6.8 and 6.9 below reflect a user-authorized assumption about the public catalog duplicate; verify against the publisher before using either locator for confirmed mappings. See Collection Notes.
+
 ```text
 1. Introduction to Data Structures and Algorithms
-   1.1 Data structures
-   1.2 Introduction to Algorithms
+   1.1 Data Structures
+   1.2 Introduction to algorithms
    1.3 Relation between data structures and algorithms
    1.4 Abstract data types
    1.5 Applications of ADTs
    1.6 Algorithm efficiency
 
-2. Searching and Algorithm Analysis
-   2.1 Searching and Algorithms
+2. Searching and Algorithms Analysis
+   2.1 Searching and algorithms
    2.2 Binary search
    2.3 Constant time operations
    2.4 Growth of functions and complexity
@@ -71,7 +75,6 @@ Data Structures in Python is suitable for a first course in data structures and 
    3.6 Merge sort
    3.7 Radix sort
    3.8 Overview of fast sorting algorithms
-   3.9 Python: Sorting with different operators
 
 4. Lists
    4.1 List abstract data type (ADT)
@@ -95,8 +98,6 @@ Data Structures in Python is suitable for a first course in data structures and 
    5.5 Queues using linked lists
    5.6 Array-based queues
    5.7 Deque abstract data type (ADT)
-   5.8 Using a Python list as a stack
-   5.9 Python queue class
 
 6. Hash Tables
    6.1 Map ADT
@@ -109,7 +110,6 @@ Data Structures in Python is suitable for a first course in data structures and 
    6.8 Common hash functions
    6.9 Direct hashing
    6.10 Hashing Algorithms: Cryptography, Password Hashing
-   6.11 Python dictionary
 
 7. Trees
    7.1 Binary trees
@@ -121,11 +121,9 @@ Data Structures in Python is suitable for a first course in data structures and 
    7.7 BST: Traversal
    7.8 BST: Height and insertion order
    7.9 BST: Recursion
-   7.10 BST: Parent node references
+   7.10 BST: Parent node pointers
    7.11 Set abstract data type (ADT)
-   7.12 Implementing a set ADT with a BST
-   7.13 Python set class
-   7.14 Tries
+   7.12 Tries
 
 8. Balanced Trees
    8.1 AVL: A balanced tree
@@ -143,7 +141,6 @@ Data Structures in Python is suitable for a first course in data structures and 
    9.3 Heapsort
    9.4 Priority queue abstract data type (ADT)
    9.5 Treaps
-   9.6 Python PriorityQueue class
 
 10. Graphs
    10.1 Graphs: Introduction
@@ -152,14 +149,13 @@ Data Structures in Python is suitable for a first course in data structures and 
    10.4 Graph representations: Adjacency matrices
    10.5 Directed graphs
    10.6 Weighted graphs
-   10.7 Vertex, Edge, and Graph classes
-   10.8 Graphs: Breadth-first search
-   10.9 Graphs: Depth-first search
-   10.10 Algorithm: Dijkstra’s shortest path
-   10.11 Algorithm: Bellman-Ford’s shortest path
-   10.12 Topological sort
-   10.13 Minimum spanning tree
-   10.14 All pairs shortest path
+   10.7 Graphs: Breadth-first search
+   10.8 Graphs: Depth-first search
+   10.9 Algorithm: Dijkstra’s shortest path
+   10.10 Algorithm: Bellman-Ford’s shortest path
+   10.11 Topological sort
+   10.12 Minimum spanning tree
+   10.13 All pairs shortest path
 
 11. Algorithms
    11.1 Huffman compression
@@ -179,7 +175,8 @@ Data Structures in Python is suitable for a first course in data structures and 
    13.1 Bubble sort
    13.2 Quickselect
    13.3 Bucket sort
-   13.4 Circular lists
+   13.4 List data structure
+   13.5 Circular lists
 ```
 
 ## About this material
@@ -190,24 +187,27 @@ Not collected from the authorized platform.
 
 ### Publisher-listed author information
 
-Evan Olds
-Senior Content Developer, zyBooks
 Roman Lysecky
 Professor Emeritus of Electrical and Computer Engineering, Univ. of Arizona
+Frank Vahid
+Computer Science PhD, Univ. of California, Irvine / zyBooks Co-Founder
+Evan Olds
+Senior Content Developer, zyBooks
 
 ## Collection Notes
 
 - Public catalog snapshot collected 2026-12-20.
-- Source HTML SHA-256: c913d7debb8d41b436b9b5b93b226b16defbfcc879317e5ed9aeb40c997b77d1.
-- Publisher update label: Updated March 2026.
+- Source HTML SHA-256: 2d3a767a2d54ed17a372ca54aca2678650d73a61e85b798e02372815125c8c2f.
+- Publisher update label: Updated September 2026.
 - Catalog-card excerpt source: https://www.zybooks.com/catalog/.
-- Book-page description source: https://www.zybooks.com/catalog/data-structures-in-python/.
-- Markup and layout whitespace normalized; wording, ordering and explicit locators retained.
+- Book-page description source: https://www.zybooks.com/catalog/data-structures-in-pseudocode/.
+- Markup and layout whitespace normalized; publisher wording and ordering retained. The single provisional local locator change is documented below.
 - No course associations or authorized source files copied into this draft.
-- Identical catalog-card excerpt also associated with programming-in-python-3, the-r-book; verify publisher association before use.
 - Publisher release and intended adoption are unverified; catalog update is not a release date.
 - Public catalog configuration is a local snapshot label; actual zyBook configuration unknown.
 - Local subject domain and course/custom-book associations are not inferred.
 - Public catalog may omit labs, practice problems, objectives, and other resources.
 - Authorized About this material/release history not collected.
-- Integration review: The catalog-card excerpt is identical to one or more other titles; verify its association against the publisher before use. Original excerpt retained as collected.
+- Public catalog source findings: numbering gap before 6.9 and duplicate locator 6.9.
+- User-authorized provisional locator normalization: the publisher HTML displays `6.9 Common hash functions` followed by `6.9 Direct hashing`. This pending inventory assumes `6.8 Common hash functions` and retains `6.9 Direct hashing`. This is not a verified publisher correction; confirm both locators before use in validated mappings.
+- Original public HTML and unmodified draft retained separately in the `zyBooks-catalog-2026-12-20` capture set. No evaluation access or verified release is available.
