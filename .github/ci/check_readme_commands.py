@@ -4,9 +4,11 @@ from __future__ import annotations
 import argparse
 import os
 import subprocess
+from collections.abc import Iterator
 from pathlib import Path
 
 from markdown_it import MarkdownIt
+
 from common import ROOT, authored_markdown, safe_file
 
 LANGUAGES = {"bash": "bash", "powershell": "powershell", "pwsh": "powershell", "ps1": "powershell"}
@@ -23,7 +25,7 @@ exit 0
 '''
 
 
-def examples(source: str):
+def examples(source: str) -> Iterator[tuple[int, str, str]]:
     for token in MarkdownIt("commonmark").parse(source):
         if token.type == "fence" and token.info.strip():
             label = token.info.strip().split()[0].lower()

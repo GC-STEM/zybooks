@@ -9,7 +9,7 @@ from check_inventory import audit_repository
 from common import ROOT
 
 sys.path.insert(0, str(ROOT / "scripts"))
-from scaffold_zybooks import CATALOG, book_links, fetch  # noqa: E402
+from scaffold_zybooks import CATALOG, book_links, fetch
 
 
 def main() -> int:
@@ -25,7 +25,7 @@ def main() -> int:
         audit = audit_repository(args.root.resolve())
         if audit.failed():
             raise ValueError("Inventory validation errors prevent a reliable comparison.")
-        local = {i.book_id for i in audit.inventories if i.book_id}
+        local = {i.book_id for i in audit.inventories if i.book_id is not None and i.book_id}
         print(f"Public catalog links: {len(catalog)}; recorded book IDs: {len(local)}")
         print("Catalog links not represented in the collection:")
         for slug in sorted(catalog - local):

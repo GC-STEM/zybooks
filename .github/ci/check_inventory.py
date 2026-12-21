@@ -6,19 +6,29 @@ import csv
 import hashlib
 import json
 import re
+import subprocess
 import sys
 from collections import Counter
 from dataclasses import asdict, dataclass, field
 from datetime import date
 from pathlib import Path, PurePosixPath, PureWindowsPath
-from typing import Any
+from typing import TypeGuard
 from urllib.parse import urlsplit
 
 import yaml
-from common import ROOT, load_yaml, report_path, safe_file, tracked_files
+
+from common import (
+    ROOT,
+    load_yaml,
+    mapping,
+    report_path,
+    safe_file,
+    sequence,
+    tracked_files,
+)
 
 sys.path.insert(0, str(ROOT / "scripts"))
-from toc_locators import parse_locator  # noqa: E402
+from toc_locators import parse_locator
 
 FIELDS = ("publisher", "domain", "title", "book_id", "configuration", "release",
           "intended_adoption", "retrieved")
@@ -35,7 +45,7 @@ PLACEHOLDER = re.compile(r"^<[^<>\n]+>$")
 HEADING = re.compile(r"^ {0,3}##\s+(.+?)\s*$")
 
 
-def known(value: Any) -> bool:
+def known(value: object) -> TypeGuard[str]:
     return isinstance(value, str) and bool(value.strip()) and not PLACEHOLDER.fullmatch(value.strip())
 
 
@@ -91,14 +101,14 @@ class Inventory:
     sha256: str = ""
     core_metadata_complete: bool = False
     toc_status: str = "uncollected"
-    entries: list[Occurrence] = field(default_factory=list)
+    entries: list[Occurrence] = field(default_factory=list[Occurrence])
     guide: str | None = None
 
 
 @dataclass
 class Audit:
-    inventories: list[Inventory] = field(default_factory=list)
-    findings: list[Finding] = field(default_factory=list)
+    inventories: list[Inventory] = field(default_factory=list[Inventory])
+    findings: list[Finding] = field(default_factory=list[Finding])
 
     def add(self, severity: str, path: Path, line: int, code: str, message: str) -> None:
         self.findings.append(Finding(severity, path.as_posix(), line, code, message))
@@ -219,14 +229,15 @@ def inspect(root: Path, path: Path, paths: set[Path], audit: Audit) -> Inventory
         end = next((i for i in range(1, len(lines)) if lines[i].strip() == "---"), None)
         if end is None:
             raise ValueError("Missing closing YAML delimiter.")
-        meta = load_yaml("\n".join(lines[1:end]))
-        if not isinstance(meta, dict):
-            raise ValueError("YAML front matter must be a mapping.")
+        meta = mapping(load_yaml("\n".join(lines[1:end])))
+        if meta is None:
+            raise TypeError("YAML front matter must be a mapping.")
     except yaml.YAMLError as exc:
-        mark = getattr(exc, "problem_mark", None)
-        audit.add("ERROR", path, mark.line + 2 if mark else 1, "yaml", "Invalid YAML: " + str(getattr(exc, "problem", "parse failure")))
+        mark = exc.problem_mark if isinstance(exc, yaml.MarkedYAMLError) else None
+        problem = exc.problem if isinstance(exc, yaml.MarkedYAMLError) else "parse failure"
+        audit.add("ERROR", path, mark.line + 2 if mark else 1, "yaml", "Invalid YAML: " + str(problem))
         return inv
-    except (OSError, UnicodeError, ValueError) as exc:
+    except (OSError, UnicodeError, ValueError, TypeError) as exc:
         audit.add("ERROR", path, 1, "read", str(exc))
         return inv
 
@@ -236,7 +247,7 @@ def inspect(root: Path, path: Path, paths: set[Path], audit: Audit) -> Inventory
     def note(severity: str, key: str, code: str, message: str) -> None:
         audit.add(severity, path, field_line(key), code, message)
 
-    def string_fields(obj: dict[Any, Any], fields: tuple[str, ...], label: str,
+    def string_fields(obj: dict[object, object], fields: tuple[str, ...], label: str,
                       optional: set[str] | None = None) -> None:
         for k in obj.keys() - set(fields):
             note("WARNING", label or str(k), "unknown-field", f"Unrecognized field in {label or 'front matter'}: {k!s}.")
@@ -257,20 +268,28 @@ def inspect(root: Path, path: Path, paths: set[Path], audit: Audit) -> Inventory
             continue
         value = meta[k]
         if k in ("applicable_courses", "custom_course_zybooks"):
-            if not isinstance(value, list) or any(not isinstance(x, dict) for x in value):
+            items = sequence(value)
+            objects = [mapping(x) for x in items] if items is not None else None
+            if objects is None or any(obj is None for obj in objects):
                 note("ERROR", k, "field-type", f"{k} must be a sequence of mappings.")
                 continue
-            for obj in value:
+            for obj in objects:
+                if obj is None:
+                    continue
                 string_fields(obj, fields, k)
                 if k == "custom_course_zybooks":
-                    if known(obj.get("source_release")) and not valid_date(obj["source_release"], True):
+                    source_release = obj.get("source_release")
+                    url = obj.get("url")
+                    if known(source_release) and not valid_date(source_release, True):
                         note("ERROR", k, "date", "Invalid custom source release date.")
-                    if known(obj.get("url")) and not valid_url(obj["url"]):
+                    if known(url) and not valid_url(url):
                         note("ERROR", k, "url", "Invalid custom source URL.")
-        elif not isinstance(value, dict):
-            note("ERROR", k, "field-type", f"{k} must be a mapping.")
         else:
-            string_fields(value, fields, k, {"toc_mapping_guide"} if k == "sources" else set())
+            obj = mapping(value)
+            if obj is None:
+                note("ERROR", k, "field-type", f"{k} must be a mapping.")
+            else:
+                string_fields(obj, fields, k, {"toc_mapping_guide"} if k == "sources" else set())
     for k in ("book_id", "title", "release", "configuration", "domain", "retrieved"):
         value = meta.get(k)
         setattr(inv, k, value if known(value) else None)
@@ -286,7 +305,8 @@ def inspect(root: Path, path: Path, paths: set[Path], audit: Audit) -> Inventory
     if not inv.book_id:
         note("WARNING" if placement == "pending" else "ERROR", "book_id", "missing-id", "Book identity is unavailable.")
     for k, month in (("release", True), ("retrieved", False)):
-        if known(meta.get(k)) and not valid_date(meta[k], month):
+        value = meta.get(k)
+        if known(value) and not valid_date(value, month):
             note("ERROR", k, "date", f"Invalid {k} date.")
             inv.core_metadata_complete = False
     if inv.release and inv.retrieved and valid_date(inv.release, True) and valid_date(inv.retrieved, False) and inv.release > inv.retrieved[:7]:
@@ -296,26 +316,30 @@ def inspect(root: Path, path: Path, paths: set[Path], audit: Audit) -> Inventory
             note("ERROR", "release", "archive-date", "Historical directory must use a valid YYYY-MM.")
         elif inv.release and inv.release != archive_month:
             note("ERROR", "release", "archive-release", "Historical directory month differs from recorded release.")
-    src = meta.get("sources") if isinstance(meta.get("sources"), dict) else {}
-    guide = meta.get("toc_mapping_guide") if isinstance(meta.get("toc_mapping_guide"), dict) else {}
+    src: dict[object, object] = mapping(meta.get("sources")) or {}
+    guide: dict[object, object] = mapping(meta.get("toc_mapping_guide")) or {}
     for k, value in src.items():
         if known(value) and not valid_url(value):
             note("ERROR", "sources", "url", f"Invalid source URL in {k}.")
     if not known(src.get("catalog")):
         note("WARNING", "sources", "catalog", "Catalog source URL is not recorded.")
-    if known(guide.get("url")) and not valid_url(guide["url"]):
+    guide_url = guide.get("url")
+    if known(guide_url) and not valid_url(guide_url):
         note("ERROR", "toc_mapping_guide", "url", "Invalid guide URL.")
-    if known(src.get("toc_mapping_guide")) and known(guide.get("url")) and src["toc_mapping_guide"] != guide["url"]:
+    if known(src.get("toc_mapping_guide")) and known(guide_url) and src["toc_mapping_guide"] != guide_url:
         note("WARNING", "toc_mapping_guide", "guide-conflict", "Duplicate guide URL fields disagree.")
     for k in ("previous_release", "current_release"):
-        if known(guide.get(k)) and not valid_date(guide[k], True):
+        value = guide.get(k)
+        if known(value) and not valid_date(value, True):
             note("ERROR", "toc_mapping_guide", "date", f"Invalid guide {k} date.")
-    if known(guide.get("previous_release")) and known(guide.get("current_release")) and guide["previous_release"] >= guide["current_release"]:
+    previous_release = guide.get("previous_release")
+    current_release = guide.get("current_release")
+    if known(previous_release) and known(current_release) and previous_release >= current_release:
         note("WARNING", "toc_mapping_guide", "guide-chronology", "Guide release chronology requires review.")
-    if inv.release and known(guide.get("current_release")) and inv.release != guide["current_release"]:
+    if inv.release and known(current_release) and inv.release != current_release:
         note("WARNING", "toc_mapping_guide", "guide-release", "Guide destination month differs from inventory release.")
-    if known(guide.get("file")):
-        filename = guide["file"]
+    filename = guide.get("file")
+    if known(filename):
         rel = PurePosixPath(filename)
         if rel.is_absolute() or PureWindowsPath(filename).drive or ".." in rel.parts or "\\" in filename:
             note("ERROR", "toc_mapping_guide", "guide-path", "Guide reference must be a portable path within its release directory.")
@@ -358,7 +382,7 @@ def audit_repository(root: Path) -> Audit:
                        if i.placement == "active" and i.book_id and i.configuration
                        and i.release and valid_date(i.release, True)}
     for i in audit.inventories:
-        current = active_releases.get((i.book_id, i.configuration))
+        current = active_releases.get((i.book_id, i.configuration)) if i.book_id and i.configuration else None
         if (i.placement == "historical" and current and i.release
                 and valid_date(i.release, True) and i.release >= current):
             audit.add("WARNING", Path(i.path), 1, "archive-chronology",
@@ -393,7 +417,7 @@ def main() -> int:
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_text(content, encoding="utf-8", newline="\n")
         return int(audit.failed(args.strict))
-    except Exception as exc:
+    except (OSError, ValueError, TypeError, subprocess.SubprocessError, yaml.YAMLError) as exc:
         print(f"Inventory audit failed: {exc}", file=sys.stderr)
         return 1
 

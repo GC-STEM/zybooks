@@ -4,14 +4,15 @@ from __future__ import annotations
 import contextlib
 import io
 import json
-from pathlib import Path
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-import collect_zybooks as c  # noqa: E402
+import collect_zybooks as c
+from common import mapping
 
 DATE = "2026-12-20"
 CARD = """<a class="zybook-catalog-link" href="/catalog/example/">
@@ -197,8 +198,11 @@ class CollectionTests(unittest.TestCase):
         self.assertEqual(meta["retrieved"], DATE)
         self.assertEqual(meta["configuration"], "public-catalog")
         self.assertEqual(meta["book_id"], "example")
-        self.assertEqual(meta["sources"]["toc"], snap.url)
-        self.assertEqual(meta["sources"]["about"], "")
+        sources = mapping(meta["sources"])
+        if sources is None:
+            self.fail("Expected sources metadata to be a mapping.")
+        self.assertEqual(sources["toc"], snap.url)
+        self.assertEqual(sources["about"], "")
         self.assertEqual(meta["applicable_courses"], [])
         self.assertIn("Updated March 2025", "\n".join(body))
         self.assertNotIn("Unrelated", "\n".join(body))
@@ -450,12 +454,12 @@ class CollectionTests(unittest.TestCase):
             live_output = base / "live"
             args = ["collector", "--root", str(root), "--live", "--save-html",
                     "--output", str(live_output)]
-            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-                with patch.object(c, "Fetcher") as fetcher, patch.object(sys, "argv", args):
-                    fetcher.return_value.get.side_effect = [c.Capture(card, "cp1252", DATE),
-                                                           c.Capture(page, "cp1252", "2026-12-21")]
-                    self.assertEqual(c.main(), 0)
-                    self.assertEqual(fetcher.return_value.get.call_count, 2)
+            with (contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()),
+                  patch.object(c, "Fetcher") as fetcher, patch.object(sys, "argv", args)):
+                fetcher.return_value.get.side_effect = [c.Capture(card, "cp1252", DATE),
+                                                       c.Capture(page, "cp1252", "2026-12-21")]
+                self.assertEqual(c.main(), 0)
+                self.assertEqual(fetcher.return_value.get.call_count, 2)
             html = live_output / "html"
             self.assertEqual((html / "catalog.html").read_bytes(), card)
             self.assertEqual((html / "example.html").read_bytes(), page)
@@ -469,19 +473,19 @@ class CollectionTests(unittest.TestCase):
             replay = base / "replay"
             offline = ["collector", "--root", str(root), "--html-dir", str(html),
                        "--retrieved", DATE, "--output", str(replay)]
-            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-                with patch.object(c, "Fetcher") as fetcher, patch.object(sys, "argv", offline):
-                    self.assertEqual(c.main(), 0)
-                    fetcher.assert_not_called()
+            with (contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()),
+                  patch.object(c, "Fetcher") as fetcher, patch.object(sys, "argv", offline)):
+                self.assertEqual(c.main(), 0)
+                fetcher.assert_not_called()
             replay_report = json.loads((replay / "report.json").read_text(encoding="utf-8"))
             self.assertEqual(replay_report["catalog_sha256"], report["catalog_sha256"])
             self.assertEqual(replay_report["books"][0]["html_sha256"], c.digest(page))
             self.assertEqual(replay_report["books"][0]["title"], "Example – Test")
             self.assertEqual(replay_report["books"][0]["retrieved"], "2026-12-21")
             (html / "example.html").write_bytes(page + b"changed")
-            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-                with patch.object(sys, "argv", offline[:-1] + [str(base / "tampered")]):
-                    self.assertEqual(c.main(), 1)
+            with (contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()),
+                  patch.object(sys, "argv", offline[:-1] + [str(base / "tampered")])):
+                self.assertEqual(c.main(), 1)
             bad = json.loads((base / "tampered/report.json").read_text(encoding="utf-8"))
             self.assertEqual(bad["books"][0]["status"], "error")
             self.assertIn("hash differs", bad["books"][0]["issues"][0])
@@ -502,9 +506,8 @@ class CollectionTests(unittest.TestCase):
             args = ["collector", "--root", str(root), "--html-dir", str(html),
                     "--retrieved", DATE, "--save-html"]
             with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-                with patch.object(sys, "argv", args):
-                    with self.assertRaises(SystemExit):
-                        c.main()
+                with patch.object(sys, "argv", args), self.assertRaises(SystemExit):
+                    c.main()
                 with patch.object(sys, "argv", args + ["--output", str(output)]):
                     self.assertEqual(c.main(), 1)
             self.assertEqual((output / "html/example.html").read_bytes(), broken)
@@ -515,9 +518,9 @@ class CollectionTests(unittest.TestCase):
             # Even initial catalog discovery failures retain the raw source.
             (html / "catalog.html").write_bytes(b"<p>Unrecognized catalog layout</p>")
             catalog_failure = base / "catalog-failure"
-            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-                with patch.object(sys, "argv", args + ["--output", str(catalog_failure)]):
-                    self.assertEqual(c.main(), 1)
+            with (contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()),
+                  patch.object(sys, "argv", args + ["--output", str(catalog_failure)])):
+                self.assertEqual(c.main(), 1)
             self.assertEqual((catalog_failure / "html/catalog.html").read_bytes(),
                              b"<p>Unrecognized catalog layout</p>")
 
@@ -531,10 +534,11 @@ class CollectionTests(unittest.TestCase):
             c.front_matter("---\nkey: 1\nkey: 2\n---\n")
 
     def test_fetcher_policy(self) -> None:
+        from http.client import HTTPMessage
         from urllib.request import Request
         from urllib.robotparser import RobotFileParser
         with self.assertRaises(c.StopCollection):
-            c.RedirectPolicy().redirect_request(Request(c.CATALOG), None, 302, "", {},
+            c.RedirectPolicy().redirect_request(Request(c.CATALOG), io.BytesIO(), 302, "", HTTPMessage(),
                                                 "https://example.org/catalog/")
         fetcher = object.__new__(c.Fetcher)
         fetcher.robots = RobotFileParser()

@@ -4,21 +4,23 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
-from typing import Any
 
 from check_inventory import Audit, audit_repository, known
 from check_repository import unique_json
-from common import ROOT, safe_file, tracked_files
+from common import ROOT, mapping, safe_file, sequence, tracked_files
 
 
-def validate(data: Any, audit: Audit) -> list[str]:
-    if not isinstance(data, dict) or data.get("format") != "zybooks-candidate-mappings-v1" or not isinstance(data.get("mappings"), list):
+def validate(data: object, audit: Audit) -> list[str]:
+    meta = mapping(data)
+    records = sequence(meta.get("mappings")) if meta is not None else None
+    if meta is None or meta.get("format") != "zybooks-candidate-mappings-v1" or records is None:
         return ["Expected zybooks-candidate-mappings-v1 with a mappings array."]
     errors: list[str] = []
     inventories = {i.path: i for i in audit.inventories}
-    for n, record in enumerate(data["mappings"], 1):
+    for n, raw in enumerate(records, 1):
         prefix = f"mapping {n}"
-        if not isinstance(record, dict):
+        record = mapping(raw)
+        if record is None:
             errors.append(f"{prefix}: must be an object")
             continue
         fields = ("target_id", "curriculum_revision", "source_path", "source_sha256", "resource_type", "title", "review_status")
@@ -27,7 +29,11 @@ def validate(data: Any, audit: Audit) -> list[str]:
             continue
         if record["review_status"] != "candidate":
             errors.append(f"{prefix}: this provisional format accepts candidates only")
-        inv = inventories.get(record["source_path"])
+        source_path = record.get("source_path")
+        if not known(source_path):
+            errors.append(f"{prefix}: missing required string field(s)")
+            continue
+        inv = inventories.get(source_path)
         if inv is None:
             errors.append(f"{prefix}: source inventory not found")
             continue
