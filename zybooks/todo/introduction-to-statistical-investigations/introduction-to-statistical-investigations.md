@@ -1,79 +1,80 @@
 ---
 publisher: "zyBooks"
-domain: "<Domain>"
+domain: ""
 title: "Introduction to Statistical Investigations"
 book_id: "introduction-to-statistical-investigations"
-configuration: "<Book configuration>"
-release: "<YYYY-MM>"
-intended_adoption: "<Intended adoption period>"
-retrieved: "<YYYY-MM-DD>"
+configuration: "public-catalog"
+release: ""
+intended_adoption: ""
+retrieved: "2026-12-20"
 sources:
   catalog: "https://www.zybooks.com/catalog/introduction-to-statistical-investigations/"
-  toc: "<URL>"
-  about: "<URL>"
-  toc_mapping_guide: "<URL>"
-applicable_courses:
-  - course_code: "<Course code>"
-    course_title: "<Course title>"
-custom_course_zybooks:
-  - course_code: "<Course code>"
-    course_title: "<Course title>"
-    zybook_title: "<Exact custom zyBook title>"
-    zybook_code: "<Publisher-assigned zyBook code>"
-    source_release: "<YYYY-MM>"
-    url: "<URL>"
+  toc: ""
+  about: ""
+  toc_mapping_guide: ""
+applicable_courses: []
+custom_course_zybooks: []
 toc_mapping_guide:
-    url: "<Source URL>"
-    file: "<Relative file path to original publisher-generated filename>"
-    previous_release: "<YYYY-MM>"
-    current_release: "<YYYY-MM>"
-    previous_version_id: "<Publisher-assigned version identifier>"
-    current_version_id: "<Publisher-assigned version identifier>"
+  url: ""
+  file: ""
+  previous_release: ""
+  current_release: ""
+  previous_version_id: ""
+  current_version_id: ""
 ---
 
-# Introduction to Statistical Investigations
+## Catalog Description
+
+### Catalog-card excerpt
+
+Not collected.
+
+### Book-page description
+
+#### Students become immersed in the process of “doing statistics,” which builds confidence and empowers success
+
+The Introduction to Statistical Investigations zyBook offers the popular 2nd edition text and the authors’ spiral approach to the statistical investigation in a new experiential paradigm.
+
+- Bring text authors’ Simulation-Based Inference (SBI) approach to learning statistics into a new course management platform
+- Students interact with assignable reading made up of embedded in-the-text guided animations, simulation tools, and learning questions with answer-specific feedback
+- Build confidence and conceptual understanding of the statistical investigation process
+- Challenge Activities deliver higher-stakes assessment
+- Adopters have access to a test bank with over 300 questions
 
 ## Table of Contents
 
-<Paste unmodified Table of Contents here>
+
 
 ## About this material
 
-<Paste unmodified About this material text here, including release history>
+Not collected from the authorized platform.
 
 ## Additional Material Information
 
-### <Publisher-provided selection title>
+### Publisher-listed author information
 
-<Paste unmodified text here>
-
-## Collection Notes
-
-<Collector observations, limitations, discrepancies, or missing information>
-
-# Introduction to Statistical Investigations
-
-## Table of Contents
-
-<Paste unmodified Table of Contents here>
-
-## About this material
-
-<Paste unmodified About this material text here, including release history>
-
-## Additional Material Information
-
-### <Publisher-provided selection title>
-
-<Paste unmodified text here>
-
-## ToC Mapping Guide
-
-- Previous release: <YYYY-MM>
-- Current release: <YYYY-MM>
-- Local file: <Relative file path>
-- Source URL: <URL>
+Nathan Tintle / Professor, Statistics, University of Illinois Chicago
+Beth Chance / Professor, Statistics, California Polytechnic State University
+George Cobb / Robert L. Rooke Professor Emeritus, Statistics, Mount Holyoke College
+Allan Rossman / Professor, Statistics, California Polytechnic State University
+Soma Roy / Professor, Statistics, California State Polytechnic University
+Todd Swanson / Associate Professor, Mathematics and Statistics, Hope College
+Jill VanderStoep / Assistant Professor, Mathematics and Statistics, Hope College
 
 ## Collection Notes
 
-<Collector observations, limitations, discrepancies, or missing information>
+- Public catalog snapshot collected 2026-12-20.
+- Source HTML SHA-256: 1993d78d46a2ec1527191cee730655516829ff615b617d4fa0b6efba59d0ba88.
+- Publisher update label: Updated April 2022.
+- Catalog-card excerpt source: not available.
+- Book-page description source: https://www.zybooks.com/catalog/introduction-to-statistical-investigations/.
+- Markup and layout whitespace normalized; wording, ordering and explicit locators retained.
+- No course associations or authorized source files copied into this draft.
+- No catalog-card excerpt found.
+- Publisher release and intended adoption are unverified; catalog update is not a release date.
+- Public catalog configuration is a local snapshot label; actual zyBook configuration unknown.
+- Local subject domain and course/custom-book associations are not inferred.
+- Public catalog may omit labs, practice problems, objectives, and other resources.
+- Authorized About this material/release history not collected.
+- Missing or multiple Table of Contents headings.
+- No numbered ToC entries.

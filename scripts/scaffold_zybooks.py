@@ -63,7 +63,7 @@ def book_links(html: str) -> dict[str, str]:
     links: dict[str, str] = {}
     for href in parse(html).links:
         u = urlsplit(urljoin(CATALOG, href))
-        m = re.fullmatch(r"/catalog/([a-z0-9][a-z0-9-]*)/?", u.path, re.I)
+        m = re.fullmatch(r"/catalog/([a-z0-9][a-z0-9-]*)/?", u.path, re.IGNORECASE)
         if u.scheme != "https" or u.hostname not in HOSTS or not m or u.query:
             continue
         slug = m[1].lower()
@@ -96,7 +96,7 @@ def fill_template(text: str, slug: str, title: str, url: str) -> str:
     for key, value in (("title", title), ("book_id", slug), ("catalog", url)):
         indent = r"[ \t]+" if key == "catalog" else ""
         pattern = rf"(?m)^({indent}{key}:[ \t]*)[^\r\n]*$"
-        front, count = re.subn(pattern, lambda m: m[1] + json.dumps(value, ensure_ascii=False), front)
+        front, count = re.subn(pattern, lambda m, value=value: m[1] + json.dumps(value, ensure_ascii=False), front)
         if count != 1:
             raise ValueError(f"Expected exactly one {key}: field in template metadata")
     body = body.replace("<Exact zyBook title>", title)

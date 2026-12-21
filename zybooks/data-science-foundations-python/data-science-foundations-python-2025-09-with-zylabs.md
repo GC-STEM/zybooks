@@ -1,38 +1,56 @@
 ---
 publisher: "zyBooks"
-domain: "<Domain>"
-title: "Data Science Foundations with Python"
+domain: ""
+title: "Data Science Foundations with Python with zyLabs"
 book_id: "data-science-foundations-python"
-configuration: "<Book configuration>"
-release: "<YYYY-MM>"
-intended_adoption: "<Intended adoption period>"
-retrieved: "<YYYY-MM-DD>"
+configuration: "evaluation-with-zylabs"
+release: "2025-09"
+intended_adoption: "Winter/Spring 2026"
+retrieved: "2026-12-20"
 sources:
   catalog: "https://www.zybooks.com/catalog/data-science-foundations-python/"
-  toc: "<URL>"
-  about: "<URL>"
-  toc_mapping_guide: "<URL>"
-applicable_courses:
-  - course_code: "<Course code>"
-    course_title: "<Course title>"
-custom_course_zybooks:
-  - course_code: "<Course code>"
-    course_title: "<Course title>"
-    zybook_title: "<Exact custom zyBook title>"
-    zybook_code: "<Publisher-assigned zyBook code>"
-    source_release: "<YYYY-MM>"
-    url: "<URL>"
+  toc: "https://learn.zybooks.com/zybook/BensonDataScience(python)Dec2026"
+  about: "https://learn.zybooks.com/zybook/BensonDataScience(python)Dec2026"
+  toc_mapping_guide: ""
+applicable_courses: []
+custom_course_zybooks: []
 toc_mapping_guide:
-    url: "<Source URL>"
-    file: "<Relative file path to original publisher-generated filename>"
-    previous_release: "<YYYY-MM>"
-    current_release: "<YYYY-MM>"
-    previous_version_id: "<Publisher-assigned version identifier>"
-    current_version_id: "<Publisher-assigned version identifier>"
+  url: ""
+  file: ""
+  previous_release: ""
+  current_release: ""
+  previous_version_id: ""
+  current_version_id: ""
 ---
+
+## Catalog Description
+
+### Catalog-card excerpt
+
+Data Science Foundations with Python is the only complete, interactive introduction to algorithms and techniques for Python in data science with built-in industry-standard Jupyter Notebooks.
+
+### Book-page description
+
+#### Teach data science with Python with the only interactive introduction that’s fully integrated with Jupyter Notebooks
+
+Data Science Foundations with Python is the first complete, interactive introduction to the foundational algorithms and techniques for Python in data science.
+
+- The “Concepts, then computing” approach builds and reinforces student learning before introducing Python examples
+- Embedded Jupyter Notebooks give students real-world practice programming in Python
+- Includes data preprocessing, regression techniques, supervised and unsupervised learning algorithms, decision trees, neural networks, ensemble methods, model evaluation techniques, and artificial intelligence
+- Continuously updated with the latest advances in data science
+- Case studies illustrate the data science lifecycle from start to finish with real data
+- Adopters have access to a test bank with over 350 questions
+- zyLabs users can add their own Jupyter Notebooks via custom content
+- New AI Chapter includes essential Artificial Intelligence concepts, an overview of current AI applications, participation activities, and challenge activities
+
+Data science is interactive; it requires coding and live investigations of data sets. To do all that within a digital zyBook is really powerful.” – Co-author Dr. Aimee Schwab-McCoy
+
+Dr. Schwab-McCoy explains the benefits of zyBooks for data science instructors and students:
 
 ## Table of Contents
 
+```text
 1. Introduction to Data Science
    1.1 Historical overview
    1.2 Why data science?
@@ -196,9 +214,15 @@ toc_mapping_guide:
 
 15. Appendix
    15.1 Datasets: CSV files
+```
 
 ## About this material
 
+The following excerpts are from the user-supplied evaluation copy. Component headings here are collector labels, not asserted publisher dropdown titles.
+
+### Data Science Foundations with Python component
+
+~~~text
 Data Science Foundations with Python with zyLabs
 This zyBook contains material from 2 zyBook titles and has zyLabs enabled, see details for each below.
 
@@ -250,108 +274,10 @@ Copyright © 2022, 2023, 2024, 2025 Zyante Inc. (zyBooks.com)
 Summary
 Data Science Foundations with Python provides an interactive introduction to common algorithms and techniques in data science. This zyBook covers data preprocessing, regression techniques, supervised and unsupervised learning algorithms, decision trees, neural networks, ensemble methods, and model evaluation techniques. Data science techniques are illustrated using Python with Jupyter notebooks.
 
-About zyBooks
-zyBooks provide interactive, online learning content that replaces a traditional textbook with less text and more action. Content is presented in small chunks and extraneous information is removed, helping to manage a student's cognitive load. This innovative pedagogy—supported by learning science and zyBooks' own research—can motivate students to learn more, improve their classroom preparedness, and earn higher grades.
-
-Students can read, apply concepts, do homework and labs, and access instructor-created content without leaving the zyBooks platform. Animations help students visualize concepts, and learning questions engage students and provide immediate answer-specific feedback. Many zyBooks also contain built-in, algorithmic challenge activities that can be assigned as practice or graded homework. Activities are auto-graded, and all student participation on in-book activities is recorded for instructor review and analysis.
-
-Instructors can customize their zyBooks to match their courses. Customizing includes rearranging sections, setting sections as optional, and adding instructor notes. This zyBook can also be combined with other zyBooks; contact sales@zybooks.com for information.
-
 Description
 Data Science Foundations with Python builds an applied understanding of topics in data science. Each section covers topics from a conceptual standpoint without assuming prerequisite knowledge in statistics and programming. After building a conceptual foundation, students implement techniques on real data using Python in Jupyter notebooks. Concepts are reinforced by learning questions and coding activities that build understanding and confidence. Interactive applets within the zyBook build dynamic data visualizations and explore new concepts. At the end of the course, students will have the necessary skills to dive further into the more quantitative and technical aspects of data science and machine learning.
 
 Interactive Jupyter notebooks are used in the zyBook to illustrate popular Python modules in data science, such as scikit-learn, pandas, NumPy, matplotlib, seaborn, and statsmodels. Students are encouraged to change parameters and features within the code provided to explore model performance. Students can write and edit their own code within the Jupyter notebook environment, as well as download Jupyter notebooks to a personal computer.
-
-Quick tour
-For a quick tour, check out:
-
-The table of contents, of course.
-
-The following animations from over 280 animations:
-
-"Reproducible analysis"
-(See: "Why data science?" section)
-
-"Can a dog detect cancer by smell?"
-(See: "Inferential statistics" section)
-
-"Bootstrap sampling"
-(See: "Bootstrap method" section)
-
-"Forming a dendrogram"
-(See: "Hierarchical clustering" section)
-
-"Using computer vision tasks on a dog photo"
-(See: "Computer vision" section)
-
-The following learning question sets from over 450 question sets:
-
-A multiple choice question set that asks students to complete a hypothesis test.
-(See: "Northwest Iowa radon one proportion inference example" in "Inference for proportions and means" section)
-
-A detect the answer question set that asks students to calculate weights in a perceptron model.
-(See: "Applying the unit step function to a weighted sum for an AND gate" in "Single-layer perceptron" section)
-
-A multiple choice question set that asks students to calculate prediction error.
-(See: "Out-of-bag prediction error" in "Bagging" section)
-
-A matching question set that asks students to identify types of natural language processing.
-(See: "Natural language processing applications" in "Natural language processing" section)
-
-The following challenge activities from 96 auto-graded activities:
-
-"Model error"
-(See: "Model error" section)
-
-"Naive Bayes for spam detection"
-(See: "Naive Bayes" section")
-
-"Introduction to unsupervised learning"
-(See: "Introduction to unsupervised learning" section)
-
-"Building a classification tree using scikit-learn"
-(See: "Classification trees" section)
-
-The following Jupyter notebooks from 136 Jupyter notebooks:
-
-"Support vector machine classification in Python"
-(See: "Support vector machines" section)
-
-"DBSCAN in Python"
-(See: "Detecting outliers in DBSCAN" section")
-
-"Bootstrap method in Python"
-(See: "Bootstrap method" section)
-
-"Visualizing numerical and categorical features in Python"
-(See: "Visualizing data with multiple features" section)
-
-The following interactive applets:
-
-"Pivot table"
-(See: "Exploring data" section)
-
-"Discovering the mpg data: multiple linear regression"
-(See: "Multiple linear regression" section)
-
-"Visualizing clusters from the Old Faithful eruption data"
-(See: "k-means clustering" section)
-
-Instructor-created content
-Instructors are able to add their own content to customize a book for their courses. Adding custom content with images, question sets, and other resources creates a seamless experience for students to learn additional material in the context of their zyBook. More information on adding instructor-created content to a course can be found in the zyBooks Help Center.
-
-Challenge activities
-Challenge activities are algorithmic, auto-graded question sets often assigned as higher stakes homework for each section. Students get extensive practice with immediate feedback, while instructors save time on grading.
-
-Challenge activities are distributed throughout the zyBook so students learn both theory and practice, rather than simply solving problems without learning the underlying concepts. Activities can have a randomized single answer or multiple parts that are scaffolded to build on concepts as students answer each question correctly.
-
-The number of challenge activities in this zyBook can be found by clicking on the View Content Explorer link above the main Table of Contents.
-
-Labs
-Labs for this book are available at a modest additional cost. Instructors may add an evaluation copy or request one from a sales representative to review available labs. The number of labs in this zyBook can be found by clicking on the View Content Explorer link above the main Table of Contents. More detailed information on labs for this book can be seen by choosing from the drop down menu at the top of this About this zyBook window.
-
-Test bank
-Adopters have access to a test bank with questions for every chapter. Evaluation copies only include one chapter to avoid exposure of all questions. Test bank questions are organized per section, matching your zyBook's configuration, for easy discovery and test creation. Test questions can be exported as a Word doc or imported into an LMS. To learn how to create a test bank please refer to this help article.
 
 Previous releases
 September 2024	Intended for class use starting in Winter/Spring 2025
@@ -397,13 +323,37 @@ New tools:
 43 new Jupyter notebooks
 17 new interactive applets
 August 2022	Initial release
+~~~
+
+### zyLabs component
+
+~~~text
+Data Science Foundations with Python with zyLabs
+
+This zyBook contains material from 2 zyBook titles and has zyLabs enabled, see details for each below.
+
+zyBook title
+
+Overview
+
+Advanced zyLabs is a program assignment auto-grader currently supporting over 50 programming languages, including Python, Java, C, C++, R, HTML, JavaScript, React, and MySQL.
+~~~
 
 ## Additional Material Information
 
-### <Publisher-provided selection title>
-
-<Paste unmodified text here>
+- The publisher's supplied zyLabs overview identifies Data Science Foundations among titles with zyBooks-maintained labs (ZMLs). Individual lab maintenance labels were not verified.
+- The publisher states that adopters have access to test bank questions for every chapter, whereas evaluation copies include one chapter of questions. No test bank questions, lab assignment instructions, or supporting files were collected.
+- The publisher references a TOC mapping guide, but the supplied transcript does not include its URL or file. No local guide reference or release/version ID is inferred.
 
 ## Collection Notes
 
-<Collector observations, limitations, discrepancies, or missing information>
+- Authorized instructor evaluation copy collected 2026-12-20; the displayed evaluation title includes zyLabs and the publisher describes two component titles.
+- The local configuration label `evaluation-with-zylabs` identifies the combined evaluation copy, not the standard catalog configuration or an SNHU course adoption.
+- The main content component reports September 2025 and intended class use starting in Winter/Spring 2026. The supplied zyLabs component includes its overview but does not state a current lab release or separate intended adoption. The lab release is unverified; it is not inferred from the main content release or evaluation access date.
+- Evaluation ToC and second component metadata were supplied directly in chat; first component About this material was supplied in `Pasted text(1).txt`. The authenticated evaluation URL identifies the ToC and About dialog; its code is not a verified base catalog zyBook code. The exact component dropdown labels were not captured.
+- About this material excerpts preserve authors, contributor roles, current release notes, summary, description, and previous releases. Generic platform promotion, unrelated feature descriptions, and instructional/assessment content are omitted.
+- Public catalog description source: https://www.zybooks.com/catalog/data-science-foundations-python/; public catalog snapshot retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 2865773b742caf5429b65d1228970d732c10773751f7a853f4a38bf556aefd4e. Public HTML and the original pending draft are retained separately in `zyBooks-catalog-2026-12-20`.
+- Public catalog update label: Updated September 2025. This label is distinct from the verified September 2025 main content release.
+- The public ToC matches all 15 chapters and 99 numbered non-lab sections in the evaluation by locator, wording and order after whitespace normalization. The supplied evaluation retains an extra space after the colon in 4.8. The evaluation contains 35 additional numbered labs. These ToC observations do not establish identical underlying instructional content.
+- ToC preserves all supplied numbering, wording, ordering, and explicit lab markers. Public catalog may omit labs, practice problems, objectives, and other resources.
+- No course adoption, domain classification, persistent publisher base-book identifier, ISBN, or unverified guide metadata is inferred.

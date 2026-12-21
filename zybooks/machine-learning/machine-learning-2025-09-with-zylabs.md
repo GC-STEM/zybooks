@@ -1,38 +1,55 @@
 ---
 publisher: "zyBooks"
-domain: "<Domain>"
-title: "Machine Learning"
+domain: ""
+title: "Machine Learning with zyLabs"
 book_id: "machine-learning"
-configuration: "<Book configuration>"
-release: "<YYYY-MM>"
-intended_adoption: "<Intended adoption period>"
-retrieved: "<YYYY-MM-DD>"
+configuration: "evaluation-with-zylabs"
+release: "2025-09"
+intended_adoption: "Winter/Spring 2026"
+retrieved: "2026-12-20"
 sources:
   catalog: "https://www.zybooks.com/catalog/machine-learning/"
-  toc: "<URL>"
-  about: "<URL>"
-  toc_mapping_guide: "<URL>"
-applicable_courses:
-  - course_code: "<Course code>"
-    course_title: "<Course title>"
-custom_course_zybooks:
-  - course_code: "<Course code>"
-    course_title: "<Course title>"
-    zybook_title: "<Exact custom zyBook title>"
-    zybook_code: "<Publisher-assigned zyBook code>"
-    source_release: "<YYYY-MM>"
-    url: "<URL>"
+  toc: "https://learn.zybooks.com/zybook/BensonMachineLearnDec2026"
+  about: "https://learn.zybooks.com/zybook/BensonMachineLearnDec2026"
+  toc_mapping_guide: ""
+applicable_courses: []
+custom_course_zybooks: []
 toc_mapping_guide:
-    url: "<Source URL>"
-    file: "<Relative file path to original publisher-generated filename>"
-    previous_release: "<YYYY-MM>"
-    current_release: "<YYYY-MM>"
-    previous_version_id: "<Publisher-assigned version identifier>"
-    current_version_id: "<Publisher-assigned version identifier>"
+  url: ""
+  file: ""
+  previous_release: ""
+  current_release: ""
+  previous_version_id: ""
+  current_version_id: ""
 ---
+
+## Catalog Description
+
+### Catalog-card excerpt
+
+Machine Learning is the only interactive solution with integrated Jupyter Notebooks.
+
+### Book-page description
+
+#### Teach Machine Learning using the only interactive solution with integrated Jupyter Notebooks
+
+Machine Learning is the first complete, interactive introduction to the foundational algorithms and techniques for machine learning using Python.
+
+- Balances computational skills with conceptual and practical machine learning applications
+- Includes data preprocessing, supervised and unsupervised learning algorithms, decision trees, neural networks, ensemble methods, and model evaluation techniques
+- Embedded Jupyter Notebooks give students real-world practice with real datasets
+- Case studies apply machine learning methods to real data
+- Continuously updated with the latest advances in machine learning
+- Adopters have access to a test bank with over 300 questions
+- zyLabs users can add their own Jupyter Notebooks via custom content
+
+Data science is interactive; it requires coding and live investigations of data sets. To do all that within a digital zyBook is really powerful.” – Co-author Dr. Aimee Schwab-McCoy
+
+Dr. Schwab-McCoy explains the benefits of zyBooks for data science instructors and students:
 
 ## Table of Contents
 
+```text
 1. Introduction to Machine Learning
    1.1 Introduction to machine learning
    1.2 Feature and model types
@@ -151,9 +168,15 @@ toc_mapping_guide:
    13.4 Matrices
    13.5 Derivatives
    13.6 Probability
+```
 
 ## About this material
 
+The following excerpts are from the user-supplied evaluation copy. Component headings here are collector labels, not asserted publisher dropdown titles.
+
+### Machine Learning component
+
+~~~text
 Machine Learning with zyLabs
 This zyBook contains material from 2 zyBook titles and has zyLabs enabled, see details for each below.
 
@@ -163,7 +186,7 @@ Author	Aimee Schwab-McCoy / Senior Manager, Content Authoring, Data Science, Mat
 Key contributors	Chris Chan / MA in Mathematics / San Francisco State University
 Pamela Fellers / Content Author, Data Science and Statistics / PhD in Statistics / University of Nebraska–Lincoln
 Senior contributor	Heather Berrier / Content Author, Mathematics / PhD in Physics and Astronomy / University of California, Irvine
-Contributor	Zoe Fox / Associate Content Author, Data Science and Statistics / B.S. in Mathematics and Statistics / University of British Columbia
+Contributor	Zoe Fox / Associate Content Author, Data Science and Statistics / BS in Mathematics and Statistics / University of British Columbia
 Matt Rissler / PhD in Mathematics / University of Notre Dame
 Ayla Sánchez / Senior Content Author I, Data Science, Mathematics, and Statistics / PhD in Mathematics / Tufts University
 Current release
@@ -171,7 +194,6 @@ September 2025	Intended for class use starting in Winter/Spring 2026
 Updated Python version.
 
 Updates based on feedback.
-
 
 Please refer to the catalog page for the default section/chapter ordering.
 
@@ -182,91 +204,8 @@ Copyright © 2024, 2025 Zyante Inc. (zyBooks.com)
 Summary
 Machine Learning is an interactive overview of models, algorithms, and techniques in machine learning. Machine Learning covers algorithms for supervised and unsupervised learning, model evaluation, and data processing. Machine learning theory is balanced by practical applications using Python and Jupyter notebooks. Case studies explore real-world applications of machine learning methods and techniques.
 
-About zyBooks
-zyBooks provide interactive, online learning content that replaces a traditional textbook with less text and more action. Content is presented in small chunks and extraneous information is removed, helping to manage a student's cognitive load. This innovative pedagogy—supported by learning science and zyBooks' own research—can motivate students to learn more, improve their classroom preparedness, and earn higher grades.
-
-Students can read, apply concepts, do homework and labs, and access instructor-created content without leaving the zyBooks platform. Animations help students visualize concepts, and learning questions engage students and provide immediate answer-specific feedback. Many zyBooks also contain built-in, algorithmic challenge activities that can be assigned as practice or graded homework. Activities are auto-graded, and all student participation on in-book activities is recorded for instructor review and analysis.
-
-Instructors can customize their zyBooks to match their courses. Customizing includes rearranging sections, setting sections as optional, and adding instructor notes. This zyBook can also be combined with other zyBooks; contact sales@zybooks.com for information.
-
 Description
 Machine Learning balances theory and practice to provide a comprehensive, interactive overview of machine learning. The theoretical foundations of machine learning are taught via animations, applets, and learning questions. Sample Jupyter notebooks and coding exercises apply machine learning techniques to real datasets. Supervised learning methods covered include k-nearest neighbors, logistic regression, Gaussian naive Bayes, discriminant analysis, elastic net regression, support vector machines, decision trees, random forests, boosting, and bagging. Unsupervised techniques covered include k-means clustering, hierarchical clustering, principal components analysis, factor analysis, and multidimensional scaling. Neural networks and artificial intelligence are also introduced. Loss functions, model metrics, cross-validation techniques, and data processing provide students with tools to use machine learning effectively.
-
-Quick tour
-For a quick tour, check out:
-
-The table of contents, of course.
-
-The following animations from over 200 animations:
-
-Applying the k-nearest neighbors algorithm
-(See: "Applying the k-nearest neighbors algorithm" animation in "k-nearest neighbors" section)
-
-Model tuning
-(See: "Model tuning" animation in "Cross-validation for model selection" section)
-
-Convolutional neural network diagram
-(See: "Convolutional neural network diagram" animation in "Advanced neural networks" section)
-
-The following learning question sets from over 310 question sets:
-
-Machine learning workflow
-(See: "Machine learning workflow" question set in "Modeling workflow in scikit-learn" section)
-
-Support vector classifier
-(See: "Support vector classifier" question set in "Support vector classification" section)
-
-Training multilayer perceptrons
-(See: "Training multilayer perceptrons" question set in "Training neural networks" section)
-
-The following challenge activities from 76 auto-graded activities:
-
-Elastic net regression in Python
-(See: "Elastic net regression in Python" challenge activity in "Elastic net regression" section)
-
-Neural networks
-(See: "Neural networks" challenge activity in "Neural networks" section)
-
-k-means clustering in Python
-(See: "k-means clustering in Python" challenge activity in "k-means clustering" section)
-
-The following Jupyter notebooks from 125 Jupyter notebooks:
-
-Logistic regression using scikit-learn
-(See: "Logistic regression using scikit-learn" Jupyter notebook in "Logistic regression" section)
-
-Classification metrics using scikit-learn
-(See: "Classification metrics using scikit-learn" Jupyter notebook in "Classification metrics" section)
-
-Training models in Keras
-(See: "Training models in Keras" Jupyter notebook in "Deep learning with Keras" section)
-
-The following applets from 19 applets:
-
-Bias and variance for decision tree regressors vs. bagging regressors
-(See: "Bias and variance for decision tree regressors vs. bagging regressors" applet in "Bagging" section)
-
-Cross-validation using training/validation/testing splits
-(See: "Cross-validation using training/validation/testing splits" applet in "Cross-validation methods" section)
-
-Exploring affinity propagation hyperparameters
-(See: "Exploring affinity propagation hyperparameters" applet in "Other clustering methods" section)
-
-Instructor-created content
-Instructors can add their own content to customize a book for their courses. Adding custom content with images, question sets, and other resources creates a seamless experience for students to learn additional material in the context of their zyBook. More information on adding instructor-created content to a course can be found in the zyBooks Help Center.
-
-Challenge activities
-Challenge activities are algorithmic, auto-graded question sets often assigned as higher stakes homework for each section. Students get extensive practice with immediate feedback, while instructors save time on grading.
-
-Challenge activities are distributed throughout the zyBook so students learn both theory and practice, rather than simply solving problems without learning the underlying concepts. Activities can have a randomized single answer or multiple parts that are scaffolded to build on concepts as students answer each question correctly.
-
-The number of challenge activities in this zyBook can be found by clicking on the View Content Explorer link above the main Table of Contents.
-
-Labs
-Labs for this book are available at a modest additional cost. Instructors may add an evaluation copy or request one from a sales representative to review available labs. The number of labs in this zyBook can be found by clicking on the View Content Explorer link above the main Table of Contents. More detailed information on labs for this book can be seen by choosing from the drop down menu at the top of this About this zyBook window.
-
-Test bank
-Adopters have access to a test bank with questions for every chapter. Evaluation copies only include one chapter to avoid exposure of all questions. Test bank questions are organized per section, matching your zyBook's configuration, for easy discovery and test creation. Test questions can be exported as a Word doc or imported into an LMS. To learn how to create a test bank please refer to this help article.
 
 Previous releases
 March 2024	Intended for class use starting in Summer/Fall 2024
@@ -290,13 +229,44 @@ Case study: Classifying product reviews using RNNs
 Case study: Clustering NBA players
 Case study: Using PCA to transform nutrient intake
 Added 15 challenge activities.
+~~~
+
+### zyLabs component
+
+~~~text
+Machine Learning with zyLabs
+
+This zyBook contains material from 2 zyBook titles and has zyLabs enabled, see details for each below.
+
+zyBook title
+
+Current lab release
+
+September 2025
+Intended for class use starting in Winter/Spring 2026
+Updated version of Python.
+Updated test cases and all labs to 10 total points.
+
+Overview
+
+Advanced zyLabs is a program assignment auto-grader currently supporting over 50 programming languages, including Python, Java, C, C++, R, HTML, JavaScript, React, and MySQL.
+~~~
 
 ## Additional Material Information
 
-### <Publisher-provided selection title>
-
-<Paste unmodified text here>
+- The publisher's About this material identifies Machine Learning among titles with zyBooks-maintained labs (ZMLs). Individual lab maintenance labels were not verified.
+- The publisher states that adopters have access to test bank questions for every chapter, and evaluation copies include only one chapter of questions. No test bank questions, lab assignments, or supporting files were collected.
+- The publisher references a TOC mapping guide, but the supplied transcript does not include its URL or file. No guide link or release/version ID is inferred.
 
 ## Collection Notes
 
-<Collector observations, limitations, discrepancies, or missing information>
+- Authorized instructor evaluation copy collected 2026-12-20; the displayed evaluation title includes zyLabs and the publisher describes two component titles. The December 2026 evaluation code does not establish the publisher release date.
+- The local configuration label `evaluation-with-zylabs` identifies the combined evaluation copy, not the standard catalog configuration or an SNHU course adoption.
+- Both components report September 2025 and intended class use starting in Winter/Spring 2026. Main content release notes identify an updated Python version and updates based on feedback. Lab release notes identify an updated Python version, updated test cases, and all labs set to 10 total points.
+- Evaluation ToC and both About this material components were supplied directly in chat by the instructor; the authenticated evaluation page URL identifies both. The evaluation URL code is not a verified base catalog zyBook code. The exact component dropdown labels were not supplied; the second component describes Advanced zyLabs.
+- About this material excerpts preserve authors, contributor roles, release metadata, summary, description and previous release history. The lab release table is rendered as plain text. Generic platform promotion, unrelated feature descriptions, and instructional/assessment materials are omitted.
+- Public catalog description source: https://www.zybooks.com/catalog/machine-learning/; public catalog snapshot retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: ba8547608d9200abdd36ce6fab2eb0519eaedaa7493281274ba23e4ae5071d8d. Public HTML and the original pending draft are retained separately in `zyBooks-catalog-2026-12-20`.
+- Public catalog update label: Updated September 2025. This label is distinct from independently verified September 2025 evaluation component releases.
+- The public ToC contains all 13 chapter headings and 63 numbered non-lab titles with identical locators, wording and order in the evaluation. The evaluation contains 30 additional numbered lab titles. This establishes the documented ToC difference, not identical underlying instructional content.
+- ToC preserves supplied chapter and entry locators, titles, ordering and lab markers. The wording in 5.7 (`Cross-validation for selection hyperparameters`) and 12.6 (`Non-linear techniques using sci-kit learn`) is retained as supplied without correction.
+- No course adoption, domain classification, persistent publisher base-book identifier, ISBN, or unverified guide metadata is inferred. Public catalog may omit labs, practice problems, objectives, and other resources.

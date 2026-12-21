@@ -1,38 +1,48 @@
 ---
 publisher: "zyBooks"
-domain: "<Domain>"
-title: "Data Structures in Python"
+domain: ""
+title: "Data Structures in Python with zyLabs"
 book_id: "data-structures-in-python"
-configuration: "<Book configuration>"
-release: "<YYYY-MM>"
-intended_adoption: "<Intended adoption period>"
-retrieved: "<YYYY-MM-DD>"
+configuration: "evaluation-with-zylabs"
+release: "2026-09"
+intended_adoption: "Winter/Spring 2027"
+retrieved: "2026-12-20"
 sources:
   catalog: "https://www.zybooks.com/catalog/data-structures-in-python/"
-  toc: "<URL>"
-  about: "<URL>"
-  toc_mapping_guide: "<URL>"
-applicable_courses:
-  - course_code: "<Course code>"
-    course_title: "<Course title>"
-custom_course_zybooks:
-  - course_code: "<Course code>"
-    course_title: "<Course title>"
-    zybook_title: "<Exact custom zyBook title>"
-    zybook_code: "<Publisher-assigned zyBook code>"
-    source_release: "<YYYY-MM>"
-    url: "<URL>"
+  toc: "https://learn.zybooks.com/zybook/BensonDataStructures(Python)Dec2026"
+  about: "https://learn.zybooks.com/zybook/BensonDataStructures(Python)Dec2026"
+  toc_mapping_guide: ""
+applicable_courses: []
+custom_course_zybooks: []
 toc_mapping_guide:
-    url: "<Source URL>"
-    file: "<Relative file path to original publisher-generated filename>"
-    previous_release: "<YYYY-MM>"
-    current_release: "<YYYY-MM>"
-    previous_version_id: "<Publisher-assigned version identifier>"
-    current_version_id: "<Publisher-assigned version identifier>"
+  url: ""
+  file: ""
+  previous_release: ""
+  current_release: ""
+  previous_version_id: ""
+  current_version_id: ""
 ---
+
+## Catalog Description
+
+### Catalog-card excerpt
+
+Teach Python with this hands-on, interactive zyBook, the \#1 textbook for university intro courses, updated with Python for data science.
+
+### Book-page description
+
+#### Teach Data Structures in Python with this hands-on, interactive zyBook with customizable zyLabs
+
+Data Structures in Python is suitable for a first course in data structures and algorithms, especially common in the first two years of a computing major.
+
+- Introduces the basics of algorithms and data structures, including sorting, runtime complexity, lists, stacks, queues, hash tables, trees, and graphs
+- Packed with over 1,000 learning questions and animations to help students master the material
+- Python implementations of many data structures and algorithms are available throughout the book
+- Adopters have access to a test bank with questions for every chapter
 
 ## Table of Contents
 
+```text
 1. Introduction to Data Structures and Algorithms
    1.1 Data structures
    1.2 Introduction to algorithms
@@ -183,9 +193,15 @@ toc_mapping_guide:
    13.2 Quickselect
    13.3 Bucket sort
    13.4 Circular lists
+```
 
 ## About this material
 
+The following excerpts are from the user-supplied evaluation copy. Component headings here are collector labels, not asserted publisher dropdown titles.
+
+### Data Structures in Python component
+
+~~~text
 Data Structures in Python with zyLabs
 This zyBook contains material from 2 zyBook titles and has zyLabs enabled, see details for each below.
 
@@ -204,18 +220,10 @@ September 2026	Intended for class use starting Winter/Spring 2027
 
 Added five new challenge activities (CAs): BST: Height and insertion order, Graphs: Introduction, Topological sort, All pairs shortest path, and B-trees. Improved 16 other CAs. Updated CAs have greater randomization and/or improved user feedback.
 
-
 Copyright © 2026 Zyante Inc. (zyBooks.com)
 
 Summary
 This zyBook introduces the basics of algorithms and data structures, including sorting, runtime complexity, lists, stacks, queues, hash tables, trees, and graphs. The zyBook is suitable for a first course in data structures and algorithms, especially common in the first two years of a computing major.
-
-About zyBooks
-zyBooks provide interactive, online learning content that replaces a traditional textbook with less text and more action. Content is presented in small chunks and extraneous information is removed, helping to manage a student's cognitive load. This innovative pedagogy - supported by learning science and zyBooks' own research - can motivate students to learn more, improve their classroom preparedness, and earn higher grades.
-
-Students can read, apply concepts, do homework and labs, and access instructor-created content without leaving the zyBooks platform. Animations help students visualize concepts, and learning questions engage students and provide immediate answer-specific feedback. Many zyBooks also contain built-in, algorithmic challenge activities that can be assigned as practice or graded homework. Activities are auto-graded, and all student participation on in-book activities is recorded for instructor review and analysis.
-
-Instructors can customize their zyBooks to match their courses. Customizing includes rearranging sections, setting sections as optional, and adding instructor notes. This zyBook can also be combined with other zyBooks; contact sales@zybooks.com for information.
 
 Description
 Studying data structures and algorithms often represents a person's first study of the "science" of computing, beyond just programming. Mastery of these concepts is part of the foundation of the discipline of computing, leading to computing professionals as distinct from programmers.
@@ -224,68 +232,44 @@ Data structures is an extremely visual subject, forming an excellent match for t
 
 The content is maximally modular to enable configuration by instructors. Instructors can rearrange sections, set sections as optional, add instructor's notes to sections, and more. This zyBook can also be mixed-and-matched with others, such as with the Programming in C++, C, Java, or Python zyBooks; contact sales@zybooks.com for information.
 
-The material is built on the zyBooks platform. For help with the platform, email support@zybooks.com. For info on combining with other zyBooks or adopting, contact sales@zybooks.com. To view more zyBooks in computer science, electrical engineering, and other topics, see zybooks.com.
-
-Quick tour
-For a quick tour, check out:
-
-
-The table of contents, of course
-The following animations from over 190 animations:
-Animation showing the speed of linear search versus binary search.
-(See: "Speed of linear search versus binary search" animation in "Binary search" section)
-Animation showing removal from a hash table using linear probing.
-(See: "Removal with linear probing" animation in "Linear probing" section)
-Animation showing removal of a BST internal node with two children.
-(See: "BST remove: Removing internal node with two children" animation in "BST: Removal" section)
-Animation showing right rotation algorithm for a Red-black tree.
-(See: "Rotate right algorithm" animation in "Red-black tree: Rotations" section)
-Animation showing Kruskal's minimum spanning tree graph algorithm.
-(See: "Minimum spanning tree algorithm" animation in "Minimum spanning tree" section)
-Animation showing 2-3-4 tree split algorithm.
-(See: "2-3-4 tree split operation" animation in "2-3-4 tree: Insertion" section)
-The following learning question sets from over 390 question sets:
-A short answer question set that asks students about searching and removing in a hash table using quadratic probing.
-(See: "Hash table with quadratic probing: search and remove" question set in "Quadratic probing" section)
-A short answer question set that asks students about double rotations in an AVL tree.
-(See: "Double rotation" question set in "AVL insertions" section)
-Multiple choice question set that asks students to interpret weighted graphs representing interactions between coworkers.
-(See: "Weighted graphs" question set in "Weighted graphs" section)
-The following challenge activities from 55+ auto-graded activities with 215+ steps:
-A challenge activity in which students determine steps in the merge sort algorithm.
-(See: "Merge sort" challenge activity in "Merge sort" section)
-A challenge activity in which students work with the array form of a binary heap.
-(See: "Heaps using arrays" challenge activity in "Heaps using arrays" section)
-A challenge activity in which students examine how a breadth-first search traverses a graph.
-(See: "Breadth-first search" challenge activity in "Graphs: Breadth-first search" section)
-Instructor-created content
-Instructors are able to add their own content to customize a book for their courses. Adding custom content with images, question sets, and other resources creates a seamless experience for students to learn additional material in the context of their zyBook. More information on adding instructor-created content to a course can be found in the zyBooks Help Center.
-
-Challenge activities
-Challenge activities are algorithmic, auto-graded question sets often assigned as higher stakes homework for each section. Students get extensive practice with immediate feedback, while instructors save time on grading.
-
-Challenge activities are distributed throughout the zyBook so students learn both theory and practice, rather than simply solving problems without learning the underlying concepts. Activities can have a randomized single answer or multiple parts that are scaffolded to build on concepts as students answer each question correctly.
-
-The number of challenge activities in this zyBook can be found by clicking on the View Content Explorer link above the main Table of Contents.
-
-Labs available
-Labs for this book are available at a modest additional cost. Instructors may add an evaluation copy or request one from a sales representative to review available labs. The number of labs in this zyBook can be found by clicking on the View Content Explorer link above the main Table of Contents. More detailed information on labs for this book can be seen by choosing from the drop down menu at the top of this About this zyBook window.
-
-Test bank available
-Adopters have access to a test bank with questions for every chapter. Evaluation copies only include one chapter to avoid exposure of all questions. Test bank questions are organized per section, matching your zyBook's configuration, for easy discovery and test creation. Test questions can be exported as a Word doc or imported into an LMS. To learn how to create a test bank, please refer to the zyBooks Help Center.
-
 Previous releases
 February 2026
 Added six new challenge activities (CAs) and improved various other CAs in chapters 3 - 8, 12, and 13. Updated CAs have greater randomization and/or improved user feedback.
 
 February 2025	Initial release
+~~~
+
+### zyLabs component
+
+~~~text
+Data Structures in Python with zyLabs
+
+This zyBook contains material from 2 zyBook titles and has zyLabs enabled, see details for each below.
+
+zyBook title
+
+Overview
+
+Advanced zyLabs is a program assignment auto-grader currently supporting over 50 programming languages, including Python, Java, C, C++, R, HTML, JavaScript, React, and MySQL.
+~~~
 
 ## Additional Material Information
 
-### <Publisher-provided selection title>
-
-<Paste unmodified text here>
+- The publisher's supplied zyLabs overview identifies Data Structures in Python among titles with zyBooks-maintained labs (ZMLs). Individual lab maintenance labels were not verified.
+- The publisher states that adopters have access to test bank questions for every chapter, whereas evaluation copies include one chapter of questions. No test bank questions, lab assignment instructions, or supporting files were collected.
+- The publisher references a TOC mapping guide, but the supplied transcript does not include its URL or file. No guide link or release/version ID is inferred.
 
 ## Collection Notes
 
-<Collector observations, limitations, discrepancies, or missing information>
+- Authorized instructor evaluation copy collected 2026-12-20; the displayed evaluation title includes zyLabs and the publisher describes two component titles.
+- The local configuration label `evaluation-with-zylabs` identifies the combined evaluation copy, not the standard catalog configuration or an SNHU course adoption.
+- The main content component reports September 2026 and intended class use starting Winter/Spring 2027. The supplied zyLabs component includes the overview but does not state a current lab release or separate intended adoption. The lab release is unverified, not inferred from the main content release or evaluation access date.
+- Evaluation ToC and both About this material components were supplied directly in chat by the instructor; the same authenticated evaluation page URL identifies both. The evaluation URL code is not a verified base catalog zyBook code. Exact component dropdown labels were not captured; the second component describes Advanced zyLabs.
+- About this material excerpts preserve author/contributor metadata, current release, summary, description, and previous releases. Generic platform promotion and instructional/assessment content are omitted.
+- Public catalog description source: https://www.zybooks.com/catalog/data-structures-in-python/; public catalog snapshot retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: c913d7debb8d41b436b9b5b93b226b16defbfcc879317e5ed9aeb40c997b77d1. Public HTML and the original pending draft are retained separately in `zyBooks-catalog-2026-12-20`.
+- Public catalog update label: Updated March 2026. This is distinct from the verified September 2026 main content release.
+- Identical catalog-card excerpt also associated with programming-in-python-3, the-r-book; verify publisher association before use.
+- Integration review: The catalog-card excerpt is identical to one or more other titles; verify its association against the publisher before use. Original excerpt retained as collected.
+- The public and evaluation ToCs match all 13 chapter headings and 112 numbered non-lab sections by locator, wording and order, except for capitalization of 1.2 (Introduction to Algorithms / Introduction to algorithms), 2.1 (Searching and Algorithms / Searching and algorithms), 5.9 (Python queue class / Python Queue class), and straight versus typographic apostrophes in 10.10 and 10.11. The evaluation contains 13 additional numbered labs. These ToC observations do not establish identical underlying instructional content.
+- ToC preserves supplied locators, titles, ordering and lab markers. Public catalog may omit labs, practice problems, objectives, and other resources.
+- No subject domain, course adoption, persistent publisher base-book identifier, ISBN, local supporting-file reference, or unverified guide metadata is inferred.

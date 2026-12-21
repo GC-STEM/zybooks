@@ -6,12 +6,21 @@ import json
 import subprocess
 from dataclasses import asdict
 from pathlib import Path
+from typing import TypedDict
 
 from check_inventory import audit_repository
 from common import ROOT, report_path
 
 
-def build(root: Path) -> dict:
+class InventoryExport(TypedDict):
+    format: str
+    source_commit: str | None
+    notes: list[str]
+    counts: dict[str, int]
+    inventories: list[dict[str, object]]
+
+
+def build(root: Path) -> InventoryExport:
     audit = audit_repository(root)
     if audit.failed():
         raise ValueError("Inventory has validation errors; run check_inventory.py first.")

@@ -1,40 +1,50 @@
 ---
 publisher: "zyBooks"
-domain: "Computer Science"
+domain: ""
 title: "Programming in Python 3 with zyLabs"
 book_id: "programming-in-python-3"
-configuration: "with-zylabs"
+configuration: "evaluation-with-zylabs"
 release: "2026-09"
 intended_adoption: "Winter/Spring 2027"
-retrieved: "2026-12-19"
+retrieved: "2026-12-20"
 sources:
   catalog: "https://www.zybooks.com/catalog/programming-in-python-3/"
-  toc: ""
-  about: ""
-  toc_mapping_guide: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxuW1DmvXSOKQ9JidXbVDojlAKCYTGOXPe9kvcXXE91GUvLKufUpQgVvCXi3AaX1TExfXQ-fyj0XT7/pubhtml?gid=82081990&single=true&range=A:E&gridlines=false"
-applicable_courses:
-  - course_code: "IT-140"
-    course_title: "Introduction to Scripting"
-custom_course_zybooks:
-  - course_code: "IT-140"
-    course_title: "Introduction to Scripting"
-    zybook_title: "IT140: Introduction to Scripting"
-    zybook_code: ""
-    source_release: ""
-    url: ""
+  toc: "https://learn.zybooks.com/zybook/BensonPython3Dec2026"
+  about: "https://learn.zybooks.com/zybook/BensonPython3Dec2026"
+  toc_mapping_guide: ""
+applicable_courses: []
+custom_course_zybooks: []
 toc_mapping_guide:
-  url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxuW1DmvXSOKQ9JidXbVDojlAKCYTGOXPe9kvcXXE91GUvLKufUpQgVvCXi3AaX1TExfXQ-fyj0XT7/pubhtml?gid=82081990&single=true&range=A:E&gridlines=false"
-  file: "TOC comparisons (Sept 2026) - Prog in Python 3.csv"
-  previous_release: "2025-08"
-  current_release: "2026-09"
-  previous_version_id: "ProgramminginPython3R72"
-  current_version_id: "ProgramminginPython3R73"
+  url: ""
+  file: ""
+  previous_release: ""
+  current_release: ""
+  previous_version_id: ""
+  current_version_id: ""
 ---
 
-# Programming in Python 3 with zyLabs
+## Catalog Description
+
+### Catalog-card excerpt
+
+Teach Python with this hands-on, interactive zyBook, the \#1 textbook for university intro courses, updated with Python for data science.
+
+### Book-page description
+
+#### Teach Python with this hands-on, interactive zyBook with zyLabs
+
+Programming in Python 3 is a comprehensive introduction to the principles and practice of Python programming, based on the latest standards.
+
+- Covers foundational constructs, like branches, loops, and functions, and advanced topics, like inheritance, exceptions, and plotting
+- Packed with over 600 interactive coding exercises and learning activities to help students master the material
+- Customizable so instructors can reorganize, edit, and add their own learning content
+- Updated with an in-depth chapter on using Python for data science, complete with Jupyter Notebook integration
+- Adopters have access to a test bank with nearly 600 questions
+- New AI Chapter includes essential Artificial Intelligence concepts, an overview of current AI applications, and participation activities
 
 ## Table of Contents
 
+~~~text
 1. Introduction to Python
    1.1 Programming (general)
    1.2 Programming using Python
@@ -562,9 +572,15 @@ toc_mapping_guide:
 31. Additional Labs: Recursion
    31.1 LAB: Drawing an upside down triangle
    31.2 LAB: Reverse a string
+~~~
 
 ## About this material
 
+The following excerpts are from the user-supplied evaluation copy. Component headings here are collector labels, not asserted publisher dropdown titles.
+
+### Programming in Python 3 component
+
+~~~text
 Programming in Python 3 with zyLabs
 This zyBook contains material from 2 zyBook titles and has zyLabs enabled, see details for each below.
 
@@ -601,74 +617,14 @@ Added Learning Objectives to all sections.
 Functions are objects
 Sorting lists
 Copyright © 2014-2016, 2018-2027 Zyante Inc. (zyBooks.com)
+~~~
 
+~~~text
 Summary
 An online introduction to both the principles and the practice of programming, in the increasingly popular Python language. Uses extensive interactivity (animations, learning questions, tools), and challenge programming exercises (homework). A web-based programming environment gives immediate access to the Python interpreter; no downloads required. Replaces traditional textbooks.
+~~~
 
-About zyBooks
-zyBooks provide interactive, online learning content that replaces a traditional textbook with less text and more action. Content is presented in small chunks and extraneous information is removed, helping to manage a student's cognitive load. This innovative pedagogy—supported by learning science and zyBooks' own research—can motivate students to learn more, improve their classroom preparedness, and earn higher grades.
-
-Students can read, apply concepts, do homework and labs, and access instructor-created content without leaving the zyBooks platform. Animations help students visualize concepts, and learning questions engage students and provide immediate answer-specific feedback. Many zyBooks also contain built-in, algorithmic challenge activities that can be assigned as practice or graded homework. Activities are auto-graded, and all student participation on in-book activities is recorded for instructor review and analysis.
-
-Instructors can customize their zyBooks to match their courses. Customizing includes rearranging sections, setting sections as optional, and adding instructor notes. This zyBook can also be combined with other zyBooks; contact sales@zybooks.com for information.
-
-Description
-This zyBook teaches programming, using Python, entirely via the web, in a unique interactive way: Animations make challenging concepts clear, learning questions engage students, tools develop intuition and skill, web-based programming windows allow practice, and web-based challenge activities allow demonstration of skill. Many free websites teach Python, but don't teach programming principles as thoroughly, nor engage students with the same level of interactivity. Many free books teach programming principles using Python, but aren't updated or supported to the same extent. See zybooks.com for more on the zyBook "less-text more-action" approach.
-
-Students get extensive programming practice via the auto-graded challenge exercises, with immediate feedback. Instructors save huge amounts of homework grading time.
-
-The content is maximally modular to enable configuration by instructors. Email sales@zybooks.com for information on a configuration suitable for high-schools or general-education college students.
-
-In addition to basic programming constructs (branches, loops, functions), the zyBook includes thorough coverage of strings, lists, dictionaries, classes, modules, files, inheritance, recursion, and exceptions. The material also includes a chapter on MATLAB®-like plotting using matplotlib and an introduction to the numpy package.
-
-This material teaches key programming concepts, using Python 3.10+. In contrast, Python language details and reference material can be found in other books and online at http://www.python.org. There have been multiple revisions of the original Python implementation since 1994.
-
-Available for a modest extra cost is zyLabs, a program submission and auto-grading system. zyLabs is unique due to: (1) the exceptional ease with which instructors can create new assignments and test cases just by selecting options and completing simple forms (no scripting, no software installation), (2) full integration into a zyBook, avoiding external tool complexity hurdles for students and instructors, and (3) an option to program directly in a coding window in the zyBook, enabling postponing of IDE usage until later in a term (or for beginner classes, bypassing an IDE entirely). Student learning and motivation are increased via immediate correctness feedback and ability to resubmit. (Instructors: Sample zyLab assignments are available to help you get started. Contact your account executive for more info on zyLabs).
-
-Quick tour
-For a quick tour, check out:
-
-
-The table of contents, of course
-The following animations from over 150 animations:
-Animation showing how variables are assigned with values.
-(See: "Variables and assignments" animation in "Variables and assignments" section)
-Animation showing how to iterate over a container using a for loop.
-(See: "Iterating over a list using a for loop" animation in "For loops" section)
-Animation showing how a module is imported.
-(See: "Importing a module" animation in "Modules" section)
-The following learning question sets from over 1100 questions:
-A detect the answer question set that asks students about common syntax errors.
-(See: "Common syntax errors" question set in "Errors" section)
-A short answer question set that asks students about modifying sets.
-(See: "Modifying sets" question set in "Set basics" section)
-A multiple choice question set that asks students about splitting strings...
-(See: "String split method" question set in "Splitting and joining strings" section)
-The following challenge activities from over 175 auto-graded activities:
-A highly-randomized challenge activity in which students provide the appropriate if-else statements involving logical and relational operators.
-(See: "Detecting ranges using logical operators" challenge activity in "Detecting ranges using logical operators" section)
-A challenge activity in which students determine the output of a function with branches and loops.
-(See: "Output of functions with branches/loops" challenge activity in "Functions with branches/loops" section)
-A highly-randomized challenge activity in which students define a class constructor.
-(See: "Class constructors" challenge activity in "Class constructors" section)
-Instructor-created content
-Instructors are able to add their own content to customize a book for their courses. Adding custom content with images, question sets, and other resources creates a seamless experience for students to learn additional material in the context of their zyBook. More information on adding instructor-created content to a course can be found in the zyBooks Help Center.
-
-Challenge activities
-Challenge activities are algorithmic, auto-graded question sets often assigned as higher stakes homework for each section. Students get extensive practice with immediate feedback, while instructors save time on grading.
-
-Challenge activities are distributed throughout the zyBook so students learn both theory and practice, rather than simply solving problems without learning the underlying concepts. Activities can have a randomized single answer or multiple parts that are scaffolded to build on concepts as students answer each question correctly.
-
-This zyBook also includes highly-randomized challenge activities designed to assess students' mastery by presenting diverse problems for the same learning objective. The level of randomization and coverage of learning objectives varies across chapters and topics. These activities allow students to practice different variations of problems, with randomizations that alter the solutions significantly or cosmetically, and the test cases when applicable while maintaining a scaffolded approach to learning. These challenge activities can be used for various assessment types, such as homework, exams, quizzes, and practice.
-
-The number of challenge activities in this zyBook can be found by clicking on the View Content Explorer link above the main Table of Contents.
-
-Labs
-Labs for this book are available at a modest additional cost. Instructors may add an evaluation copy or request one from a sales representative to review available labs. The number of labs in this zyBook can be found by clicking on the View Content Explorer link above the main Table of Contents. More detailed information on labs for this book can be seen by choosing from the drop down menu at the top of this About this material window.
-
-Test bank
-Adopters have access to a test bank with nearly 600 questions. Evaluation copies only include one chapter to avoid exposure of all questions. Test bank questions are organized per section, matching your zyBook's configuration, for easy discovery and test creation. Test questions can be exported as a Word doc or imported into an LMS. To learn how to create a test bank please refer to this help article.
-
+~~~text
 Previous releases
 September 2025	Intended for class use starting January 2026
 Class books built after March 2026 will receive a new section, "Using AI in coding"
@@ -821,17 +777,56 @@ August 2016	New section on Standard library; Modules section split into Module b
 March 2016	Refinement of various question sets; updated challenge label for trace code activities.
 December 2015	New trace code activities in the following sections: Output, Objects and variables, Assignments
 March 2015	New chapter on plotting; refinement of various question sets.
+~~~
+
+## Additional Material Information
+
+### zyLabs component (collector label)
+
+~~~text
+Programming in Python 3 with zyLabs
+This zyBook contains material from 2 zyBook titles and has zyLabs enabled, see details for each below.
+
+zyBook title
+Current release
+September 2026	Intended for class use starting Winter/Spring 2027
+Maintenance updates
+
+
+Copyright © 2016-2025 Zyante Inc. (zyBooks.com)
+
+Overview
+Advanced zyLabs is a program assignment auto-grader currently supporting over 50 programming languages, including Python, Java, C, C++, R, HTML, JavaScript, React, and MySQL.
+
+Create your own or use our labs
+The price of zyLabs is for the auto-grading system. zyBooks provides example labs at no extra cost.
+
+One large program (OLP)—Some labs are suitable for traditional one large program (OLP) weekly assignments, each consisting of the large program labeled with an asterisk (*) and "Program," and some smaller warm-up labs labeled "Warm up." Instructors should treat those as their own programs, being very familiar with each, and ready to answer questions that new learners have (learning programming is hard!).
+
+Previous releases
+September 2025	Modified lab test cases to ignore trailing newlines
+March 2025	3 new training labs
+4 updated training labs
+
+4 OLP Advanced labs with updated instructions
+
+September 2024	New chapter: Coding Practice Problems with 63 new practice labs (for adoptions with Python zyBooks only)
+8 OLP Advanced labs with updated instructions:
+
+March 2024	14 updated labs
+~~~
 
 ## Collection Notes
 
-- The Table of Contents and About this material text were collected manually from the zyBooks platform.
-- This zyBook configuration includes material from two zyBook titles and has zyLabs enabled.
-- The publisher-generated ToC mapping guide is retained as a separate CSV file under its original filename.
-- Release date discrepancy: The ToC mapping guide identifies the previous release as August 2025, whereas About this material identifies it as September 2025. Both source values have been preserved pending clarification.
-- The ToC mapping guide does not include individual zyLabs or coding practice problems.
-- The CSV export may not preserve publisher-applied formatting, including color-coded indicators of content changes.
-- Chapter and section numbers are release- and configuration-specific locators, not persistent content identifiers.
-- The collected ToC includes chapter, section, lab, and practice problem titles but does not comprehensively include subsection titles, section learning objectives, or individual activity descriptions.
-- Applicable course associations are preliminary and do not imply adoption or validated mastery statement alignment.
-- Custom course zyBook release and publisher-assigned identifier have not been verified.
-- Domain and book ID are locally assigned metadata.
+- Authorized instructor evaluation copy collected 2026-12-20; the displayed evaluation title includes zyLabs and the publisher describes two component titles.
+- The local configuration label `evaluation-with-zylabs` identifies the combined evaluation copy, not the standard catalog configuration or an SNHU course adoption.
+- Both components report September 2026 and intended class use starting Winter/Spring 2027. The exact second dropdown label was not captured; the supplied overview describes Advanced zyLabs.
+- Evaluation ToC and About this material were supplied by the instructor; the same authenticated evaluation page URL identifies the ToC and About dialog. The evaluation URL code is not a verified base catalog zyBook code.
+- Source transcripts: `Pasted text.txt` (About this material) and `Pasted text (2).txt` (Table of Contents); second component metadata supplied separately in chat.
+- About this material excerpts retain author, current release, summary, release history, and relevant lab-marker metadata; generic platform promotion, unrelated feature descriptions, and instructional/assessment materials are not reproduced.
+- Public catalog description source: https://www.zybooks.com/catalog/programming-in-python-3/; public catalog snapshot retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: db774afc15e0f00dac5640e95ca66f795c683f09623178b1780270491ab2bd6a. Public HTML retained separately in `zyBooks-catalog-2026-12-20/html/`.
+- Public catalog update label: Updated March 2026. This label is distinct from the verified September 2026 evaluation component releases.
+- Integration review: The catalog-card excerpt is identical to one or more other titles; verify its association against the publisher before use. Original excerpt retained as collected.
+- The separate public-catalog ToC draft remains withheld because it repeats locator 3.2 and has a numbering gap before 3.11. The evaluation copy instead identifies 3.3 List basics and 3.10 Binary numbers; its different release/configuration does not establish correct numbering for the public snapshot.
+- ToC preserves all supplied chapter and entry locators, titles, ordering, and markers. `LAB*:` is classified as a lab with the asterisk retained; other explicit markers remain unchanged.
+- No course adoption, domain classification, or persistent publisher base-book identifier is inferred. The referenced TOC mapping guide, original source exports, ISBN, and exact component dropdown labels were not supplied; no supporting-file references or guide metadata are fabricated.

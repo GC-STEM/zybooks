@@ -1,0 +1,1371 @@
+{
+  "schema_version": "1.0.0",
+  "publisher": "zyBooks",
+  "catalog_type": "standard",
+  "retrieved": "2026-12-20",
+  "source_url": "https://www.zybooks.com/catalog/",
+  "books": [
+    {
+      "book_id": "ai-essentials",
+      "title": "AI Essentials",
+      "publisher_zybook_code": null,
+      "description": "#### Foundational AI concepts for all\n\n##### This title is intended for general education AI literacy courses.\n\n- Establish a strong foundation for using AI tools in the classroom and in professional settings\n- Develop a basic understanding of how AI tools work\n- Learn how to use tools both effectively and ethically\n- Applicable to all disciplines\n- Customize to your course\n\nStudents from all disciplines will access conceptual overviews of how large language models (LLMs), generative AI, and agentic AI systems work, along with an introduction to prompt engineering and techniques for evaluating and reducing hallucinations. Students will learn about ethical issues like bias and fairness, how AI is used in industries and everyday life, and how to use AI responsibly in the workforce and the classroom.\n\n###### Looking for AI with Python coding? [Check out our Artificial Intelligence zyBook with zyLabs](https://www.zybooks.com/catalog/artificial-intelligence/)",
+      "subjects": [],
+      "authors": [],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Published November 2026",
+      "source_url": "https://www.zybooks.com/catalog/ai-essentials/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 29ade7cd3241c7c0bf7a172eb34312a87ae834ccd3ae345fbdd6e4fc49d589d6. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). No explicit visible author section collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Public collector status: toc_review_required (compact 7.1 locator and unnumbered future-content notice/topics). Original public draft retained in the separate capture set. Active collected inventory: zybooks/ai-essentials/ai-essentials-2026-11-evaluation.md. Authorized December 2026 evaluation copy: AI Essentials; configuration evaluation; November 2026 early preview release. Evaluation ToC and About source: https://learn.zybooks.com/zybook/BensonAIEssentialsDec2026. Future content announced for March 2027 remains unverified and is not part of the evaluation ToC. Public catalog release/configuration remain unverified; intended adoption not stated."
+    },
+    {
+      "book_id": "algebra",
+      "title": "Algebra",
+      "publisher_zybook_code": null,
+      "description": "#### What you’ll find in this zyBook:\n\n##### More action with less text\n\n- Exceptionally interactive introduction to college-level Algebra\n- Numerous animations and interactive question sets\n- Seamlessly integrated auto-generated and auto-graded challenge activities\n\n#### The zyBooks Approach\n\n##### Less text doesn’t mean less learning\n\nProvides an exceptionally interactive introduction to algebra, with hundreds of embedded learning questions, animations, and built-in, auto-generated/auto-graded challenge activities. Animations make challenging concepts clear, learning questions engage students, and challenge activities allow practice and demonstration of skill. This zyBook is well suited for a first course in college algebra, and serves as a replacement for a traditional textbook and homework system.\n\nThe challenge activities include homework-appropriate challenges like simplifying expressions using the laws of exponents, polynomial division, dividing rational expressions, etc. The zyBook integrates the challenge activities throughout the learning content, so students learn both theory and practice. The challenge activities provide a form of adaptivity, initially presenting basic problem versions, and building to harder problems as the student correctly solves problems.",
+      "subjects": [],
+      "authors": [],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2024",
+      "source_url": "https://www.zybooks.com/catalog/algebra/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 3c054830d509586ffa3bf95f3692660c3edaed52f540277b7ef7e81c60a7e835. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). No explicit visible author section collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/algebra/algebra.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "ap-computer-science-a-java",
+      "title": "AP Computer Science A (Java)",
+      "publisher_zybook_code": null,
+      "description": "#### Teach Java with this hands-on, interactive zyBook\n\nAP Computer Science A (Java) is an introduction to programming foundations and Java, based on the AP curriculum and exam.\n\n- Auto-graded challenge activities using an integrated programming environment\n- Packed with over 600 interactive coding exercises and learning activities to help students master the material\n- Dozens of problems for practicing APCSA exam questions\n- Configurable sections support early/late introduction to methods and objects\n- Additional material includes engineering examples and Javadocs\n- Adopters have access to a test bank with questions for every chapter",
+      "subjects": [],
+      "authors": [
+        "Roman Lysecky",
+        "Adrian Lizarraga"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated May 2023",
+      "source_url": "https://www.zybooks.com/catalog/ap-computer-science-a-java/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: cdf6fb7a6f7c30c507ea2fe007be8e3c5aac61447bbb80ead92f8a43a5bfb80b. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/ap-computer-science-a-java/ap-computer-science-a-java.md. Public collector status: toc_review_required. Source displays duplicate chapter 4 (Loops and Data Types), duplicate 4.1–4.11, and no chapter 3. Best-effort provisional numbering assumes chapter 3 Loops and sections 3.1–3.12; Data Types and later chapter numbering remain unchanged. Original public HTML and draft retained separately. Verify all affected locators and the chapter sequence before confirmed mapping. No verified platform release or adoption."
+    },
+    {
+      "book_id": "ap-computer-science-principles",
+      "title": "AP Computer Science Principles",
+      "publisher_zybook_code": null,
+      "description": "#### Teach a hands-on, interactive introduction to foundational programming concepts\n\nAP Computer Science Principles aligns with the College Board AP Computer Science Principles curriculum.\n\n- AP Computer Science Principles’ big ideas include Creativity, Abstraction, Data and Information, Algorithms, Programming, The Internet, and Global Impact\n- Real insights, experiences, and practical skills relating to the exciting world of computing technology\n- Initially uses flowcharts to teach basic programming concepts including variables, data types, assignment statements, arithmetic operations, decisions, loops, arrays, and functions, while teaching coding for each concept.\n- Uses a new, ultra-simple programming language, Coral, featuring a unified flowchart and code version\n- Coral allows easy conversion to most programming languages, including C++, Java, Python, and C\n- Adopters have access to a test bank with over 500 questions",
+      "subjects": [],
+      "authors": [],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated May 2025",
+      "source_url": "https://www.zybooks.com/catalog/ap-computer-science-principles/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: afe287349817c15d4a5ff050de24c1356315adc8eed43622b39a914d2dc82194. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). No explicit visible author section collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/ap-computer-science-principles/ap-computer-science-principles.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "applied-statistics-and-probability-for-engineers-7e",
+      "title": "Applied Statistics and Probability for Engineers (7e)",
+      "publisher_zybook_code": null,
+      "description": "#### The interactive zyBooks version of a classic introduction to statistics and probability for engineers\n\nThe Applied Statistics and Probability for Engineers zyVersion offers the complete contents of the 7th edition of this popular textbook, plus engages students with new interactive animations, questions, and activities; interactive distribution calculators; and over 100 solution walk-through videos.\n\n- Students learn how the material will be relevant in their careers through realistic examples and problem sets\n- Assignable and trackable reading and problems help incentivize student interaction with the content\n- Includes over 600 interactive learning questions, 60 interactive animations, 3 distribution calculators and a probability distribution graph generator\n- More than 190 Challenge Activites (“auto-graded homework problems”) provide algorithmic, auto-graded versions of the end-of-chapter problems in the original text\n- Includes 500 test bank questions that instructors can use in Word or their LMS\n\n###### A practical approach to probability and statistics that focuses on real-world engineering applications, providing context, engagement and motivation for students.",
+      "subjects": [],
+      "authors": [
+        "Douglas C. Montgomery, PhD",
+        "George C. Runger, PhD"
+      ],
+      "edition": "7e",
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2026",
+      "source_url": "https://www.zybooks.com/catalog/applied-statistics-and-probability-for-engineers-7e/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 94e94a540f05d79bfe9d66271e13692a92a4a4cb052e9310481111947bbd89a7. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). The catalog-card excerpt is identical to one or more other titles; verify its association against the publisher before use. Edition is the explicit publisher-displayed title suffix. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Public collector status: toc_review_required (missing 2.1, no numbered entries for chapters 17–18, unnumbered resource titles, duplicate catalog-card excerpt). Original public draft retained in the separate capture set. Active collected inventory: zybooks/applied-statistics-and-probability-for-engineers-7e/applied-statistics-and-probability-for-engineers-7e-2026-03-evaluation.md. Authorized December 2026 evaluation copy: Applied Statistics and Probability for Engineers; configuration evaluation; March 2026 release, intended class use starting Summer 2026; zyVersion based on the seventh print edition. Evaluation ToC and About source: https://learn.zybooks.com/zybook/BensonAppliedStatsandProbEng(nonprog)Dec2026. Public detailed ToC with 110 third-level subsections and 16 unnumbered resources preserved separately within the inventory; evaluation locators not inferred from that reference. Public catalog release/configuration and actual SNHU adoption remain unverified. TOC mapping guide referenced; URL/file not supplied."
+    },
+    {
+      "book_id": "applied-statistics-with-data-analytics-python",
+      "title": "Applied Statistics with Data Analytics (Python)",
+      "publisher_zybook_code": null,
+      "description": "#### Teach applied statistics through a powerful interactive approach that includes programming using Jupyter Notebooks\n\nApplied Statistics with Data Analytics (Python) focuses on statistical concepts and techniques used in data analysis. Important Python libraries are introduced to visualize data, perform statistical inference, and make predictions.\n\n- Packed with interactive animations, questions, and learning activities to help students master the material\n- Covers elementary statistical concepts, modeling relationships between two or more variables, and advanced topics such as time series and Monte-Carlo methods\n- Data analytics and data mining techniques such as logistic regression, clustering, and decision trees are also covered\n- Built-in Python environment and Jupyter Notebooks allow students to experiment with real-world data sets\n- Adopters have access to a test bank with over 400 questions\n- zyLabs users can add their own Jupyter Notebooks via custom content",
+      "subjects": [],
+      "authors": [],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2023",
+      "source_url": "https://www.zybooks.com/catalog/applied-statistics-with-data-analytics-python/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 5019e38591e224484003b3d2e94b6000a3440eb1cda68183ce0817e57fbf1535. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). No explicit visible author section collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Public collector status: toc_review_required. Source has duplicate and orphan locators 14.1–14.3 in chapter 24; user-authorized provisional numbering assumed 24.1–24.3 for the three distribution tables, retaining the original chapter 14 entries. Original public HTML and draft retained separately. The authorized evaluation ToC confirms 24.1–24.3; this verifies the evaluation locators, not correction of the public HTML. Active collected inventory: zybooks/applied-statistics-with-data-analytics-python/applied-statistics-with-data-analytics-python-2026-03-with-zylabs.md. Authorized December 2026 evaluation copy: Applied Statistics with Data Analytics (Python) and zyLabs; configuration evaluation-with-zylabs; both components report March 2026 and intended class use starting Summer/Fall 2026. Evaluation ToC and About source: https://learn.zybooks.com/zybook/BensonAppliedStatistics(Python)Dec2026. Current release TOC mapping guide URL supplied: https://docs.google.com/spreadsheets/d/e/2PACX-1vSstRl57uNBXD6-dCngtkJ5Rslb8e9inIF5bxCJ8hhtnDHi4I60H1QSgU-1BLaJzcL1Ako6oXdICH5P/pubhtml?gid=1866200233&single=true&range=A:E&gridlines=false; guide not retrieved. Public catalog release/configuration and actual SNHU adoption remain unverified."
+    },
+    {
+      "book_id": "applied-statistics-with-data-analytics-r",
+      "title": "Applied Statistics with Data Analytics (R)",
+      "publisher_zybook_code": null,
+      "description": "#### Teach applied statistics through a powerful interactive approach that includes programming using Jupyter Notebooks\n\nApplied Statistics with Data Analytics (R) focuses on statistical concepts and techniques used in data analysis. Important R libraries are introduced to visualize data, perform statistical inference, and make predictions.\n\n- Packed with interactive animations, questions, and learning activities to help students master the material\n- Covers elementary statistical concepts, modeling relationships between two or more variables, and advanced topics such as time series and Monte-Carlo methods\n- Data analytics and data mining techniques such as logistic regression, clustering, and decision trees are also covered\n- Built-in R environment and Jupyter Notebooks allow students to experiment with real-world data sets\n- Adopters have access to a test bank with over 350 questions\n- zyLabs users can add their own Jupyter Notebooks via custom content\n\nIn this video, zyBooks Manager of Content Development Dr. Aimee Schwab-McCoy explains how Jupyter Notebooks helps students tackle R:\n\nRead [Six Steps to Building Confidence in R – 2023 zyBooks Guide](https://www.zybooks.com/six-steps-to-building-student-confidence-in-r-2023-zybooks-guide/)",
+      "subjects": [],
+      "authors": [],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2023",
+      "source_url": "https://www.zybooks.com/catalog/applied-statistics-with-data-analytics-r/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: a6f6c8b5393f8b1959459e41ece52caca141059e6da464d30203dce39b29463a. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). Catalog-card excerpt not collected. No explicit visible author section collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/applied-statistics-with-data-analytics-r/applied-statistics-with-data-analytics-r.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "artificial-intelligence",
+      "title": "Artificial Intelligence",
+      "publisher_zybook_code": null,
+      "description": "#### Explore foundational concepts and modern AI\n\n##### This title is intended for upper-level STEM courses with a Python background.\n\n- Classic topics in AI, like agents, search algorithms, constraint satisfaction problems, planning, and probability\n- Modern AI with reinforcement learning, deep learning, computer vision, natural language processing, large language models, generative AI, and ethics\n- Interactive animations, learning questions, and Python demos support student learning and engagement\n- Challenge activities and zyLabs build on and assess students’ knowledge\n\n###### Looking for AI Literacy? [Check out our AI Essentials zyBook](https://www.zybooks.com/catalog/ai-essentials/)\n\nDr. Aimee Schwab-McCoy explains the contents of the new Artificial Intelligence zyBook",
+      "subjects": [],
+      "authors": [],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Published September 2026",
+      "source_url": "https://www.zybooks.com/catalog/artificial-intelligence/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 67d6e4e07ce6d60c88bf78a5bc6f6ab0fafb70e35315dc7b878fbffbb43df583. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). No explicit visible author section collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Public collector status: toc_review_required (unnumbered notice; public ToC omitted labs). Original public draft retained in the separate capture set. Active collected inventory: zybooks/artificial-intelligence/artificial-intelligence-2026-09-with-zylabs.md. Authorized December 2026 evaluation copy: Artificial Intelligence with zyLabs; configuration evaluation-with-zylabs; both components report September 2026 initial release. Evaluation ToC and About source: https://learn.zybooks.com/zybook/BensonArtificialIntelligenceDec2026. TOC mapping guide URL supplied: https://tinyurl.com/pmp8xcch; guide not retrieved. Public catalog release/configuration remain unverified; intended adoption not stated."
+    },
+    {
+      "book_id": "basic-engineering-circuit-analysis",
+      "title": "Basic Engineering Circuit Analysis (12e)",
+      "publisher_zybook_code": null,
+      "description": "#### Same Text, More Action\n\nBring the 12th edition of Irwin and Nelms’ Basic Engineering Circuit Analysis to life through zyBooks’ interactive learning platform. This zyVersion provides the most complete set of pedagogical tools available for students entering into this complex subject.\n\n- Over 60 dynamic animations provide insight into numerous topics\n- Thousands of learning questions help students understand topics through incremental steps, keeping students engaged and providing thorough explanations of both right and wrong answers\n- Approximately 100 auto-generated and auto-graded Challenge Activities (“homework problems”)\n- All of the original textbook’s “Learning Assessment” exercises are included with accompanying step-by-step problem-solving videos\n\n##### New! Optional Challenge Activities\n\nAs an instructor, you now have the ability to mark Challenge Activities as optional, which means you can indicate which Challenge Activities your students need to complete in order to meet your course requirements. Those marked as optional won’t contribute to point totals in reports or assignments.",
+      "subjects": [],
+      "authors": [],
+      "edition": "12e",
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2024",
+      "source_url": "https://www.zybooks.com/catalog/basic-engineering-circuit-analysis/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 7b2b5b7107e491b568aa0a13cf2ac6aaeab2e94d4daa3f87bd6bd7663f75bd7b. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). Catalog-card excerpt not collected. No explicit visible author section collected. Edition is the explicit publisher-displayed title suffix. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/basic-engineering-circuit-analysis/basic-engineering-circuit-analysis.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "big-c-late-objects-3e-cay-horstmann",
+      "title": "Big C++: Late Objects",
+      "publisher_zybook_code": null,
+      "description": "#### The interactive zyBooks version of a classic introduction to programming\n\nThe Big C++: Late Objects zyVersion offers the complete contents of the 3rd edition of this popular textbook, plus new immersive activities and integrated live coding to help beginning programmers learn faster and more effectively.\n\n- Suitable for a two-semester introduction to programming sequence\n- Focuses on fundamental programming techniques and design skills, helping students master basic concepts and become competent coders\n- Includes over 230 auto-graded challenge and coding activities, and more than 2,500 learning questions\n- Adopters have access to an integrated test bank with over 1800 questions\n\n“In a CS1 course, you want to stress concepts that will prepare students for advanced learning, not just teach them a programming language; in our book we purposefully go deeper to give students that foundation.” Author Cay Horstmann",
+      "subjects": [],
+      "authors": [
+        "Cay Horstmann, PhD"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2024",
+      "source_url": "https://www.zybooks.com/catalog/big-c-late-objects-3e-cay-horstmann/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 7323da35e8748145f7580adc5db8adfdd802ed4fd0af555ab7b1adb66bdbeeb7. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). The catalog-card excerpt is identical to one or more other titles; verify its association against the publisher before use. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/big-c-late-objects-3e-cay-horstmann/big-c-late-objects-3e-cay-horstmann.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "big-java-late-objects-2e",
+      "title": "Big Java: Late Objects",
+      "publisher_zybook_code": null,
+      "description": "#### The interactive zyBooks version of a classic introduction to programming\n\nThe Big Java: Late Objects zyVersion offers the complete contents of the 2nd edition of this popular textbook, plus new immersive activities and integrated live coding to help beginning programmers learn faster and more effectively.\n\n- Suitable for a two-semester introduction to programming sequence\n- Focuses on fundamental programming techniques and design skills, helping students master basic concepts and become competent coders\n- Includes over 80 Parsons problems, code-writing exercises with a live compiler, and hundreds of auto-graded learning questions\n- Adopters have access to an integrated test bank with over 1900 questions\n- New content and learning questions are only available in the zyBooks version of this title\n\n“In a CS1 course, you want to stress concepts that will prepare students for advanced learning, not just teach them a programming language; in our book we purposefully go deeper to give students that foundation.” Author Cay Horstmann",
+      "subjects": [],
+      "authors": [
+        "Cay Horstmann, PhD"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2026",
+      "source_url": "https://www.zybooks.com/catalog/big-java-late-objects-2e/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 53f146fdf40325ad98ff5184aa80556706d808ecc893b11271ed94c57e7f2b6d. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). The catalog-card excerpt is identical to one or more other titles; verify its association against the publisher before use. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/big-java-late-objects-2e/big-java-late-objects-2e.md. Collector status: toc_review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "c-sharp-fundamentals",
+      "title": "C# Fundamentals",
+      "publisher_zybook_code": null,
+      "description": "#### Teach C\\# with this interactive zyBook, add a new language to your repertoire\n\nC\\# Fundamentals is a single module that includes learning questions and animations. This zyBook is intended for students with prior programming experience with a different language. Use this module alone or add it to an existing zyBook.\n\n- Includes 200+ learning questions and 40+ animations\n- Covers C\\# essentials like classes, exceptions, lambda expression, collections, and LINQ\n- Provides an IDE that allows students to run C\\# code directly in the zyBook\n- New auto-graded zyLabs give students practice with C\\# concepts",
+      "subjects": [],
+      "authors": [
+        "Frank McCown"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2025",
+      "source_url": "https://www.zybooks.com/catalog/c-sharp-fundamentals/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: aff781388e5e83e5a67899bf699dda3bf2cf1235ddd6b7a72cd910ced4748713. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). Catalog-card excerpt not collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/c-sharp-fundamentals/c-sharp-fundamentals.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "calculus-volume-1",
+      "title": "Calculus: Volume 1",
+      "publisher_zybook_code": null,
+      "description": "#### What You’ll Find In This zyVersion:\n\n##### More action with less text.\n\n- Brings [OpenStax’s Calculus Volume 1](https://openstax.org/details/books/calculus-volume-1) to life with numerous interactive items\n- More than 250 participation activities: animations and learning questions\n- Animations bring challenging concepts to life, help students visualize\n- Learning questions engage students, walking them through concepts, explaining along the way\n- Motivational applications cover important topics across a variety of disciplines such as biology, business, chemistry, and more\n- More than 200 end-of-section exercises\n\n#### The zyBooks Approach\n\n##### Less text doesn’t mean less learning.\n\nThis product provides a highly engaging, interactive approach to learning calculus topics. Concepts are taught not just through text and figures, but also through animations and learning questions. Animations help students visualize and understand key concepts. Learning questions engage students, walking them through concepts step-by-step, with thorough explanations of not only right answers, but also of wrong answers (thus helping to break down common student misconceptions, which is needed to enable learning). A key benefit of interactivity is that students learn more, and come to lecture more engaged when points are given for completing the activities beforehand. A “zyEdition” like this one adds interactive items to a base textbook, in this case to [OpenStax’s Calculus Volume 1](https://openstax.org/details/books/calculus-volume-1). This zyEdition can also be mix-and-matched with other zyBook products, such as Algebra or Calculus, Volumes 2 and 3.",
+      "subjects": [],
+      "authors": [],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2023",
+      "source_url": "https://www.zybooks.com/catalog/calculus-volume-1/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: ce4db40fdf8e804e9b30672e6d0c21dce991ea1667d6b2334d77e119f2682480. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). No explicit visible author section collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/calculus-volume-1/calculus-volume-1.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "calculus-volume-2",
+      "title": "Calculus: Volume 2",
+      "publisher_zybook_code": null,
+      "description": "#### What You’ll Find In This zyVersion:\n\n##### More action with less text.\n\n- Brings [OpenStax’s Calculus Volume 2](https://openstax.org/details/books/calculus-volume-2) to life with numerous interactive items\n- More than 200 participation activities: animations and learning questions\n- Animations bring challenging concepts to life, help students visualize\n- Learning questions engage students, walking them through concepts, explaining along the way\n- Motivational applications cover important topics across a variety of disciplines such as biology, business, chemistry, and more\n- More than 200 end-of-section exercises\n\n#### The zyBooks Approach\n\n##### Less text doesn’t mean less learning.\n\nThis product provides a highly engaging, interactive approach to learning calculus topics. Concepts are taught not just through text and figures, but also through animations and learning questions. Animations help students visualize and understand key concepts. Learning questions engage students, walking them through concepts step-by-step, with thorough explanations of not only right answers, but also of wrong answers (thus helping to break down common student misconceptions, which is needed to enable learning). A key benefit of interactivity is that students learn more, and come to lecture more engaged when points are given for completing the activities beforehand. A “zyEdition” like this one adds interactive items to a base textbook, in this case to [OpenStax’s Calculus Volume 2](https://openstax.org/details/books/calculus-volume-2). This zyEdition can also be mix-and-matched with other zyBook products, such as Algebra or Calculus, Volumes 1 and 3.",
+      "subjects": [],
+      "authors": [],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2023",
+      "source_url": "https://www.zybooks.com/catalog/calculus-volume-2/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 9bc0cb3af04158f97114b7e96df26ff0587e03ed45c2110530afa24999605db6. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). No explicit visible author section collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/calculus-volume-2/calculus-volume-2.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "calculus-volume-3",
+      "title": "Calculus: Volume 3",
+      "publisher_zybook_code": null,
+      "description": "#### What You’ll Find In This zyVersion:\n\n##### More action with less text.\n\n- Brings [OpenStax’s Calculus Volume 3](https://openstax.org/details/books/calculus-volume-3) to life with numerous interactive items\n- More than 300 participation activities: animations and learning questions\n- Animations bring challenging concepts to life, help students visualize\n- Learning questions engage students, walking them through concepts, explaining along the way\n- Motivational applications cover important topics across a variety of disciplines such as biology, business, chemistry, and more\n- More than 200 end-of-section exercises\n\n#### The zyBooks Approach\n\n##### Less text doesn’t mean less learning.\n\nThis product provides a highly engaging, interactive approach to learning calculus topics. Concepts are taught not just through text and figures, but also through animations and learning questions. Animations help students visualize and understand key concepts. Learning questions engage students, walking them through concepts step-by-step, with thorough explanations of not only right answers, but also of wrong answers (thus helping to break down common student misconceptions, which is needed to enable learning). A key benefit of interactivity is that students learn more, and come to lecture more engaged when points are given for completing the activities beforehand. A “zyEdition” like this one adds interactive items to a base textbook, in this case to [OpenStax’s Calculus Volume 3](https://openstax.org/details/books/calculus-volume-3). This zyEdition can also be mix-and-matched with other zyBook products, such as Algebra or Calculus, Volumes 1 and 2.",
+      "subjects": [],
+      "authors": [],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2023",
+      "source_url": "https://www.zybooks.com/catalog/calculus-volume-3/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: bf88162013ebcf467f3dc9064828cadc5ee61a00d991e9422c81df106afe44b4. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). No explicit visible author section collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/calculus-volume-3/calculus-volume-3.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "callister-fundamentals-of-materials-science-and-engineering-6e",
+      "title": "Fundamentals of Materials Science and Engineering: An Integrated Approach (6e)",
+      "publisher_zybook_code": null,
+      "description": "#### Same Text, More Action\n\nBased on the 6th edition of Fundamentals of Materials Science and Engineering: An Integrated Approach, this zyVersion contains the complete text of the original book plus new interactive animations, learning questions, and challenge activities to engage the student.\n\n- 270 dynamic animations provide insight into numerous topics\n- More than 900 individual questions make up learning question sets that will help students understand topics through incremental steps, keeping students engaged and providing thorough explanations of both right and wrong answers\n- Over 220 Challenge Activities (“homework problems”) provide algorithmic, auto-graded versions of the end-of-chapter problems in the original text\n- Fully integrated VMSE (Virtual Materials Science and Engineering) simulations encourage students to explore the key concepts of materials science and engineering\n- Test Bank questions for instructors to assign as additional assessments are also included\n\nIf you prefer a metals-first approach, with polymers and ceramics treated separately in different chapters, check out Callister’s [Materials Science and Engineering: An Introduction (10e)](https://www.zybooks.com/catalog/materials-science-and-engineering-an-introduction-10th-edition-draft/).\n\n##### New! Optional Challenge Activities\n\nAs an instructor, you now have the ability to mark Challenge Activities as optional, which means you can indicate which Challenge Activities your students need to complete in order to meet your course requirements. Those marked as optional won’t contribute to point totals in reports or assignments.",
+      "subjects": [],
+      "authors": [
+        "William D. Callister, Jr.",
+        "David G. Rethwisch"
+      ],
+      "edition": "6e",
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2026",
+      "source_url": "https://www.zybooks.com/catalog/callister-fundamentals-of-materials-science-and-engineering-6e/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: bb127f00a3820054ea3e0dd675c13ddd8bded4015c48770b8a8e7af99c8f4484. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). Edition is the explicit publisher-displayed title suffix. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/callister-fundamentals-of-materials-science-and-engineering-6e/callister-fundamentals-of-materials-science-and-engineering-6e.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "callister-materials-science-and-engineering-an-introduction-10e",
+      "title": "Materials Science and Engineering: An Introduction (10e)",
+      "publisher_zybook_code": null,
+      "description": "#### Same Text, More Action\n\nBased on the 10th edition of Materials Science and Engineering: An Introduction, this zyVersion contains the complete text of the original book plus new interactive animations, learning questions, and challenge activities to engage the student.\n\n- 270 dynamic animations provide insight into numerous topics\n- More than 900 individual questions make up learning question sets that will help students understand topics through incremental steps keeping students engaged and providing thorough explanations of both right and wrong answers\n- Over 220 Challenge Activities (“homework problems”) provide algorithmic, auto-graded versions of the end of chapter problems in the original text\n- Fully integrated VMSE (Virtual Materials Science and Engineering) simulations encourage students to explore the key concepts of materials science and engineering\n- Adopters have access to a test bank with questions for every chapter\n\nIf you prefer organization by property, with details for the various material types in the same chapter, then check out Callister’s [Fundamentals of Materials Science and Engineering: An Integrated Approach (6e)](https://www.zybooks.com/?post_type=zybook&p=7498&preview=true).\n\n##### New! Optional Challenge Activities\n\nAs an instructor, you now have the ability to mark Challenge Activities as optional, which means you can indicate which Challenge Activities your students need to complete in order to meet your course requirements. Those marked as optional won’t contribute to point totals in reports or assignments.",
+      "subjects": [],
+      "authors": [
+        "William D. Callister, Jr.",
+        "David G. Rethwisch"
+      ],
+      "edition": "10e",
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2026",
+      "source_url": "https://www.zybooks.com/catalog/callister-materials-science-and-engineering-an-introduction-10e/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 98e227b03a493dc0029e74a6525f2491e2e3395a5522d4356858cbd142f66f5d. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). Edition is the explicit publisher-displayed title suffix. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/callister-materials-science-and-engineering-an-introduction-10e/callister-materials-science-and-engineering-an-introduction-10e.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "circuits-algebra",
+      "title": "Circuits (Algebra)",
+      "publisher_zybook_code": null,
+      "description": "#### Less Text, More Action\n\nCircuits (Algebra) teaches the basics of linear circuit analysis using algebra. Topics in the book cover the range of material typical of introductory circuits courses and were curated based on the syllabi of linear circuit analysis courses from the top 10 universities which graduated the most number of electrical engineering students in 2015.\n\n- Approximately 100 animations help students “see” the concepts and build an intuitive understanding\n- Over 500 interactive learning questions help students understand topics through incremental steps, keeping students engaged and providing thorough explanations of both right and wrong answers\n- Auto-generated and auto-graded Challenge Activities distributed throughout",
+      "subjects": [],
+      "authors": [],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated January 2024",
+      "source_url": "https://www.zybooks.com/catalog/circuits-algebra/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 7a0c36bc9d618e43721f4890cf453694da4e48e08720aefd315454244cbb0b65. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). The catalog-card excerpt is identical to one or more other titles; verify its association against the publisher before use. No explicit visible author section collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/circuits-algebra/circuits-algebra.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "circuits-calculus",
+      "title": "Circuits (Calculus)",
+      "publisher_zybook_code": null,
+      "description": "#### Less Text, More Action\n\nCircuits (Calculus) teaches the basics of linear circuit analysis using calculus. Topics in the book cover the range of material typical of introductory circuits courses and were curated based on the syllabi of linear circuit analysis courses from the top 10 universities which graduated the most number of electrical engineering students in 2015.\n\n- Approximately 100 animations help students “see” the concepts and build an intuitive understanding\n- Over 500 interactive learning questions help students understand topics through incremental steps, keeping students engaged and providing thorough explanations of both right and wrong answers\n- Auto-generated and auto-graded Challenge Activities distributed throughout\n\n##### New! Optional Challenge Activities\n\nAs an instructor, you now have the ability to mark Challenge Activities as optional, which means you can indicate which Challenge Activities your students need to complete in order to meet your course requirements. Those marked as optional won’t contribute to point totals in reports or assignments.",
+      "subjects": [],
+      "authors": [],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated January 2024",
+      "source_url": "https://www.zybooks.com/catalog/circuits-calculus/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 5bb15b6fe6849d92697ddebd02e25eb685066acdea5e21a014e8746917cee7b0. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). The catalog-card excerpt is identical to one or more other titles; verify its association against the publisher before use. No explicit visible author section collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/circuits-calculus/circuits-calculus.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "cod-arm",
+      "title": "Computer Organization and Design – ARM",
+      "publisher_zybook_code": null,
+      "description": "#### The zyBooks version is the most up-to-date, comprehensive introduction to this core topic, providing a powerful interactive learning environment\n\nThe Computer Organization and Design (ARM) zyVersion contains the complete 1st edition text of Patterson and Hennessy’s classic book, enhanced with new interactive animations and questions to help students learn faster and more effectively.\n\n- Presents fundamentals of hardware technologies, assembly language, computer arithmetic, pipelining, parallelism, optimization techniques, and memory hierarchy\n- Features a subset of the ARMv8 architecture\n- Built-in simulator so students code, build memory, and add values right in the zyBook\n- Built-in labs can be used as-is, or instructors can customize or create their own\n- Over 300 auto-graded learning questions with immediate feedback",
+      "subjects": [],
+      "authors": [
+        "David A. Patterson",
+        "John L. Hennessy"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2025",
+      "source_url": "https://www.zybooks.com/catalog/cod-arm/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: a66338c0e26f75dad233eb80ba1afb5eb456ddb0266b11a221cc5277bace5312. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/cod-arm/cod-arm.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "cod-mips-6e",
+      "title": "Computer Organization and Design – MIPS",
+      "publisher_zybook_code": null,
+      "description": "#### The zyBooks version is the most up-to-date, comprehensive introduction to this core topic, providing a powerful interactive learning environment\n\nThe Computer Organization and Design (MIPS) zyVersion contains the complete 6th edition text of Patterson and Hennessy’s classic book, enhanced with new interactive animations and questions to help students learn faster and more effectively.\n\n- Presents fundamentals of hardware technologies, assembly language, computer arithmetic, pipelining, parallelism, optimization techniques, and memory hierarchy\n- Features the MIPS processor core\n- Built-in simulator so students code, build memory, and add values right in the zyBook\n- Built-in labs can be used as-is, or instructors can customize or create their own\n- Over 300 auto-graded learning questions with immediate feedback",
+      "subjects": [],
+      "authors": [
+        "David A. Patterson",
+        "John L. Hennessy"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2025",
+      "source_url": "https://www.zybooks.com/catalog/cod-mips-6e/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: a214f3ab59549e9088cc8bd76c16985452c50e81b1cafc2f4420ebf1ffda4ad8. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/cod-mips-6e/cod-mips-6e.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "cod-risc-v",
+      "title": "Computer Organization and Design – RISC-V",
+      "publisher_zybook_code": null,
+      "description": "#### The zyBooks version is the most up-to-date, comprehensive introduction to this core topic, providing a powerful interactive learning environment\n\nThe Computer Organization and Design (RISC-V) zyVersion contains the complete 2nd edition text of Patterson and Hennessy’s classic book, enhanced with new interactive animations and questions to help students learn faster and more effectively.\n\n- Presents fundamentals of hardware technologies, assembly language, computer arithmetic, pipelining, parallelism, optimization techniques, and memory hierarchy\n- Features the RISC-V open source instruction set architecture\n- Built-in simulator so students code, build memory, and add values right in the zyBook\n- Built-in labs can be used as-is, or instructors can customize or create their own\n- Over 300 auto-graded learning questions with immediate feedback",
+      "subjects": [],
+      "authors": [
+        "David A. Patterson",
+        "John L. Hennessy"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2025",
+      "source_url": "https://www.zybooks.com/catalog/cod-risc-v/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 3a8ee94b319dd27d8557b7646674bcb7b1aaa2d5bd099e5510311b0f18906dd8. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/cod-risc-v/cod-risc-v.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "computer-systems-assembly-programming",
+      "title": "Introduction to Computer Systems and Assembly Programming",
+      "publisher_zybook_code": null,
+      "description": "#### An approachable introduction to computer organization\n\nIntroduction to Computer Systems and Assembly Programming introduces fundamental concepts on a simple yet practical MIPS subset (MIPSzy), demonstrating and teaching how to translate C constructs to MIPSzy assembly, digital design, memory concepts, input/output concepts, and more.\n\n- Shows how to design the MIPSzy processor using single-cycle execution\n- Includes a built-in MIPSzy (and MIPS) simulator\n- Integrated with over 100 auto-generated, auto-graded homework exercises\n- Adopters have access to a test bank with over 200 questions",
+      "subjects": [],
+      "authors": [
+        "Frank Vahid",
+        "Roman Lysecky"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2022",
+      "source_url": "https://www.zybooks.com/catalog/computer-systems-assembly-programming/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: d192244c0789ad44ffde9f31cb65a933f8aaccac89e286ca9131257980080684. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/computer-systems-assembly-programming/computer-systems-assembly-programming.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "computing-technology-for-all",
+      "title": "Computing Technology for All",
+      "publisher_zybook_code": null,
+      "description": "#### Build an understanding of how computing technology benefits nearly everybody today\n\nComputing Technology for All is appropriate for students in an introductory computer science course prior to formal programming courses or as an elective lower-division computer science course.\n\n- Real insights, experiences, and practical skills related to computing technology\n- Introduction to computer hardware, software applications, and artificial intelligence\n- Basic principles of computer/internet privacy and security\n- Built-in tools to enable interactive experiences with Python, HTML, CSS, Javascript, and more\n- Adopters have access to a test bank with over 500 questions\n- New AI Chapter includes essential Artificial Intelligence concepts, an overview of current AI applications, and participation activities",
+      "subjects": [],
+      "authors": [
+        "Frank Vahid",
+        "Susan Lysecky",
+        "Ron Siu",
+        "Nkenge Wheatland"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2025",
+      "source_url": "https://www.zybooks.com/catalog/computing-technology-for-all/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 9fe7d4b2de4c0ea70c72817d89a041030e0ce88b5150ae493c18f4763b006ffb. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/computing-technology-for-all/computing-technology-for-all.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "control-systems-engineering-8th-edition",
+      "title": "Control Systems Engineering (8e)",
+      "publisher_zybook_code": null,
+      "description": "#### Same Text, More Action\n\nHighly regarded for its accessibility and focus on practical applications, Control Systems Engineering offers students a comprehensive introduction to the design and analysis of feedback systems that support modern technology. Now available in a zyVersion, Control Systems Engineering features:\n\n- Over 100 animations bring hard-to-visualize concepts to life\n- More than 700 individual questions make up learning question sets that will help students understand topics through incremental steps, providing thorough explanations of both right and wrong answers\n- More than 220 Challenge Activities (“auto-graded homework problems”) provide algorithmic, auto-graded versions of the end-of-chapter problems in the original text\n- An additional 22 Challenge Activities using MATLAB® GraderTM are available for a modest extra cost\n\n##### Optional Challenge Activities\n\nAs an instructor, you have the ability to mark Challenge Activities as optional, which means you can indicate which Challenge Activities your students need to complete in order to meet your course requirements. Those marked as optional won’t contribute to point totals in reports or assignments.\n\n##### Also available – zyLabs with MATLAB® GraderTM\n\nAvailable for a modest extra cost, MATLAB® zyLabs is a program submission and auto-grading system. MATLAB® zyLabs is an implementation of MATLAB® GraderTM within the zyVersion through our partnership with MathWorks.\n\n- Instructors can create labs and assessments using features built into MATLAB® zyLabs and write scripts for custom assessments – no software installation required\n- MATLAB® zyLabs are fully integrated into the zyVersion and provide students access to MATLAB’s industry standard toolboxes\n- Students can run MATLAB commands directly in zyLabs, avoiding the complexity of using external tools\n- Students receive immediate feedback on their submissions and can correct and resubmit their solutions, increasing student learning and motivation",
+      "subjects": [],
+      "authors": [
+        "Norman S. Nise"
+      ],
+      "edition": "8e",
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2026",
+      "source_url": "https://www.zybooks.com/catalog/control-systems-engineering-8th-edition/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 91803db2d6e8584252f99f3ca43f02ccdf3fb49dd7bc6d802ac85891abdef623. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). Catalog-card excerpt not collected. Edition is the explicit publisher-displayed title suffix. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/control-systems-engineering-8th-edition/control-systems-engineering-8th-edition.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "data-science-foundations",
+      "title": "Data Science Foundations",
+      "publisher_zybook_code": null,
+      "description": "#### Teach data science with the only interactive introduction to foundational algorithms and techniques\n\nData Science Foundations is the first complete, interactive introduction that develops an applied understanding of topics in data science.\n\n- Covers data science through a conceptual lens without assuming a background in programming or statistics\n- Includes data preprocessing, regression techniques, supervised and unsupervised learning algorithms, decision trees, neural networks, ensemble methods, model evaluation techniques, and artificial intelligence\n- Continuously updated with the latest advances in data science\n- Case studies illustrate the data science lifecycle from start to finish with real data\n- Adopters have access to a test bank with over 250 questions\n- New AI Chapter includes essential Artificial Intelligence concepts, an overview of current AI applications, participation activities, and challenge activities\n\nCo-author Dr. Schwab-McCoy explains the benefits of zyBooks for both data science instructors and students:",
+      "subjects": [],
+      "authors": [
+        "Aimee Schwab-McCoy",
+        "Chris Chan",
+        "Matt Rissler"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2025",
+      "source_url": "https://www.zybooks.com/catalog/data-science-foundations/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: f37f282ca2eb13c89de903d2fc11bc782257c4411bbabd788d90a3d3779a0557. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/data-science-foundations/data-science-foundations.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "data-science-foundations-python",
+      "title": "Data Science Foundations with Python",
+      "publisher_zybook_code": null,
+      "description": "#### Teach data science with Python with the only interactive introduction that’s fully integrated with Jupyter Notebooks\n\nData Science Foundations with Python is the first complete, interactive introduction to the foundational algorithms and techniques for Python in data science.\n\n- The “Concepts, then computing” approach builds and reinforces student learning before introducing Python examples\n- Embedded Jupyter Notebooks give students real-world practice programming in Python\n- Includes data preprocessing, regression techniques, supervised and unsupervised learning algorithms, decision trees, neural networks, ensemble methods, model evaluation techniques, and artificial intelligence\n- Continuously updated with the latest advances in data science\n- Case studies illustrate the data science lifecycle from start to finish with real data\n- Adopters have access to a test bank with over 350 questions\n- zyLabs users can add their own Jupyter Notebooks via custom content\n- New AI Chapter includes essential Artificial Intelligence concepts, an overview of current AI applications, participation activities, and challenge activities\n\nData science is interactive; it requires coding and live investigations of data sets. To do all that within a digital zyBook is really powerful.” – Co-author Dr. Aimee Schwab-McCoy\n\nDr. Schwab-McCoy explains the benefits of zyBooks for data science instructors and students:",
+      "subjects": [],
+      "authors": [
+        "Aimee Schwab-McCoy",
+        "Chris Chan",
+        "Matt Rissler"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2025",
+      "source_url": "https://www.zybooks.com/catalog/data-science-foundations-python/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 2865773b742caf5429b65d1228970d732c10773751f7a853f4a38bf556aefd4e. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Public collector status: review_required (unverified platform release/configuration and incomplete metadata). Original public draft retained in the separate capture set. Active collected inventory: zybooks/data-science-foundations-python/data-science-foundations-python-2025-09-with-zylabs.md. Authorized December 2026 evaluation copy: Data Science Foundations with Python with zyLabs; configuration evaluation-with-zylabs; main content release September 2025, intended class use starting Winter/Spring 2026. Lab release not stated. Evaluation ToC and About source: https://learn.zybooks.com/zybook/BensonDataScience(python)Dec2026. Public catalog release/configuration and actual SNHU adoption remain unverified. TOC mapping guide referenced; URL/file not supplied."
+    },
+    {
+      "book_id": "data-science-foundations-r",
+      "title": "Data Science Foundations with R",
+      "publisher_zybook_code": null,
+      "description": "#### Teach data science with R with the only interactive introduction that’s fully integrated with Jupyter Notebooks\n\nData Science Foundations with R is the first complete, interactive introduction to the foundational algorithms and techniques for R in data science.\n\n- The “Concepts, then computing” approach builds and reinforces student learning before introducing R examples\n- Embedded Jupyter Notebooks give students real-world practice programming in R\n- Includes data preprocessing, regression techniques, supervised and unsupervised learning algorithms, decision trees, neural networks, ensemble methods, model evaluation techniques, and artificial intelligence\n- Continuously updated with the latest advances in data science\n- Case studies illustrate the data science lifecycle from start to finish with real data\n- Adopters have access to a test bank with over 350 questions\n- zyLabs users can add their own Jupyter Notebooks via custom content\n- New AI Chapter includes essential Artificial Intelligence concepts, an overview of current AI applications, participation activities, and challenge activities\n\nData science is interactive; it requires coding and live investigations of data sets. To do all that within a digital zyBook is really powerful.” – Co-author Dr. Aimee Schwab-McCoy\n\nDr. Schwab-McCoy explains the benefits of zyBooks for data science instructors and students:",
+      "subjects": [],
+      "authors": [
+        "Aimee Schwab-McCoy",
+        "Chris Chan",
+        "Matt Rissler"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2026",
+      "source_url": "https://www.zybooks.com/catalog/data-science-foundations-r/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: c3a82bff347e7c171f4facb07e05e10168bc87d4dcad669bd588ae28d61726c3. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/data-science-foundations-r/data-science-foundations-r.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "data-structures-algorithms-c-plus-plus",
+      "title": "Data Structures & Algorithms in C++",
+      "publisher_zybook_code": null,
+      "description": "#### The zyBooks version of the Data Structures & Algorithms in C++ provides a powerful interactive learning environment\n\nThe Data Structures & Algorithms in C++ zyVersion contains the updated 2nd edition content of the authors’ object-oriented C++ data structures book, plus new interactive animations and learning questions to help students learn faster and more effectively.\n\n- Offers a comprehensive introduction to data structures and algorithms, including their design, analysis, and implementation\n- Includes over 50 interactive animations that enhance learning with step-by-step dynamic illustrations of algorithms, data structure operations, and other key concepts\n- Includes over 150 question sets embedded throughout the book that provide immediate feedback to learners, plus over 750 end-of-chapter exercises\n- Extensive C++ source code is consistent with modern C++/STL standards; the entire codebase is available online",
+      "subjects": [],
+      "authors": [
+        "Michael Goodrich, PhD",
+        "Roberto Tamassia, PhD",
+        "David M. Mount, PhD",
+        "Michael Goldwasser, PhD"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2026",
+      "source_url": "https://www.zybooks.com/catalog/data-structures-algorithms-c-plus-plus/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: ff94d5eb8cde75e8b6055b94c90ecf29d35ebfb5d59389321ea6a3a405a578aa. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/data-structures-algorithms-c-plus-plus/data-structures-algorithms-c-plus-plus.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "data-structures-algorithms-java",
+      "title": "Data Structures & Algorithms in Java",
+      "publisher_zybook_code": null,
+      "description": "#### The zyBooks version of the classic Data Structures & Algorithms textbook provides a powerful interactive learning environment\n\nThe Data Structures & Algorithms in Java zyVersion contains the complete 6th edition text, plus new interactive animations and learning questions to help students learn faster and more effectively.\n\n- Comprehensive textbook covers both introductory and advanced topics, including data structures and algorithms, mathematical analysis, and code design\n- Employs an object-oriented paradigm as the framework for designing data structures\n- Extensive code base matches many standard Java libraries, and the complete code base for the the book is available on [GitHub](https://github.com/goldwasser/DSAJ)",
+      "subjects": [],
+      "authors": [
+        "Michael Goodrich, PhD",
+        "Roberto Tamassia, PhD",
+        "Michael Goldwasser, PhD"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2025",
+      "source_url": "https://www.zybooks.com/catalog/data-structures-algorithms-java/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 76ca2e9892bd3d9e6b523cf223ae8ce2c79ce630191eaf0f9fc5a9f054868904. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/data-structures-algorithms-java/data-structures-algorithms-java.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "data-structures-algorithms-python",
+      "title": "Data Structures & Algorithms in Python",
+      "publisher_zybook_code": null,
+      "description": "#### The zyBooks version of the Data Structures & Algorithms in Python textbook provides a powerful interactive learning environment\n\nThe Data Structures & Algorithms in Python zyVersion contains the complete 1st edition content of the authors’ object-oriented Python data structures book, which is based on their market-leading data structure books in Java and C++.\n\n- Offers a comprehensive introduction to data structures and algorithms, including their design, analysis, and implementation\n- Includes over 50 interactive animations that enhance learning with step-by-step dynamic illustrations of algorithms, data structure operations, and other key concepts\n- Includes over 150 question sets embedded throughout the book that provide immediate feedback to learners, plus over 750 end-of-chapter exercises\n- Extensive Python source code is consistent with standard Python APIs; the entire codebase is available online",
+      "subjects": [],
+      "authors": [
+        "Michael Goodrich, PhD",
+        "Roberto Tamassia, PhD",
+        "Michael Goldwasser, PhD"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2026",
+      "source_url": "https://www.zybooks.com/catalog/data-structures-algorithms-python/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: a8bd9e3ae3939b46eadb1851cd06ca2233b8e2b6af799763c141706584aaa291. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Public collector status: review_required (unverified platform release/configuration and incomplete metadata). Original public draft retained in the separate capture set. Active collected inventory: zybooks/data-structures-algorithms-python/data-structures-algorithms-python-2026-09-evaluation.md. Authorized December 2026 evaluation copy: Data Structures & Algorithms in Python; configuration evaluation; September 2026 release, intended class use starting Winter/Spring 2027; zyVersion based on the first print edition. Evaluation ToC and About source: https://learn.zybooks.com/zybook/BensonDataStructAlgoPythonDec2026. Current release TOC mapping guide URL supplied: https://tinyurl.com/y64kvdnx; guide not retrieved. Public catalog release/configuration and actual SNHU adoption remain unverified."
+    },
+    {
+      "book_id": "data-structures-c-plus-plus",
+      "title": "Data Structures in C++",
+      "publisher_zybook_code": null,
+      "description": "#### Teach Data Structures in C++ with this hands-on, interactive zyBook with customizable zyLabs\n\nData Structures in C++ is suitable for a first course in data structures and algorithms, especially common in the first two years of a computing major.\n\n- Introduces the basics of algorithms and data structures, including sorting, runtime complexity, lists, stacks, queues, hash tables, trees, and graphs\n- Packed with over 1,000 learning questions and animations to help students master the material\n- C++ implementations of many data structures and algorithms are available throughout the book\n- Adopters have access to a test bank with questions for every chapter",
+      "subjects": [],
+      "authors": [
+        "Evan Olds",
+        "Roman Lysecky"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2026",
+      "source_url": "https://www.zybooks.com/catalog/data-structures-c-plus-plus/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 11405424e454f7ca910ea61abf4aba6eca7eff6f2be951a736df979b7ced05ec. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). The catalog-card excerpt is identical to one or more other titles; verify its association against the publisher before use. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/data-structures-c-plus-plus/data-structures-c-plus-plus.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "data-structures-in-java",
+      "title": "Data Structures in Java",
+      "publisher_zybook_code": null,
+      "description": "#### Teach Data Structures in Java with this hands-on, interactive zyBook with customizable zyLabs\n\nData Structures in Java is suitable for a first course in data structures and algorithms, especially common in the first two years of a computing major.\n\n- Introduces the basics of algorithms and data structures, including sorting, runtime complexity, lists, stacks, queues, hash tables, trees, and graphs\n- Packed with over 1,000 learning questions and animations to help students master the material\n- Java implementations of many data structures and algorithms are available throughout the book\n- Adopters have access to a test bank with questions for every chapter",
+      "subjects": [],
+      "authors": [
+        "Evan Olds",
+        "Frank McCown",
+        "Roman Lysecky"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2026",
+      "source_url": "https://www.zybooks.com/catalog/data-structures-in-java/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 42df8550345ea98cfd316d22da94f7967434039e4a3854589604e45718db2dd0. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). The catalog-card excerpt is identical to one or more other titles; verify its association against the publisher before use. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/data-structures-in-java/data-structures-in-java.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "data-structures-in-pseudocode",
+      "title": "Data Structures in Pseudocode (C++, Java, Python examples)",
+      "publisher_zybook_code": null,
+      "description": "#### Teach Data Structures in Pseudocode with this hands-on, interactive zyBook\n\nData Structures in Pseudocode is suitable for a first course in data structures and algorithms, especially common in the first two years of a computing major.\n\n- Introduces the basics of algorithms and data structures, including sorting, runtime complexity, lists, stacks, queues, hash tables, trees, and graphs\n- Packed with over 1,000 learning questions and animations to help students master the material\n- Language-independent pseudocode is used to help learners master fundamental concepts\n- Adopters have access to a test bank with over 400 questions\n\n[Click here for language-specific examples in C++, Java, and Python](https://www.zybooks.com/catalog/data-structures-in-pseudocode/#language-specific)",
+      "subjects": [],
+      "authors": [
+        "Roman Lysecky",
+        "Frank Vahid",
+        "Evan Olds"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2026",
+      "source_url": "https://www.zybooks.com/catalog/data-structures-in-pseudocode/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 2d3a767a2d54ed17a372ca54aca2678650d73a61e85b798e02372815125c8c2f. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/data-structures-in-pseudocode/data-structures-in-pseudocode.md. Public collector status: toc_review_required. Source has duplicate 6.9 and missing 6.8; user-authorized provisional numbering assumes 6.8 Common hash functions and 6.9 Direct hashing. Original public HTML and draft retained separately. Verify both locators before confirmed mapping. No verified platform release or adoption."
+    },
+    {
+      "book_id": "data-structures-in-python",
+      "title": "Data Structures in Python",
+      "publisher_zybook_code": null,
+      "description": "#### Teach Data Structures in Python with this hands-on, interactive zyBook with customizable zyLabs\n\nData Structures in Python is suitable for a first course in data structures and algorithms, especially common in the first two years of a computing major.\n\n- Introduces the basics of algorithms and data structures, including sorting, runtime complexity, lists, stacks, queues, hash tables, trees, and graphs\n- Packed with over 1,000 learning questions and animations to help students master the material\n- Python implementations of many data structures and algorithms are available throughout the book\n- Adopters have access to a test bank with questions for every chapter",
+      "subjects": [],
+      "authors": [
+        "Evan Olds",
+        "Roman Lysecky"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2026",
+      "source_url": "https://www.zybooks.com/catalog/data-structures-in-python/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: c913d7debb8d41b436b9b5b93b226b16defbfcc879317e5ed9aeb40c997b77d1. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). The catalog-card excerpt is identical to one or more other titles; verify its association against the publisher before use. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Public collector status: review_required (duplicate catalog-card excerpt and incomplete platform metadata). Original public draft retained in the separate capture set. Active collected inventory: zybooks/data-structures-in-python/data-structures-in-python-2026-09-with-zylabs.md. Authorized December 2026 evaluation copy: Data Structures in Python with zyLabs; configuration evaluation-with-zylabs; main content release September 2026, intended class use starting Winter/Spring 2027. Lab release not stated. Evaluation ToC and About source: https://learn.zybooks.com/zybook/BensonDataStructures(Python)Dec2026. Public catalog release/configuration and actual SNHU adoption remain unverified. TOC mapping guide referenced; URL/file not supplied."
+    },
+    {
+      "book_id": "database-design",
+      "title": "Database Design",
+      "publisher_zybook_code": null,
+      "description": "#### Teach Databases with this interactive zyBook with customizable zyLabs\n\nDatabase Design provides highly interactive content and tools for teaching database design and data modeling.\n\n- Covers conceptual, logical, and physical design\n- Three‑phase lab project with ER and table diagrams\n- Detailed case studies illustrating user requirements capture, data modeling, and implementation.\n- Embedded IDE for writing and submitting SQL labs\n- AI tools to assist with lab creation, assessments, and student hints",
+      "subjects": [],
+      "authors": [
+        "Paul Winsberg"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Published March 2026",
+      "source_url": "https://www.zybooks.com/catalog/database-design/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: b03d28d64226f5c5485c9e8894ae851a47e6715c2e7195eb5a5c69d263409a98. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). Catalog-card excerpt not collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/database-design/database-design.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "database-systems-with-sql",
+      "title": "Database Systems with SQL",
+      "publisher_zybook_code": null,
+      "description": "#### Teach Databases with this interactive zyBook with customizable zyLabs\n\nDatabase Systems with SQL provides a highly interactive introduction to databases. Topics include database theory, architecture, design, and programming.\n\n- Emphasis on relational databases, but the material also covers NoSQL databases\n- Features a comprehensive tutorial on the SQL language\n- Entity-relationship diagrams have been updated to industry-standard crow’s foot notation\n- A detailed case study illustrates database design, including data modeling and implementation of the model in SQL\n- Includes new zyLab IDE that simplifies how students write and submit their lab solutions\n- Adopters have access to a test bank with over 350 questions",
+      "subjects": [],
+      "authors": [
+        "Paul Winsberg"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2026",
+      "source_url": "https://www.zybooks.com/catalog/database-systems-with-sql/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: e203e7eb35f63520f70eceb479a7108bf65aa6f659ffd2dc346f6306bb0edfc3. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). Catalog-card excerpt not collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/database-systems-with-sql/database-systems-with-sql.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "digital-design",
+      "title": "Digital Design",
+      "publisher_zybook_code": null,
+      "description": "#### A hands-on approach to teaching Digital Design that combines theory and practice\n\nDigital Design emphasizes a top-down behavior-to-circuits perspective for combinational, sequential, and high-level (register-transfer-level) design. The book’s HDL (Verilog and VHDL) coverage is intentionally template-focused, teaching just enough of the HDLs to understand the templates. Includes:\n\n- Web-based simulators, including circuit, finite-state machine, high-level state machine, and datapath simulators\n- Hands-on learning tools, including Boolean algebra solver, K-map minimizer, state machine capture, and more\n- Hundred of participation activities, including questions, animations and auto-graded challenge activities\n- Adopters have access to a test bank with questions for every chapter\n\n###### Now with Verilog and VHDL zyLabs!\n\n##### Emphasis on RTL design\n\nDirector of Content Authoring and Research Dr. Yamuna Rajasekhar explains how the Digital Design zyBook provides students with a crucial, real-world understanding of RTL design:",
+      "subjects": [],
+      "authors": [
+        "Frank Vahid",
+        "Roman Lysecky"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2026",
+      "source_url": "https://www.zybooks.com/catalog/digital-design/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 6d6cd0da68fc0e78d0d2f01900c9f4258cce605d75ee9dd7ee8fc8c6254b1bab. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). Catalog-card excerpt not collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/digital-design/digital-design.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "discrete-mathematics",
+      "title": "Discrete Mathematics",
+      "publisher_zybook_code": null,
+      "description": "#### A hands-on, interactive introduction to this foundational computer science and engineering subject\n\nDiscrete Mathematics zyBook teaches students how to translate descriptions of everyday scenarios into precise mathematical statements that can be used for formal analysis. It provides a solid pathway to more advanced study of computer science and engineering.\n\n- Includes proofs tool that gives instructors the ability to teach proof-writing skills at scale\n- Interactive animations help students visualize and comprehend difficult discrete math concepts\n- Students get a feel for how the mathematical tools they’re learning will be applied later in their studies\n- Includes 750 learning questions, animations, and interactive tools, including hundreds of end-of-section exercises\n- Adopters have access to a test bank with over 700 questions\n\n###### Math palette\n\nSee how this customized math palette helps students answer questions efficiently",
+      "subjects": [],
+      "authors": [
+        "Dr. Sandy Irani"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2026",
+      "source_url": "https://www.zybooks.com/catalog/discrete-mathematics/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: ac292bde0e2e2c97ae82b6c75ef85dfd54642d3981587232c03cf424d20f496b. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/discrete-mathematics/discrete-mathematics.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "engineering-signals-systems-2e",
+      "title": "Engineering Signals and Systems (2e)",
+      "publisher_zybook_code": null,
+      "description": "#### Same Text, More Action\n\nEngineering Signals and Systems (2e) is the complete zyBooks version of the Engineering Signals and Systems (2nd edition) textbook published by National Technology and Science Press that offers a highly-engaging interactive approach to learning circuit analysis and design.\n\n- Over 130 dynamic animations provide insight into numerous topics\n- Hundreds of learning questions help students understand topics through incremental steps keeping students engaged and providing thorough explanations of both right and wrong answers\n- Over 100 auto-generated and auto-graded Challenge Activities (“homework problems”)\n- Adopters have access to a test bank with questions for every chapter\n- Approximately 100 new MATLAB® scripts that students can copy and use to experiment and explore\n\n##### Now available – zyLabs with MATLAB® Grader™\n\nAvailable for a modest extra cost, MATLAB® zyLabs is a program submission and auto-grading system. MATLAB® zyLabs is an implementation of MATLAB® Grader™ within the zyVersion through our partnership with MathWorks.\n\n- Instructors can create labs and assessments using features built into MATLAB® zyLabs and write scripts for custom assessments – no software installation required\n- MATLAB® zyLabs are fully integrated into the zyVersion and provide students access to MATLAB’s industry standard toolboxes\n- Students can run MATLAB® commands directly in zyLabs, avoiding the complexity of using external tools\n- Students receive immediate feedback on their submissions and can correct and resubmit their solutions, increasing student learning and motivation\n\n##### New! Optional Challenge Activities\n\nAs an instructor, you now have the ability to mark Challenge Activities as optional, which means you can indicate which Challenge Activities your students need to complete in order to meet your course requirements. Those marked as optional won’t contribute to point totals in reports or assignments.",
+      "subjects": [],
+      "authors": [],
+      "edition": "2e",
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2026",
+      "source_url": "https://www.zybooks.com/catalog/engineering-signals-systems-2e/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 5258aef3ae9e0170788e80a5b730887e14575c93112af7d3fb71b273f2e4dfae. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). Catalog-card excerpt not collected. No explicit visible author section collected. Edition is the explicit publisher-displayed title suffix. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/engineering-signals-systems-2e/engineering-signals-systems-2e.md. Collector status: toc_review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "fundamental-programming-concepts",
+      "title": "Fundamental Programming Concepts in Coral",
+      "publisher_zybook_code": null,
+      "description": "Fundamental Programming Concepts in Coral teaches the key principles of programming using Coral, a language developed by zyBooks specifically to instruct students with no coding background.\n\n- Simplified syntax makes it easy to read and write code, helping beginners avoid common programming pitfalls\n- Highly visual, relying on flowcharting-to-code snippets, giving students insights at each stage of the coding process\n- Covers basic programming concepts, including variables, data types, assignment statements, arithmetic operations, decisions, loops, arrays, and functions\n- Auto-graded test bank, over 30 labs, and a web-native simulator all integrated into the zyBook\n- Adopters have access to a test bank with over 200 questions\n\n#### What is Coral?\n\nCoral is a programming language exclusive to zyBooks that is designed to be easy for beginners to learn and use. It features a simplified syntax that focuses on the essentials of programming, making it ideal for introductory courses.\n\nKey features:\n\n- Simplicity Coral only has constructs needed for basic programming concepts, and each construct is simple\n- Code/flowchart unity Instructors can start with flowcharts that lead to code, or with start with code and visualize with flowcharts\n- Visualizing simulator Built-in, web-based Coral simulator shows step-by-step execution, variable values, inputs being consumed, and outputs; students just program and execute\n- Flowchart layout The simulator generates a flowchart from code, with the flowchart’s top-down and indentation layout matching the code, so learners can visualize code execution via flowcharts\n\n[Learn more about Coral](https://corallanguage.org/)",
+      "subjects": [],
+      "authors": [
+        "Roman Lysecky",
+        "Frank Vahid"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2021",
+      "source_url": "https://www.zybooks.com/catalog/fundamental-programming-concepts/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 6c3f6d6066ee51944c8881d3e558fa2cedee4aa39b3cf34d16dd91b084d9b628. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/fundamental-programming-concepts/fundamental-programming-concepts.md. Collector status: review_required. No verified platform release or adoption. ToC normalization: redundant leading chapter 6 heading omitted; no numbering changed."
+    },
+    {
+      "book_id": "fundamentals-of-modern-manufacturing-2",
+      "title": "Fundamentals of Modern Manufacturing: Materials, Processes, and Systems (7e)",
+      "publisher_zybook_code": null,
+      "description": "#### The interactive zyBooks version of a classic manufacturing processes text\n\nThe Fundamentals of Modern Manufacturing zyVersion offers the complete contents of the 7th edition of this popular textbook, plus engages students with new interactive animations, questions, and activities.\n\n- Assignable and trackable reading and problems help incentivize student interaction with the content\n- 184 dynamic animations bring hard-to-visualize processes and concepts to life\n- More than 1,000 interactive questions make up 358 learning question sets helping students understand topics through interactive steps, keeping them engaged, and providing thorough explanations of both right and wrong answers\n- Over 161 Challenge Activities (“homework problems”) with 232 randomized questions for key chapters\n- More than 900 test bank questions that instructors can use in Word or their LMS\n\n###### A practical approach to manufacturing processes that focuses on real-world engineering applications while providing context, engagement, and motivation for students.",
+      "subjects": [],
+      "authors": [
+        "Mikell P. Groover"
+      ],
+      "edition": "7e",
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Published September 2025",
+      "source_url": "https://www.zybooks.com/catalog/fundamentals-of-modern-manufacturing-2/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 07e2fe6d8adb0a2558f9b0b21d8f5f0a7cfba3634345ce29f6bc4fd5cb86e279. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). Edition is the explicit publisher-displayed title suffix. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/fundamentals-of-modern-manufacturing-2/fundamentals-of-modern-manufacturing-2.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "geometry-fundamentals",
+      "title": "Geometry Fundamentals",
+      "publisher_zybook_code": null,
+      "description": "#### What you’ll find in this zyBook:\n\n##### More action with less text\n\n- Exceptionally interactive material on Euclidean and non-Euclidean geometries\n- Hundreds of auto-graded activities such as question sets, animations, and challenge activities\n- Interactive two-column proofs for Euclidean and non-Euclidean geometries\n\n##### Less text doesn’t mean less learning\n\nThis material provides an interactive approach to geometry. This release covers Euclidean plane geometry, including two-column proofs for theorems on angles, triangles, quadrilaterals, and circles. The release also covers basic analytic and non-Euclidean geometries, and reviews basic trigonometry. The non-Euclidean geometry chapter covers axiomatic proofs.",
+      "subjects": [],
+      "authors": [
+        "Alan Bass"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated 2025",
+      "source_url": "https://www.zybooks.com/catalog/geometry-fundamentals/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 9c353d033e2a867e7bb61bde2686d7ec37757449b12931138d8ba73e208d5d85. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). Catalog-card excerpt not collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/geometry-fundamentals/geometry-fundamentals.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "gerhart-munson-fundamentals-of-fluid-mechanics",
+      "title": "Munson, Young, and Okiishi’s Fundamentals of Fluid Mechanics",
+      "publisher_zybook_code": null,
+      "description": "#### Same Text, More Action\n\nBased on the 9th edition of Munson, Young, and Okiishi’s Fundamentals of Fluid Mechanics, this zyVersion contains the complete text of the original book plus new interactive animations, learning questions, and challenge activities to engage students.\n\n- 70 dynamic animations provide insight into numerous topics\n- More than 750 individual questions make up learning question sets that will help students understand topics through incremental steps, keeping students engaged and providing thorough explanations of both right and wrong answers\n- Over 150 Challenge Activities (“homework problems”) provide algorithmic, auto-graded versions of the end-of-chapter problems in the original text\n- Numerous video segments are integrated throughout the zyVersion to illustrate interesting and practical applications of real-world fluid phenomena\n- Approximately 60 short “The Wide World of Fluids” stories reflect important and novel ways that fluid mechanics affects our lives\n- Adopters have access to a test bank with questions for every chapter\n\n##### Optional Challenge Activities\n\nAs an instructor, you have the ability to mark Challenge Activities as optional, which means you can indicate which Challenge Activities your students need to complete in order to meet your course requirements. Those marked as optional won’t contribute to point totals in reports or assignments.",
+      "subjects": [],
+      "authors": [
+        "Andrew L. Gerhart",
+        "John I. Hochstein",
+        "Philip M. Gerhart"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2026",
+      "source_url": "https://www.zybooks.com/catalog/gerhart-munson-fundamentals-of-fluid-mechanics/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 8590d104ba3a24443c61cbabf19205698ea92cd4872b350af949d689f4b08853. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/gerhart-munson-fundamentals-of-fluid-mechanics/gerhart-munson-fundamentals-of-fluid-mechanics.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "gilat-matlab-introduction-to-applications-6e",
+      "title": "MATLAB: An Introduction to Applications (6e)",
+      "publisher_zybook_code": null,
+      "description": "#### Same Text, More Action\n\nBased on the 6th edition of MATLAB: An Introduction to Applications, the zyVersion contains the complete text of the original book plus new interactive animations and learning questions to engage the student.\n\n- Over 20 dynamic animations provide insight into numerous topics\n- More than 50 learning question sets help students understand topics through incremental steps keeping students engaged and providing thorough explanations of both right and wrong answers\n\n##### Now available – zyLabs with MATLAB® Grader™\n\nAvailable for a modest extra cost, MATLAB® zyLabs is a program submission and auto-grading system. MATLAB® zyLabs is an implementation of MATLAB® Grader™ within the zyVersion through our partnership with MathWorks.\n\n- Instructors can create labs and assessments using features built into MATLAB® zyLabs and write scripts for custom assessments – no software installation required\n- MATLAB® zyLabs are fully integrated into the zyVersion and provide students access to MATLAB’s industry standard toolboxes\n- Students can run MATLAB® commands directly in zyLabs, avoiding the complexity of using external tools\n- Students receive immediate feedback on their submissions and can correct and resubmit their solutions, increasing student learning and motivation",
+      "subjects": [],
+      "authors": [],
+      "edition": "6e",
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2024",
+      "source_url": "https://www.zybooks.com/catalog/gilat-matlab-introduction-to-applications-6e/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: ff8ddb6a6e986efe7cd26753fbe25347b278672bda716157c79c8cd69ad99cd5. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). The catalog-card excerpt describes circuits, not MATLAB; verify its association against the publisher. No explicit visible author section collected. Edition is the explicit publisher-displayed title suffix. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/gilat-matlab-introduction-to-applications-6e/gilat-matlab-introduction-to-applications-6e.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "goodrich-algorithm-design-and-applications",
+      "title": "Algorithm Design and Applications",
+      "publisher_zybook_code": null,
+      "description": "#### The zyBooks version of Algorithm Design and Applications provides a powerful interactive learning experience\n\nAlgorithm Design and Applications zyVersion contains the complete content of the original plus new interactive animations and learning questions to engage students.\n\n- Over 70 animations to illustrate examples\n- Emphasizes both mathematical analysis and practical applications\n- Hundreds of interactive learning questions",
+      "subjects": [],
+      "authors": [
+        "Michael Goodrich, PhD",
+        "Roberto Tamassia, PhD",
+        "Michael Goldwasser, PhD"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2026",
+      "source_url": "https://www.zybooks.com/catalog/goodrich-algorithm-design-and-applications/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: a014349c4dbf5e10d7155062d3173661e9fad51f3fbb218b554fde0d56c8f94f. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). Catalog-card excerpt not collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/goodrich-algorithm-design-and-applications/goodrich-algorithm-design-and-applications.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "introduction-to-linux-plus-with-comptia-zylabs",
+      "title": "Introduction to Linux with CompTIA Linux+ zyLabs",
+      "publisher_zybook_code": null,
+      "description": "#### Teach Linux and prepare students for the CompTIA Linux+ certification with the only interactive course, labs, and case studies designed for classroom instruction\n\n##### Mapped to the CompTIA Linux+ Exam XK0-006\n\nIntroduction to Linux with CompTIA Linux+ is the first complete course with labs designed for the classroom (live or online), presenting in-depth fundamentals with the skills required to succeed on the CompTIA Linux+ certification exam.\n\n- Content coverage includes system management and administration, security and file permissions, scripting, containers, and automation, networking and storage configuration, and troubleshooting\n- Advanced auto-graded virtual machine-based labs are built in-house by zyBooks authors and fully integrated with the interactive content, saving you prep and grading time\n- Customizable course material is continually updated, and new labs are added regularly\n- Updated practice exam questions cover everything you need to prepare students for the Linux+ certification",
+      "subjects": [],
+      "authors": [
+        "Daniel Goodman"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Published September 2026",
+      "source_url": "https://www.zybooks.com/catalog/introduction-to-linux-plus-with-comptia-zylabs/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: e4d952aa01d96282deade7cbb0eda4ef7857fd95d03d014436b4e16b7342392a. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/introduction-to-linux-plus-with-comptia-zylabs/introduction-to-linux-plus-with-comptia-zylabs.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "introduction-to-networking-with-comptia-network-zylabs-version-2",
+      "title": "Introduction to Networking with CompTIA Network+ zyLabs Version",
+      "publisher_zybook_code": null,
+      "description": "#### Teach networking and CompTIA Network+ certification with the only interactive course and labs designed specifically for classroom instruction\n\n##### Updated for N10-009 Topics\n\nIntroduction to Networking with CompTIA Network+ is the first complete course with labs designed for the classroom (live or online), presenting in-depth fundamentals of networking with the skills required to succeed on the CompTIA Network+ certification exam.\n\n- Advanced auto-graded virtual machine-based labs are built in-house by zyBooks authors and fully integrated with the interactive content, saving you prep and grading time\n- Customizable course material is continually updated and new labs are added regularly\n- Updated practice exam questions cover everything you need to prepare students for the Network+ (N10-008) certification\n\n###### Stop struggling to mash self-study guides with outdated labs to teach your class; get started right away",
+      "subjects": [],
+      "authors": [
+        "Frank Marsaglia",
+        "Daniel Goodman"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2026",
+      "source_url": "https://www.zybooks.com/catalog/introduction-to-networking-with-comptia-network-zylabs-version-2/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 9f8f05611cd882c18e060f6988be7c9cbb208d98e39626606c0b8709d091e372. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/introduction-to-networking-with-comptia-network-zylabs-version-2/introduction-to-networking-with-comptia-network-zylabs-version-2.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "introduction-to-security-with-comptia-security-zylabs-version",
+      "title": "Introduction to Security with CompTIA Security+ zyLabs Version",
+      "publisher_zybook_code": null,
+      "description": "#### Teach security and CompTIA Security+ certification with the only interactive course and labs designed specifically for classroom instruction\n\n##### Updated for SY0-701 Topics\n\nIntroduction to Security with CompTIA Security+ is the first complete course with labs designed for the classroom (live or online), presenting in-depth fundamentals of security with the skills required to succeed on the CompTIA Security+ certification exam.\n\n- Advanced auto-graded virtual machine-based labs are built in-house by zyBooks authors and fully integrated with the interactive content, saving you prep and grading time\n- Customizable course material is continually updated and new labs are added regularly\n- Updated practice exam questions cover everything you need to prepare students for the Security+ (SY0-701) certification\n- NEW: Interactive case studies featuring real-world security incidents like Colonial Pipeline, helping students apply theoretical concepts to practical scenarios and labs through auto-graded activities.\n\n###### Stop struggling to mash self-study guides with outdated labs to teach your class; get started right away\n\nLead author, Professor Babak Shoraka, discusses the challenges in IT security instruction:",
+      "subjects": [],
+      "authors": [
+        "Dr. Babak Shoraka"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2026",
+      "source_url": "https://www.zybooks.com/catalog/introduction-to-security-with-comptia-security-zylabs-version/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 33037b691f7914faf7f3c0877f1330dffdfb082994932d33a4ee8ec1cc63217f. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). The catalog-card excerpt is identical to one or more other titles; verify its association against the publisher before use. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/introduction-to-security-with-comptia-security-zylabs-version/introduction-to-security-with-comptia-security-zylabs-version.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "introduction-to-statistical-investigations",
+      "title": "Introduction to Statistical Investigations",
+      "publisher_zybook_code": null,
+      "description": "#### Students become immersed in the process of “doing statistics,” which builds confidence and empowers success\n\nThe Introduction to Statistical Investigations zyBook offers the popular 2nd edition text and the authors’ spiral approach to the statistical investigation in a new experiential paradigm.\n\n- Bring text authors’ Simulation-Based Inference (SBI) approach to learning statistics into a new course management platform\n- Students interact with assignable reading made up of embedded in-the-text guided animations, simulation tools, and learning questions with answer-specific feedback\n- Build confidence and conceptual understanding of the statistical investigation process\n- Challenge Activities deliver higher-stakes assessment\n- Adopters have access to a test bank with over 300 questions",
+      "subjects": [],
+      "authors": [
+        "Nathan Tintle",
+        "Beth Chance",
+        "George Cobb",
+        "Allan Rossman",
+        "Soma Roy",
+        "Todd Swanson",
+        "Jill VanderStoep"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated April 2022",
+      "source_url": "https://www.zybooks.com/catalog/introduction-to-statistical-investigations/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 1993d78d46a2ec1527191cee730655516829ff615b617d4fa0b6efba59d0ba88. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). Catalog-card excerpt not collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/introduction-to-statistical-investigations/introduction-to-statistical-investigations.md. Collector status: toc_review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "introduction-to-technology-fundamentals-with-comptia-tech-zylabs",
+      "title": "Introduction to Technology Fundamentals with CompTIA Tech+ zyLabs",
+      "publisher_zybook_code": null,
+      "description": "#### Teach technology fundamentals and CompTIA Tech+ certification with the only interactive course and labs designed for classroom instruction\n\n##### Mapped to the FC0-U71 Exam\n\nIntroduction to Technology Fundamentals with CompTIA Tech+ is the first complete course with labs designed for the classroom (live or online), presenting in-depth technology fundamentals with the skills required to succeed on the CompTIA Tech+ certification exam.\n\n- Advanced auto-graded virtual machine-based labs are built in-house by zyBooks authors and fully integrated with the interactive content, saving you prep and grading time\n- Customizable course material is continually updated, and new labs are added regularly\n- Updated practice exam questions cover everything you need to prepare students for the Tech+ (SY06-100) certification\n\n###### Stop struggling to mash self-study guides with outdated labs to teach your class; get started right away",
+      "subjects": [],
+      "authors": [
+        "Frank Marsaglia"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2026",
+      "source_url": "https://www.zybooks.com/catalog/introduction-to-technology-fundamentals-with-comptia-tech-zylabs/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: ebc1719edec547ecba0285279059ef6a31d395b69893de943f6ee214f811398c. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). The catalog-card excerpt is identical to one or more other titles; verify its association against the publisher before use. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/introduction-to-technology-fundamentals-with-comptia-tech-zylabs/introduction-to-technology-fundamentals-with-comptia-tech-zylabs.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "java-early-objects",
+      "title": "Java Early Objects",
+      "publisher_zybook_code": null,
+      "description": "#### Teach Java EO with this hands-on, interactive zyBook with zyLabs\n\nJava Early Objects is a comprehensive introduction to the principles and practice of Java programming, based on the latest standards.\n\n- Covers foundational constructs, like branches, loops, and functions, and advanced topics, like inheritance, exceptions, and plotting\n- Packed with over 600 interactive coding exercises and learning activities to help students master the material\n- Customizable so instructors can reorganize, edit, and add their own learning content\n- Adopters have access to a test bank with over 600 questions\n- New AI Chapter includes essential Artificial Intelligence concepts, an overview of current AI applications, and participation activities",
+      "subjects": [],
+      "authors": [
+        "Roman Lysecky",
+        "Adrian Lizarraga"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2026",
+      "source_url": "https://www.zybooks.com/catalog/java-early-objects/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 0e9ef0b8456944232eb54f34b9bceb831d7358dcd5b38e5fd2afcc607cb04a52. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). Catalog-card excerpt not collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/java-early-objects/java-early-objects.md. Public collector status: toc_review_required. Source has duplicate 11.4 after 11.5; user-authorized provisional numbering assumes 11.6 Java example: Map values using a generic method for the final entry. Original public HTML and draft retained separately. Verify the locator before confirmed mapping. No verified platform release or adoption."
+    },
+    {
+      "book_id": "koretsky-engineering-and-chemical-thermodynamics",
+      "title": "Engineering and Chemical Thermodynamics",
+      "publisher_zybook_code": null,
+      "description": "#### Same Text, More Action\n\nBased on the original textbook, Engineering and Chemical Thermodynamics helps students understand and visualize thermodynamics through a qualitative discussion of the role of molecular interactions and a highly visual presentation of the material. In this zyVersion you’ll find:\n\n- Over 150 animations that allow students to watch molecules interact\n- Over 500 participation questions which help to break down complex concepts\n- Newly added Challenge Activities (“auto-graded homework problems”)\n\n##### Optional Challenge Activities\n\nAs an instructor, you have the ability to mark Challenge Activities as optional, which means you can indicate which Challenge Activities your students need to complete in order to meet your course requirements. Those marked as optional won’t contribute to point totals in reports or assignments.",
+      "subjects": [],
+      "authors": [
+        "Milo D. Koretsky",
+        "Matthew Liberatore"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2024",
+      "source_url": "https://www.zybooks.com/catalog/koretsky-engineering-and-chemical-thermodynamics/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 09a39663086176404464d7c9cd3399ab08d41454e16ccd769a28606cb8d57cba. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). Catalog-card excerpt not collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/koretsky-engineering-and-chemical-thermodynamics/koretsky-engineering-and-chemical-thermodynamics.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "linear-algebra",
+      "title": "Linear Algebra",
+      "publisher_zybook_code": null,
+      "description": "#### A new and interactive introduction to linear algebra and matrix theory\n\nLinear Algebra uses an interactive approach to build comprehension of this subject’s foundational ideas. Definition-based topics are introduced to connect new concepts as the book progresses. This book includes:\n\n- Proofs Tool helps students learn how formal math proofs are written\n- 350+ auto-graded participation activities intended as reading exercises, such as question sets and animations\n- 300+ end-of-section exercises for practice or homework\n- Homework-appropriate, auto-graded, and randomized challenge activities in every section\n- Dozens of applications connect key concepts in linear algebra to real-world examples in physics, chemistry, circuits, and more\n- Adopters have access to a test bank with over 200 questions\n\n###### Proofs Tool\n\nSee how this tool gives instructors the ability to assess and teach proof-writing skills in linear algebra courses.",
+      "subjects": [],
+      "authors": [
+        "Alan Bass",
+        "Susan Lauer",
+        "Chris Chan"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2025",
+      "source_url": "https://www.zybooks.com/catalog/linear-algebra/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: be0dc377618a50ba86883f44cb77b58a0bbd73ab5a9323e28f5887fceb34d3d4. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/linear-algebra/linear-algebra.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "machine-learning",
+      "title": "Machine Learning",
+      "publisher_zybook_code": null,
+      "description": "#### Teach Machine Learning using the only interactive solution with integrated Jupyter Notebooks\n\nMachine Learning is the first complete, interactive introduction to the foundational algorithms and techniques for machine learning using Python.\n\n- Balances computational skills with conceptual and practical machine learning applications\n- Includes data preprocessing, supervised and unsupervised learning algorithms, decision trees, neural networks, ensemble methods, and model evaluation techniques\n- Embedded Jupyter Notebooks give students real-world practice with real datasets\n- Case studies apply machine learning methods to real data\n- Continuously updated with the latest advances in machine learning\n- Adopters have access to a test bank with over 300 questions\n- zyLabs users can add their own Jupyter Notebooks via custom content\n\nData science is interactive; it requires coding and live investigations of data sets. To do all that within a digital zyBook is really powerful.” – Co-author Dr. Aimee Schwab-McCoy\n\nDr. Schwab-McCoy explains the benefits of zyBooks for data science instructors and students:",
+      "subjects": [],
+      "authors": [
+        "Aimee Schwab-McCoy"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2025",
+      "source_url": "https://www.zybooks.com/catalog/machine-learning/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: ba8547608d9200abdd36ce6fab2eb0519eaedaa7493281274ba23e4ae5071d8d. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Public collector status: review_required (unverified platform release/configuration and incomplete metadata). Original public draft retained in the separate capture set. Active collected inventory: zybooks/machine-learning/machine-learning-2025-09-with-zylabs.md. Authorized December 2026 evaluation copy: Machine Learning with zyLabs; configuration evaluation-with-zylabs; both components report September 2025 and intended class use starting Winter/Spring 2026. Evaluation ToC and About source: https://learn.zybooks.com/zybook/BensonMachineLearnDec2026. Public catalog release/configuration and actual SNHU adoption remain unverified. TOC mapping guide referenced; URL/file not supplied."
+    },
+    {
+      "book_id": "material-and-energy-balances",
+      "title": "Material and Energy Balances",
+      "publisher_zybook_code": null,
+      "description": "#### What You’ll Find In This zyBook:\n\n##### More action with less text.\n\n- Exceptionally-interactive introduction to Material and Energy Balances\n- Over 140 animations and hundreds of interactive question sets\n- Over 700 auto-graded, randomly generated challenge questions\n- Adopters have access to a test bank with questions for every chapter\n- An extensive appendix section, featuring data tables [(available for free here)](https://www.zybooks.com/material-and-energy-balances-appendix/)\n\n#### The zyBooks Approach\n\n##### Less text doesn’t mean less learning.\n\nThis zyBook provides a new, highly-interactive introduction to Material and Energy Balances, which is a first course in the exciting and growing field of Chemical Engineering. It is a complete replacement for existing textbooks on the topic and includes hundreds of interactive items proven to help students learn and stay engaged, and for which instructors often assign some homework points.\n\nThe basic concepts of mathematics, physics, and chemistry are applied to solving chemical engineering problems. Problem solving skills are developed for systems containing chemical reactions, multiphase and vapor-liquid equilibria, and recycle streams. Sketching process flow diagrams and calculating properties are also covered. Advanced topics include mass and energy balances for open, closed, transient, and reactive processes. Also, using a spreadsheet is detailed and offers basic skills used by many engineers.",
+      "subjects": [],
+      "authors": [
+        "Matthew Liberatore"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2024",
+      "source_url": "https://www.zybooks.com/catalog/material-and-energy-balances/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 7d6bd8b2ff730f5406bd45efcaa2a3cb84c8298b515542ea362c4e49406c3be3. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/material-and-energy-balances/material-and-energy-balances.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "mobile-app-development-android-java",
+      "title": "Mobile App Development with Android and Java",
+      "publisher_zybook_code": null,
+      "description": "#### A highly-interactive introduction to Mobile App Development\n\nMobile App Development with Android and Java covers user interface components, fragments, application resources and sensors, and other key topics.\n\n- Over 300 participation activities, including dynamic animations and question sets\n- Includes recent changes to the Android platform, supporting Android Studio 4.1 and API level 30\n- Includes over 100 dynamic animations and 1,000 learning questions\n- Adopters have access to a test bank with over 250 questions",
+      "subjects": [],
+      "authors": [
+        "Frank McCown"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2022",
+      "source_url": "https://www.zybooks.com/catalog/mobile-app-development-android-java/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 7b48ffcc4d34e799c382d283a089f285b7f8b98681a842f2b8da01da67b03ab3. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/mobile-app-development-android-java/mobile-app-development-android-java.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "mobile-app-development-android-jetpack-compose",
+      "title": "Mobile App Development with Android and Jetpack Compose",
+      "publisher_zybook_code": null,
+      "description": "#### A highly-interactive introduction to Mobile App Development\n\nMobile App Development with Android and Jetpack Compose covers Kotlin, Android Studio, composables, background tasks, persistent storage, sensors, and other key topics.\n\n- Over 400 participation activities, including dynamic animations and question sets\n- Students can run Kotlin programs directly in the zyBook\n- Covers modern Android development to build 10 complete apps using Jetpack Compose\n- Includes recent changes to the Android platform, supporting Android Studio Narwhal and Android 16\n- Adopters have access to a test bank with over 250 questions\n- New Gemini section helps students understand generative AI tools and build career-readiness skills",
+      "subjects": [],
+      "authors": [
+        "Frank McCown"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2025",
+      "source_url": "https://www.zybooks.com/catalog/mobile-app-development-android-jetpack-compose/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 65ad19b56a86040c50114be42d37fa350a581edf911a914ccdc013b89b436249. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). Catalog-card excerpt not collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/mobile-app-development-android-jetpack-compose/mobile-app-development-android-jetpack-compose.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "mobile-app-development-with-kotlin",
+      "title": "Mobile App Development with Android and Kotlin",
+      "publisher_zybook_code": null,
+      "description": "#### A highly-interactive introduction to Mobile App Development\n\nMobile App Development with Android and Kotlin covers Android Studio, model-view-controller design pattern, user interface (UI) components, activities and intents, fragments, handling touch, persistent data and databases, web APIs, graphics and animation, sensors, testing, and other key topics.\n\n- Focus on Android devices using the Kotlin programming language\n- Includes over 100 dynamic animations and 1,000 learning questions\n- Adopters have access to a test bank with over 250 questions\n- New Gemini section helps students understand generative AI tools and build career-readiness skills",
+      "subjects": [],
+      "authors": [
+        "Frank McCown"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2025",
+      "source_url": "https://www.zybooks.com/catalog/mobile-app-development-with-kotlin/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 6a979b48d70d444bf64881d90b793e2aa2af6fa52a202d4f0313f4689dda78b4. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). Catalog-card excerpt not collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/mobile-app-development-with-kotlin/mobile-app-development-with-kotlin.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "moran-fundamentals-of-engineering-thermodynamics-ninth-edition",
+      "title": "Fundamentals of Engineering Thermodynamics (9e)",
+      "publisher_zybook_code": null,
+      "description": "#### Same Text, More Action\n\nBased on the 9th edition of Fundamentals of Engineering Thermodynamics, this zyVersion contains the complete text of the original book plus new interactive animations and learning questions to engage students.\n\n- Over 100 animations, like the one you see below, will help students develop a deeper understanding of concepts by visualizing key processes and phenomena\n- More than 700 individual questions make up learning question sets that help students understand topics through incremental steps, keeping them engaged and providing thorough explanations of both right and wrong answers\n- Participation Activities (a combination of animations and learning questions) allow you to see a student’s activity and grant course points for completion\n- More than 160 Challenge Activities (“auto-graded homework problems”) provide algorithmic, auto-graded versions of the end-of-chapter problems in the original text\n\n##### Optional Challenge Activities\n\nAs an instructor, you have the ability to mark Challenge Activities as optional, which means you can indicate which Challenge Activities your students need to complete in order to meet your course requirements. Those marked as optional won’t contribute to point totals in reports or assignments.",
+      "subjects": [],
+      "authors": [],
+      "edition": "9e",
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2026",
+      "source_url": "https://www.zybooks.com/catalog/moran-fundamentals-of-engineering-thermodynamics-ninth-edition/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: e6e79e6de1a1f4e6c9110824c9bf5d68ad7bb2de199b24ba60204591c21d0f86. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). No explicit visible author section collected. Edition is the explicit publisher-displayed title suffix. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/moran-fundamentals-of-engineering-thermodynamics-ninth-edition/moran-fundamentals-of-engineering-thermodynamics-ninth-edition.md. Collector status: toc_review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "ni-circuits-3e-interactive-edition",
+      "title": "NI Circuits (3e)",
+      "publisher_zybook_code": null,
+      "description": "#### Same Text, More Action\n\nNI Circuits (3e) is the complete zyBooks version of the Circuits 3 textbook published by National Technology and Science Press that offers a highly-engaging interactive approach to learning circuit analysis and design.\n\n- Approximately 100 dynamic animations provide insight into numerous topics\n- Hundreds of new learning questions help students understand topics through incremental steps keeping students engaged and providing thorough explanations of both right and wrong answers\n- Over 100 auto-generated and auto-graded Challenge Activities (“homework problems”)\n- MATLAB scripts help model and graph circuit behavior\n- Adopters have access to a test bank with questions for every chapter\n\n##### New! Optional Challenge Activities\n\nAs an instructor, you now have the ability to mark Challenge Activities as optional, which means you can indicate which Challenge Activities your students need to complete in order to meet your course requirements. Those marked as optional won’t contribute to point totals in reports or assignments.",
+      "subjects": [],
+      "authors": [],
+      "edition": "3e",
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2025",
+      "source_url": "https://www.zybooks.com/catalog/ni-circuits-3e-interactive-edition/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 51e79df3ca8597f3222c86ee73aa8b84680abfea4ceefa62e9bea04f0c8ddf89. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). No explicit visible author section collected. Edition is the explicit publisher-displayed title suffix. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/ni-circuits-3e-interactive-edition/ni-circuits-3e-interactive-edition.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "operating-systems",
+      "title": "Operating Systems",
+      "publisher_zybook_code": null,
+      "description": "#### Teach fundamentals of operating systems with this hands-on, interactive zyBook\n\nThe Operating Systems zyBook provides a highly interactive introduction to operating systems, providing insight into the underlying relationship between software and hardware.\n\n- Core topics include processes, threads, resources, scheduling, concurrency, memory management, file systems, I/O, security, and distributed systems\n- New distributed systems chapter covers message-based process communication, remote procedure calls, distributed shared memory, and more\n- 400+ participation activities, including animations and learning questions\n- Adopters have access to a test bank with questions for every chapter",
+      "subjects": [],
+      "authors": [
+        "Lubomir Bic"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2025",
+      "source_url": "https://www.zybooks.com/catalog/operating-systems/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 43a8cd5ed9aabcb6a83360a6c8cfef963f129defbc2270d28baae6de4c7cdd34. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/operating-systems/operating-systems.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "powerbi-introduction",
+      "title": "Introduction to Microsoft® Power BI®",
+      "publisher_zybook_code": null,
+      "description": "#### Enhance your Microsoft® Power BI® skills with hands-on practice\n\nIntroduction to Microsoft® Power BI® is designed to help students execute essential processes in Microsoft® Power BI®. They will learn:\n\n- The basics of using Microsoft® Power BI®, including installing the Power BI® Desktop software, accessing the free version, and exploring the workspace\n- How to create data visualizations and their uses in the world of business, including tables, slicers, bar charts, and map charts\n- How to properly use filters to best understand data and define information modeling\n- The different stages of data collection, including extraction, transformation, and integration\n- How to calculate information for analysis and build dashboards to glean insights from data",
+      "subjects": [],
+      "authors": [],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Published March 2024",
+      "source_url": "https://www.zybooks.com/catalog/powerbi-introduction/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: c53c81d0ba4f10920a69a3e2f88a702eeecb85266fb493c9780676bf07ca9784. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). The catalog-card excerpt appears to be a truncated sentence fragment; verify against the publisher. No explicit visible author section collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/powerbi-introduction/powerbi-introduction.md. Collector status: toc_review_required. No verified platform release or adoption. ToC title anomalies retained for review: chapter 4 ends with Toggle Title; section 1.5 ends with apparent extraneous 18."
+    },
+    {
+      "book_id": "precalculus",
+      "title": "Precalculus",
+      "publisher_zybook_code": null,
+      "description": "#### What You’ll Find In This zyVersion:\n\n##### More action with less text.\n\n- Brings OpenStax Precalculus to life with numerous interactive items\n- More than 600 participation activities: animations and learning questions\n- Animations bring challenging concepts to life, help students visualize\n- Learning questions engage students, walking them through concepts, explaining along the way\n- Comprehensive topic coverage for several semesters of college-level precalculus\n- Numerous worked examples that demonstrate problem-solving approaches\n- More than 5000 end-of-section exercises\n\n#### The zyBooks Approach\n\n##### Less text doesn’t mean less learning.\n\nThis product provides a highly engaging, interactive approach to learning precalculus topics. Concepts are taught not just through text and figures, but also through animations and learning questions. Animations help students visualize and understand key concepts. Learning questions engage students, walking them through concepts step-by-step, with thorough explanations of not only right answers, but also of wrong answers (thus helping to break down common student misconceptions, which is needed to enable learning). A key benefit of interactivity is that students learn more and come to lecture more engaged when points are given for completing the activities beforehand. A “zyEdition” like this one adds interactive items to a base textbook, in this case to [OpenStax’s Precalculus](https://openstax.org/details/books/precalculus). This zyEdition can also be mix-and-matched with other zyBook products, such as Algebra or Calculus.",
+      "subjects": [],
+      "authors": [],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2023",
+      "source_url": "https://www.zybooks.com/catalog/precalculus/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: c20939b6a38bbeee46d7fe193d3e769eea86a0e4bd92cc36626823f18f95df30. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). No explicit visible author section collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/precalculus/precalculus.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "programming-c-plus-plus",
+      "title": "Programming in C++",
+      "publisher_zybook_code": null,
+      "description": "#### Teach C++ with this hands-on, interactive zyBook with zyLabs\n\nProgramming in C++ is a comprehensive introduction to the principles and practice of C++ programming, based on the latest standards.\n\n- Covers foundational constructs, like branches, loops and functions, and advanced topics, like inheritance, exceptions and plotting\n- Packed with over 700 interactive coding exercises and learning activities to help students master the material\n- Includes emphasis on disciplined program development, incremental development, modular development, and testing/debugging.\n- Completely customizable so instructors can reorganize, edit and add their own learning content\n- Adopters have access to a test bank with over 650 questions\n- New AI Chapter includes essential Artificial Intelligence concepts and an overview of current AI applications",
+      "subjects": [],
+      "authors": [
+        "Frank Vahid",
+        "Roman Lysecky"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2026",
+      "source_url": "https://www.zybooks.com/catalog/programming-c-plus-plus/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: a256a2c0723f67d45dff3a62a606313b3bbd384ebb023581b26c097a495ee071. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). The catalog-card excerpt is identical to one or more other titles; verify its association against the publisher before use. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/programming-c-plus-plus/programming-c-plus-plus.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "programming-embedded-systems",
+      "title": "Programming Embedded Systems",
+      "publisher_zybook_code": null,
+      "description": "#### Teach Embedded Programming, independent of a device\n\nProgramming Embedded Systems emphasizes capturing behavior with a computation model, and can be used in classes with or without a physical device-specific lab.\n\n- Students write their own task scheduler in C (basis of RTOSes)\n- Browser-based tools include SM capture, PID simulator, and more\n- Accompanies the RI Tools suite (Windows) that includes C programming, emulation, and state machine capture; good for additional homework\n- Over 400 participation activities, including questions, animations, and tools",
+      "subjects": [],
+      "authors": [
+        "Frank Vahid",
+        "Tony Givargis",
+        "Bailey Miller"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2016",
+      "source_url": "https://www.zybooks.com/catalog/programming-embedded-systems/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 3b55574f66b9f461ace0101802321f590abfff024ca551b512f98175c465d1b9. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). Catalog-card excerpt not collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/programming-embedded-systems/programming-embedded-systems.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "programming-in-c-2",
+      "title": "Programming in C",
+      "publisher_zybook_code": null,
+      "description": "#### Teach C with this hands-on, interactive zyBook with zyLabs\n\nProgramming in C is a comprehensive introduction to the foundational principles and practice of C programming, based on the latest standards.\n\n- Covers foundational constructs, like branches, loops, and functions, and advanced topics, like inheritance, exceptions, and plotting\n- Packed with over 600 interactive coding exercises and learning activities to help students master the material\n- Customizable so instructors can reorganize, edit, and add their own learning content\n- Adopters have access to a test bank with over 400 questions\n- New AI Chapter includes essential Artificial Intelligence concepts and an overview of current AI applications",
+      "subjects": [],
+      "authors": [
+        "Frank Vahid",
+        "Roman Lysecky"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2026",
+      "source_url": "https://www.zybooks.com/catalog/programming-in-c-2/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 3e7f0b8f60907e8c8deeae8b8702c1356066a4f15b4b13badb9c1bd346f05b7a. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/programming-in-c-2/programming-in-c-2.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "programming-in-java",
+      "title": "Programming in Java",
+      "publisher_zybook_code": null,
+      "description": "#### Teach Java with this hands-on, interactive zyBook with zyLabs\n\nProgramming in Java is a comprehensive introduction to the principles and practice of Java programming, based on the latest standards.\n\n- Covers foundational constructs, like branches, loops, and functions, and advanced topics, like inheritance, exceptions, and plotting\n- Packed with over 600 interactive coding exercises and learning activities to help students master the material\n- Customizable so instructors can reorganize, edit, and add their own learning content\n- Adopters have access to a test bank with over 600 questions\n- New AI Chapter includes essential Artificial Intelligence concepts, an overview of current AI applications, and participation activities",
+      "subjects": [],
+      "authors": [
+        "Roman Lysecky",
+        "Adrian Lizarraga"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2026",
+      "source_url": "https://www.zybooks.com/catalog/programming-in-java/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: fc5d712c7cf36b4ea2b5f52dbf5b23edbc8a87a620ed40e0864290ec638734b0. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). The catalog-card excerpt is identical to one or more other titles; verify its association against the publisher before use. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/programming-in-java/programming-in-java.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "programming-in-matlab",
+      "title": "Introduction to MATLAB®",
+      "publisher_zybook_code": null,
+      "description": "#### Transform the learning experience with an interactive approach to teaching MATLAB®\n\nOur Introduction to MATLAB® zyBook provides an interactive learning experience of programming foundations and MATLAB® with hundreds of embedded learning questions, animations, tools, and an integrated MATLAB® programming homework system.\n\n- Strong emphasis on array operations\n- 700+ participation and challenge activities: questions, animations, tools\n- Fully embedded MATLAB® homework system\n- Ideal for self-paced independent learning, as well as for a traditional class\n- Adopters have access to a test bank with over 400 questions\n\nzyBooks is the first partner to offer MATLAB® in the cloud and integrated within a textbook. MATLAB® and the L-shaped membrane logo® are registered trademarks of The MathWorks, Inc.\n\n##### zyLabs with MATLAB® Grader™\n\nAvailable for a modest extra cost, MATLAB® zyLabs is a program submission and auto-grading system. MATLAB® zyLabs is an implementation of MATLAB® Grader™ within the zyVersion through our partnership with MathWorks.\n\n- Instructors can create labs and assessments using features built into MATLAB® zyLabs and write scripts for custom assessments – no software installation required\n- MATLAB® zyLabs are fully integrated into the zyVersion and provide students access to MATLAB’s industry standard toolboxes\n- Students can run MATLAB® commands directly in zyLabs, avoiding the complexity of using external tools\n- Students receive immediate feedback on their submissions and can correct and resubmit their solutions, increasing student learning and motivation",
+      "subjects": [],
+      "authors": [
+        "Andre Knoesen",
+        "Rajeevan Amirtharajah"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated January 2024",
+      "source_url": "https://www.zybooks.com/catalog/programming-in-matlab/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 6bf31400a113bb53bcd4ba7234e57aad3ab1ad6cf65f920d21d38282a357cb5d. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/programming-in-matlab/programming-in-matlab.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "programming-in-python-3",
+      "title": "Programming in Python 3",
+      "publisher_zybook_code": null,
+      "description": "#### Teach Python with this hands-on, interactive zyBook with zyLabs\n\nProgramming in Python 3 is a comprehensive introduction to the principles and practice of Python programming, based on the latest standards.\n\n- Covers foundational constructs, like branches, loops, and functions, and advanced topics, like inheritance, exceptions, and plotting\n- Packed with over 600 interactive coding exercises and learning activities to help students master the material\n- Customizable so instructors can reorganize, edit, and add their own learning content\n- Updated with an in-depth chapter on using Python for data science, complete with Jupyter Notebook integration\n- Adopters have access to a test bank with nearly 600 questions\n- New AI Chapter includes essential Artificial Intelligence concepts, an overview of current AI applications, and participation activities",
+      "subjects": [],
+      "authors": [
+        "Bailey Miller"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2026",
+      "source_url": "https://www.zybooks.com/catalog/programming-in-python-3/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: db774afc15e0f00dac5640e95ca66f795c683f09623178b1780270491ab2bd6a. Public catalog release, actual configuration and base zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). The catalog-card excerpt is identical to one or more other titles; verify its association against the publisher before use. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Public catalog ToC draft withheld: 1 duplicate-locator (3.2); numbering gap before 3.11. Original public collection output retained separately. Public collector status: toc_review_required. Active collected inventory: zybooks/programming-in-python-3/programming-in-python-3-2026-09-with-zylabs.md. Authorized instructor evaluation: Programming in Python 3 with zyLabs; combined configuration evaluation-with-zylabs; both components release 2026-09, intended Winter/Spring 2027. Evaluation ToC and About source: https://learn.zybooks.com/zybook/BensonPython3Dec2026. Evaluation numbering verified in supplied ToC; no claim that the standard catalog configuration has those locators, release, or adoption. No verified SNHU course adoption."
+    },
+    {
+      "book_id": "python-for-everyone-3e",
+      "title": "Python for Everyone",
+      "publisher_zybook_code": null,
+      "description": "#### The interactive zyBooks version of a classic introduction to programming\n\nThe Python for Everyone zyVersion offers the complete contents of the 3rd edition of this popular textbook, plus new immersive activities and integrated live coding to help beginning programmers learn faster and more effectively.\n\n- Goes beyond syntax and semantics to help students understand foundational programming principles, using Python as a vehicle for instruction\n- Incorporates code trace exercises, Parsons problems, and Jupyter Notebooks learning questions throughout the book\n- Includes practical challenges, like statistical computations, drawing graphs and charts, and game programming\n- Adopters have access to an integrated test bank with over 1100 questions\n- New content and learning questions are only available in the zyBooks version of this title\n\n###### Designed to serve a wide range of student interests and abilities, the book requires no prior programming experience.\n\n“In a CS1 course, you want to stress concepts that will prepare students for advanced learning, not just teach them a programming language; in our book we purposefully go deeper to give students that foundation.” Co-author Cay Horstmann",
+      "subjects": [],
+      "authors": [
+        "Cay Horstmann, PhD",
+        "Rance Necaise, PhD"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2026",
+      "source_url": "https://www.zybooks.com/catalog/python-for-everyone-3e/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 4afda6fcf455d95f3b319781dbda42377e613b125964878db9cd47a9e3dc34de. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). The catalog-card excerpt is identical to one or more other titles; verify its association against the publisher before use. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/python-for-everyone-3e/python-for-everyone-3e.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "quantitative-reasoning",
+      "title": "Quantitative Reasoning",
+      "publisher_zybook_code": null,
+      "description": "#### What you’ll find in this zyBook:\n\n##### More action with less text\n\n- Teaches math people use in everyday life, using examples like personal finance, health, home maintenance, and cooking, relevant to everyone (not just engineers and scientists)\n- Used an exceptionally straightforward friendly style that alleviates math anxiety\n- Includes over 150 animations and 225 question sets\n- Widely praised by students as helping them realize that some math can be useful to them and that they can do that math\n- Adopters have access to a test bank with questions for every chapter\n\n##### Less text doesn’t mean less learning\n\nPeople use numbers and perform calculations in everyday life, often without realizing. But math education seems to assume that students will become engineers or mathematicians (most won’t), or that students enjoy doing math for math’s sake (most don’t). Instead, this material focuses on teaching the math concepts that people use in everyday life and showing application of those concepts to improve one’s life — making better decisions, saving more money, estimating more accurately, understanding media reports, and more.",
+      "subjects": [],
+      "authors": [
+        "Frank Vahid"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2026",
+      "source_url": "https://www.zybooks.com/catalog/quantitative-reasoning/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 960771e9d9c384e34f5d94a021dfab5aec80e80288c539a23ba4eea761612e85. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/quantitative-reasoning/quantitative-reasoning.md. Collector status: toc_review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "silberschatz-operating-system-concepts-10th-edition",
+      "title": "Operating System Concepts",
+      "publisher_zybook_code": null,
+      "description": "#### Interactive version of the foremost textbook for teaching operating systems\n\nThe Operating System Concepts zyVersion offers the complete text of the 10th edition of this seminal book, plus new interactive learning activities to help students absorb the material faster and more efficiently.\n\n- Presents fundamental concepts and algorithms based on both open-source and commercial operating systems, including Linux, Windows, and macOS, as well as Android and iOS\n- Latest updates include mobile OS, security, memory management, virtual machines, and other key topics\n- Interactive version includes some three dozen animations to illustrate concepts, plus over 300 learning questions embedded into the text\n- Adopters have access to a test bank with over 500 questions",
+      "subjects": [],
+      "authors": [
+        "Abraham Silberschatz, PhD",
+        "Peter B. Galvin, PhD",
+        "Greg Gagne, PhD"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2025",
+      "source_url": "https://www.zybooks.com/catalog/silberschatz-operating-system-concepts-10th-edition/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 46025a8a403e26058356af73e5c2395b2a66578e2134f980e11af35e7177f7f3. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/silberschatz-operating-system-concepts-10th-edition/silberschatz-operating-system-concepts-10th-edition.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "spreadsheets-essentials",
+      "title": "Spreadsheet Essentials",
+      "publisher_zybook_code": null,
+      "description": "#### What You’ll Find In This zyBook:\n\n##### More action with less text.\n\n- A highly interactive primer on using spreadsheets in any discipline\n- More than 40 animations demonstrate simple to advanced functions\n- Over 120 auto-graded questions provide students practice with spreadsheets\n\n#### The zyBooks Approach\n\n##### Less text doesn’t mean less learning.\n\nThis zyBook provides an exceptionally interactive introduction to Spreadsheets, with numerous embedded learning questions, animations, and auto-graded exercises. Unlike many books on the topic, this material emphasizes high-level skills, like applying concepts and analyzing systems, that are crucial for students to succeed in science, engineering, and related disciplines. This material does so through matching and multiple-choice questions that apply definitions and demonstrate the utility of a spreadsheet. Spreadsheets are common across platforms, devices, operating systems, etc., so this material was created to provide a general overview of skills that translate across Microsoft Excel, Google Sheets, Apple Numbers, and other spreadsheet programs.\n\nAs with other zyBooks, a key benefit of such interactivity is that students learn more, and come to class more engaged when points are given for completing the interactive activities beforehand. Instructors can quickly see which activities have been completed by students.",
+      "subjects": [],
+      "authors": [
+        "Matthew Liberatore"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated January 2026",
+      "source_url": "https://www.zybooks.com/catalog/spreadsheets-essentials/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 6634f1a49807f271095f98d95275e310f4b8ebca7f8d294eabfd66c4583100af. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/spreadsheets-essentials/spreadsheets-essentials.md. Collector status: toc_review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "statistics-for-decision-making",
+      "title": "Statistics for Decision Making",
+      "publisher_zybook_code": null,
+      "description": "#### Provide an interactive introduction to the growing field of statistics with zyBooks\n\nStatistics for Decision Making covers descriptive and inferential techniques, probability theory, and prediction using linear models.\n\n- Examples using Microsoft Excel are provided to build practical skills in statistics\n- Interactive applets are used to aid conceptual understanding\n- Participation activities and challenge activities use real-world datasets to illustrate statistical techniques\n- Case studies exemplify the statistical analysis process from start to finish\n- Adopters have access to a test bank with over 350 questions",
+      "subjects": [],
+      "authors": [],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Published March 2024",
+      "source_url": "https://www.zybooks.com/catalog/statistics-for-decision-making/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: e2bacd9cd028995a6195401d23f33264771cd34cd1cefacb3aa1aa169bebe058. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). No explicit visible author section collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Public collector status: review_required (unverified platform release/configuration and incomplete metadata). Original public draft retained in the separate capture set. Active collected inventory: zybooks/statistics-for-decision-making/statistics-for-decision-making-2024-03-evaluation.md. Authorized December 2026 evaluation copy: Statistics for Decision Making; configuration evaluation; March 2024 initial release, intended class use starting August 2024. Evaluation ToC and About source: https://learn.zybooks.com/zybook/BensonDecisionStatsDec2026. Public catalog release/configuration and actual SNHU adoption remain unverified."
+    },
+    {
+      "book_id": "technical-communication",
+      "title": "Technical Communication",
+      "publisher_zybook_code": null,
+      "description": "#### Communication is an important workplace skill.\n\nFor many new professionals and recent college graduates, communication is not often a skill science and engineering students consider important to know for the real world. Conversely, many science and engineering professionals frequently state that communication is one of the most important skills in the workplace. This zyBook covers core technical communication concepts including:\n\n- concise and precise writing\n- effective email communication\n- presentations\n- training materials\n- preparing for job searches and applications",
+      "subjects": [],
+      "authors": [],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2022",
+      "source_url": "https://www.zybooks.com/catalog/technical-communication/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 25ca8d7ed2a13bd9cba2ce340e498f6d3c9b158bbcbd3b61c8be13729e9225e9. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). Catalog-card excerpt not collected. No explicit visible author section collected. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/technical-communication/technical-communication.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "the-r-book",
+      "title": "The R Book",
+      "publisher_zybook_code": null,
+      "description": "#### R is one of the leading programming languages for data scientists.\n\nThe R Book offers a comprehensive guide to programming in R, plus new animations and integrated live coding to help researchers in various fields.\n\n- A thorough introduction to fundamental concepts in statistics and step-by-step roadmaps to their implementation in R\n- Comprehensive explorations of worked examples in R\n- A complementary companion website with downloadable datasets that are used in the book\n- In-depth examination of essential R packages\n- Latest edition offers instruction on the use of the RStudio GUI, an easy-to-use environment for those new to R",
+      "subjects": [],
+      "authors": [
+        "Elinor Jones, PhD",
+        "Simon Harden, PhD",
+        "Michael J. Crawley, FRS"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Published March 2025",
+      "source_url": "https://www.zybooks.com/catalog/the-r-book/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 4e163e0ba4e5ba59955012d8178aedad0fe0ec3777e5e2fe84f7b4a4288e77e9. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). The catalog-card excerpt is identical to one or more other titles; verify its association against the publisher before use. HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/the-r-book/the-r-book.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "troubleshooting-basics",
+      "title": "Troubleshooting Basics",
+      "publisher_zybook_code": null,
+      "description": "#### Teach Troubleshooting Basics with this interactive zyBook\n\n- 700+ learning questions, animations, tools\n- Exceptional visual presentations of challenging DM concepts\n- Seamlessly integrated auto-graded challenge activities\n- Includes hundreds of end-of-section exercises\n- Focus on the Troubleshooting Process and Program Debugging",
+      "subjects": [],
+      "authors": [
+        "Frank Vahid",
+        "Roman Lysecky"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated March 2016",
+      "source_url": "https://www.zybooks.com/catalog/troubleshooting-basics/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 8fc0a41631adce227683f2964cc151250845eace3f133f9ea2cabd4ce1832ab1. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/troubleshooting-basics/troubleshooting-basics.md. Collector status: review_required. No verified platform release or adoption."
+    },
+    {
+      "book_id": "web-programming",
+      "title": "Web Programming",
+      "publisher_zybook_code": null,
+      "description": "#### Teach full-stack development with this fully interactive introduction to key web programming concepts\n\nWeb Programming introduces full-stack development of web applications using the latest web standards.\n\n- Covers client-side technologies such as HTML, CSS, JavaScript, React, and server-side technologies, including Node.js, PHP, relational and NoSQL databases\n- Provides interactive HTML, CSS, and JavaScript practice problems with built-in auto-grading that run right in the zyBook, giving students instant feedback and saving instructors time\n- Provides the ability to run Node, React, and PHP code directly within the zyBook\n- Includes a zyLab IDE that simplifies how students write and submit their lab solutions\n- Adopters have access to a test bank with more than 500 multiple-choice questions",
+      "subjects": [],
+      "authors": [
+        "Frank McCown, PhD"
+      ],
+      "edition": null,
+      "release": null,
+      "configuration": null,
+      "publisher_update_label": "Updated September 2026",
+      "source_url": "https://www.zybooks.com/catalog/web-programming/",
+      "retrieved": "2026-12-20",
+      "collection_notes": "Public catalog observation retrieved 2026-12-20; catalog HTML SHA-256: 9545991decaed7beb5b46b9440a66fba87f021cc684d7dc2298e1e27113fa011; book-page HTML SHA-256: 38587c09181dfa8f44e5a1d5b595872ddb23e8c7e12eb6da17e0c2c89f325a47. Publisher release, actual configuration and zyBook code unverified. Subject categories not collected. Description is the substantive book-page description (Markdown). HTML capture set: zyBooks-catalog-2026-12-20 (retained separately; html/manifest.json). Pending inventory: zybooks/todo/web-programming/web-programming.md. Public collector status: toc_review_required. Source has duplicate and orphan locator 6.4 in chapter 7; user-authorized provisional numbering assumes 7.4 Conditionals and retains 6.4 Special effects. Original public HTML and draft retained separately. Verify the locator before confirmed mapping. No verified platform release or adoption."
+    }
+  ]
+}

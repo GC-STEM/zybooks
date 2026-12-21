@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import subprocess
 from pathlib import Path
-from typing import Any
+from typing import Protocol, cast
 
 import yaml
 
@@ -14,10 +14,15 @@ class UniqueLoader(yaml.SafeLoader):
     """Reject duplicate keys rather than silently losing metadata."""
 
 
-def unique_mapping(loader: UniqueLoader, node: yaml.MappingNode) -> dict[Any, Any]:
-    result: dict[Any, Any] = {}
-    for key_node, value_node in node.value:
-        key = loader.construct_object(key_node)
+class YamlConstructor(Protocol):
+    def construct_object(self, node: yaml.Node, deep: bool = False) -> object: ...
+
+
+def unique_mapping(loader: UniqueLoader, node: yaml.MappingNode) -> dict[object, object]:
+    result: dict[object, object] = {}
+    construct = cast(YamlConstructor, loader).construct_object
+    for key_node, value_node in cast(list[tuple[yaml.Node, yaml.Node]], node.value):
+        key = construct(key_node)
         try:
             duplicate = key in result
         except TypeError as exc:
@@ -28,7 +33,7 @@ def unique_mapping(loader: UniqueLoader, node: yaml.MappingNode) -> dict[Any, An
             raise yaml.constructor.ConstructorError(
                 None, None, f"duplicate YAML key {key!r}", key_node.start_mark
             )
-        result[key] = loader.construct_object(value_node)
+        result[key] = construct(value_node)
     return result
 
 
@@ -37,8 +42,18 @@ UniqueLoader.add_constructor(
 )
 
 
-def load_yaml(text: str) -> Any:
+def load_yaml(text: str) -> object:
     return yaml.load(text, Loader=UniqueLoader)
+
+
+def mapping(value: object) -> dict[object, object] | None:
+    """Narrow a decoded mapping without assuming its key or value types."""
+    return cast(dict[object, object], value) if isinstance(value, dict) else None
+
+
+def sequence(value: object) -> list[object] | None:
+    """Narrow a decoded sequence without assuming element types."""
+    return cast(list[object], value) if isinstance(value, list) else None
 
 
 def tracked_files(root: Path) -> list[Path]:

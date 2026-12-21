@@ -1,0 +1,5 @@
+# Directories containing first-party Python modules.
+src = ["scripts", ".github/ci"]
+
+[lint.isort]
+known-first-party = ["toc_locators", "common"]
